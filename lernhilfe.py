@@ -20,11 +20,13 @@ Sonst liest ein Schüler die Musterantwort in den Entwicklertools nach.
 erst mit der Bewertungsantwort zurück.
 """
 
-import argparse, hashlib, http.server, json, os, socketserver, sys, time
+import argparse, hashlib, http.cookies, http.server, json, os, socketserver, sys, time
 from pathlib import Path
 
 import requests
 import yaml
+
+from db import DB
 
 EL = "https://api.elevenlabs.io/v1"
 
@@ -552,9 +554,15 @@ def evaluate(tasks, task_id, answer, from_speech):
             "fehlkonzepte": fk, "feedback": feedback}
 
 
+SESSION_COOKIE = "session"
+
+
 def cmd_serve(args):
     _, _, tasks = load_all()
     root = WEB_DIR.resolve()
+    data_dir = BASE / "data"
+    data_dir.mkdir(exist_ok=True)
+    store = DB(data_dir / "lernhilfe.db")
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
@@ -564,32 +572,132 @@ def cmd_serve(args):
             if args.verbose:
                 super().log_message(fmt, *a)
 
+        # -- Hilfsfunktionen --------------------------------------------
+
+        def _cookie_token(self):
+            raw = self.headers.get("Cookie")
+            if not raw:
+                return None
+            jar = http.cookies.SimpleCookie()
+            jar.load(raw)
+            morsel = jar.get(SESSION_COOKIE)
+            return morsel.value if morsel else None
+
+        def _current_user(self):
+            return store.user_for_session(self._cookie_token())
+
+        def _body(self):
+            n = int(self.headers.get("Content-Length", 0))
+            return json.loads(self.rfile.read(n)) if n else {}
+
+        def _json(self, status, payload, set_cookie=None):
+            data = json.dumps(payload, ensure_ascii=False).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            if set_cookie is not None:
+                # Kein "Secure"-Flag: der Server läuft typischerweise unter
+                # http://localhost. HttpOnly verhindert Zugriff per JS,
+                # SameSite=Lax schützt gegen fremde Formulare/Links.
+                if set_cookie:
+                    self.send_header("Set-Cookie",
+                        f"{SESSION_COOKIE}={set_cookie}; Path=/; HttpOnly; SameSite=Lax; "
+                        f"Max-Age={30 * 24 * 3600}")
+                else:
+                    self.send_header("Set-Cookie",
+                        f"{SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
+            self.end_headers()
+            self.wfile.write(data)
+
+        # -- Routen -------------------------------------------------------
+
+        def do_GET(self):
+            if self.path == "/api/me":
+                uid = self._current_user()
+                if not uid:
+                    return self._json(401, {"error": "nicht angemeldet"})
+                return self._json(200, {"username": store.username_for(uid)})
+            if self.path == "/api/progress":
+                uid = self._current_user()
+                if not uid:
+                    return self._json(401, {"error": "nicht angemeldet"})
+                return self._json(200, store.progress_for(uid))
+            return super().do_GET()
+
         def do_POST(self):
-            if self.path != "/api/evaluate":
+            routes = {
+                "/api/register": self._register,
+                "/api/login": self._login,
+                "/api/logout": self._logout,
+                "/api/progress/lesson": self._lesson_heard,
+                "/api/evaluate": self._evaluate,
+            }
+            handler = routes.get(self.path)
+            if not handler:
                 return self.send_error(404)
             try:
-                n = int(self.headers.get("Content-Length", 0))
-                body = json.loads(self.rfile.read(n))
-                out = evaluate(tasks, body["taskId"], body["answer"],
-                               bool(body.get("fromSpeech")))
-                data = json.dumps(out, ensure_ascii=False).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
+                handler()
             except Exception as e:
-                msg = json.dumps({"error": str(e)}).encode()
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(msg)))
-                self.end_headers()
-                self.wfile.write(msg)
+                self._json(500, {"error": str(e)})
+
+        def _register(self):
+            body = self._body()
+            username = str(body.get("username", "")).strip()
+            password = str(body.get("password", ""))
+            if not (3 <= len(username) <= 32) or not username.replace("_", "").isalnum():
+                return self._json(400, {"error":
+                    "Benutzername braucht 3-32 Zeichen (Buchstaben, Ziffern, _)."})
+            if len(password) < 8:
+                return self._json(400, {"error": "Passwort braucht mindestens 8 Zeichen."})
+            try:
+                uid = store.create_user(username, password)
+            except ValueError as e:
+                return self._json(400, {"error": str(e)})
+            token = store.create_session(uid)
+            self._json(200, {"username": username}, set_cookie=token)
+
+        def _login(self):
+            body = self._body()
+            uid = store.verify_user(str(body.get("username", "")).strip(),
+                                     str(body.get("password", "")))
+            if not uid:
+                return self._json(400, {"error": "Benutzername oder Passwort falsch."})
+            token = store.create_session(uid)
+            self._json(200, {"username": store.username_for(uid)}, set_cookie=token)
+
+        def _logout(self):
+            token = self._cookie_token()
+            if token:
+                store.delete_session(token)
+            self._json(200, {"ok": True}, set_cookie="")
+
+        def _lesson_heard(self):
+            uid = self._current_user()
+            if not uid:
+                return self._json(401, {"error": "nicht angemeldet"})
+            lesson_id = str(self._body().get("lessonId", "")).strip()
+            if not lesson_id:
+                return self._json(400, {"error": "lessonId fehlt"})
+            store.mark_lesson_heard(uid, lesson_id)
+            self._json(200, {"ok": True})
+
+        def _evaluate(self):
+            uid = self._current_user()
+            if not uid:
+                return self._json(401, {"error": "nicht angemeldet"})
+            body = self._body()
+            out = evaluate(tasks, body["taskId"], body["answer"],
+                           bool(body.get("fromSpeech")))
+            store.record_task_result(uid, body["taskId"], out["points"], out["max"], out["quote"])
+            if out.get("fehlkonzepte"):
+                store.add_review_cards(uid, out["fehlkonzepte"])
+            self._json(200, out)
 
     with socketserver.ThreadingTCPServer(("", args.port), Handler) as srv:
         srv.allow_reuse_address = True
         print(f"http://localhost:{args.port}   (Strg+C beendet)")
         print(f"{len(tasks)} Aufgaben geladen, Erwartungshorizont bleibt serverseitig.")
+        print(f"Benutzer- und Fortschrittsdaten: {data_dir / 'lernhilfe.db'}")
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

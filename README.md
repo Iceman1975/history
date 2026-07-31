@@ -95,6 +95,24 @@ Reichsdeputationshauptschluss, Ancien Régime, Kiautschou, Gavrilo Princip.
 Bei Bedarf lässt sich in ElevenLabs ein Aussprachewörterbuch hinterlegen und
 über `pronunciation_dictionary_locators` einbinden.
 
+## Konten und Lernstand
+
+`python lernhilfe.py serve` verlangt jetzt eine Anmeldung. Beim ersten
+Aufruf legt man sich über "Registrieren" ein Konto an (Benutzername,
+Passwort mit mindestens 8 Zeichen) — praktisch für Geschwister oder eine
+ganze Klasse, jede Person bekommt ihren eigenen Fortschritt.
+
+Passwörter liegen gehasht (PBKDF2) in `data/lernhilfe.db`, einer
+SQLite-Datei, die beim ersten Start entsteht und **nicht** im Repository
+landet. Jeder Aufgabenversuch, jeder gehörte Wissenstext und jede
+ausgelöste Wiederholungskarte wird dort dem angemeldeten Konto zugeordnet
+— nicht mehr nur im `localStorage` des Browsers. Ein Rechnerwechsel oder
+gelöschte Browserdaten kosten damit keinen Fortschritt mehr.
+
+Über den Knopf **Lernstand** auf der Startseite öffnet sich ein Dashboard:
+Fortschritt je Kapitel, offene Wiederholungskarten, durchschnittliche
+Trefferquote und die letzten Versuche.
+
 ## Docker
 
 ```bash
@@ -103,6 +121,8 @@ docker compose up --build
 
 Audio wird bewusst **nicht** im Image gerendert — das kostet Geld und gehört
 einmalig auf den Entwicklungsrechner. `web/audio` wird als Volume eingehängt.
+`data/` ebenso, sonst verliert der Container bei jedem Neustart alle Konten
+und den gespeicherten Lernstand.
 
 ---
 
@@ -113,6 +133,8 @@ content/     Fachinhalte als YAML — die eigentliche Substanz des Projekts
 web/         Statisches Frontend, keine Abhängigkeiten außer Google Fonts
 docs/        Entwurfsentscheidungen und Prompt-Vorlagen
 lernhilfe.py Audio-Rendering, content.js-Erzeugung, Entwicklungsserver
+db.py        Benutzer, Sitzungen und Lernfortschritt (SQLite)
+data/        lernhilfe.db — wird beim ersten "serve" angelegt, nicht im Repo
 ```
 
 ### Die drei Ebenen der Inhalte
@@ -198,9 +220,11 @@ demotiviert aufhört.
 
 ## Offene Punkte
 
-- Der Entwicklungsserver hat **keine Authentifizierung**. Vor einem Betrieb
-  im Netz gehört mindestens eine Zugangssperre vor `/api/evaluate`, sonst
-  nutzt irgendwann jemand anderes den Anthropic-Schlüssel.
+- Die Anmeldung ist bewusst einfach gehalten: ein Benutzername, ein
+  Passwort, keine E-Mail-Verifizierung, kein Passwort-Reset. Für den
+  Einsatz im offenen Internet (statt im Heim- oder Klassennetz) fehlt
+  außerdem HTTPS — der Entwicklungsserver liefert nur HTTP, das
+  Sitzungscookie reist also unverschlüsselt.
 - Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
   Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
   den Prüfungstermin, wo sie wertlos sind.

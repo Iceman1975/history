@@ -113,28 +113,56 @@ const Store = (() => {
 })();
 
 const Progress = {
+  // tasks/lessons/review kommen vom Server (siehe loadProgress). Die
+  // localStorage-Werte dienen nur als Anzeige, solange der erste
+  // /api/progress-Aufruf noch nicht zurück ist oder offline fehlschlägt.
   tasks: Store.get("tasks", {}),      // taskId -> {best, attempts, last}
   lessons: Store.get("lessons", {}),  // lessonId -> {heard, at}
-  review: Store.get("review", {}),    // fehlkonzeptId -> {text, correction, at}
+  review: Store.get("review", {}),    // fehlkonzeptId -> {id, text, correction, at}
+  history: [],                        // letzte Versuche, neueste zuerst
   settings: Store.get("settings", { rate: 1 }),
 
-  saveTask(id, quote) {
-    const p = this.tasks[id] || { best: 0, attempts: 0 };
-    p.attempts += 1;
-    p.best = Math.max(p.best, quote);
-    p.last = new Date().toISOString();
-    this.tasks[id] = p; Store.set("tasks", this.tasks);
-  },
   markHeard(id) {
     this.lessons[id] = { heard: true, at: new Date().toISOString() };
     Store.set("lessons", this.lessons);
-  },
-  addReview(list) {
-    list.forEach(m => { this.review[m.id] = { ...m, at: new Date().toISOString() }; });
-    Store.set("review", this.review);
+    apiMarkHeard(id).catch(() => {});  // bestenfalls sofort, sonst beim nächsten loadProgress
   },
   saveSettings() { Store.set("settings", this.settings); }
 };
+
+/* ---------------------------------------------------------------------------
+   Server-API. Der Fortschritt gehört dem angemeldeten Benutzer und liegt in
+   der SQLite-Datenbank des Servers - localStorage ist nur noch ein
+   Zwischenspeicher für die Anzeige.
+--------------------------------------------------------------------------- */
+let currentUser = null;
+
+async function api(path, opts) {
+  const res = await fetch(path, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    ...opts,
+  });
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* leerer Body, z.B. 404 */ }
+  if (!res.ok) throw new Error((data && data.error) || `Serverfehler (${res.status})`);
+  return data;
+}
+
+function apiMarkHeard(lessonId) {
+  return api("/api/progress/lesson", { method: "POST", body: JSON.stringify({ lessonId }) });
+}
+
+async function loadProgress() {
+  const p = await api("/api/progress");
+  Progress.tasks = p.tasks || {};
+  Progress.lessons = p.lessons || {};
+  Progress.review = p.review || {};
+  Progress.history = p.history || [];
+  Store.set("tasks", Progress.tasks);
+  Store.set("lessons", Progress.lessons);
+  Store.set("review", Progress.review);
+}
 
 /* --------------------------------------------------------------------------- */
 
@@ -335,12 +363,84 @@ function chapterProgress(ch) {
   return total ? (done + tasksDone) / total : 0;
 }
 
+/* --------------------------------- Anmeldung -------------------------------- */
+
+let authState = { mode: "login", error: "", busy: false };
+
+function renderAuth() {
+  const isRegister = authState.mode === "register";
+  el.innerHTML = `
+  <section class="rise" style="max-width:360px;margin:70px auto 0">
+    <div class="eyebrow">Geschichte · 8. Klasse · Gymnasium Bayern</div>
+    <h1 style="font-size:27px;margin:8px 0 22px">${isRegister ? "Konto anlegen" : "Anmelden"}</h1>
+    <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px">Benutzername</label>
+    <input id="u" type="text" autocomplete="username" style="width:100%;padding:11px;margin-bottom:14px;
+      border:1px solid var(--rule);background:var(--card);color:var(--ink);font-family:inherit;font-size:14.5px;box-sizing:border-box">
+    <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px">Passwort</label>
+    <input id="p" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}"
+      style="width:100%;padding:11px;margin-bottom:6px;
+      border:1px solid var(--rule);background:var(--card);color:var(--ink);font-family:inherit;font-size:14.5px;box-sizing:border-box">
+    ${isRegister ? `<p style="margin:0 0 14px;font-size:12px;color:var(--ink-soft)">Mindestens 8 Zeichen.</p>` : `<div style="margin-bottom:14px"></div>`}
+    ${authState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(authState.error)}</p>` : ""}
+    <button class="primary" id="submit" style="width:100%;padding:12px" ${authState.busy ? "disabled" : ""}>
+      ${authState.busy ? "…" : isRegister ? "Konto anlegen" : "Anmelden"}</button>
+    <button class="link" id="switchMode" style="margin-top:16px;display:block">
+      ${isRegister ? "Schon ein Konto? Anmelden" : "Noch kein Konto? Registrieren"}</button>
+  </section>`;
+
+  const submit = async () => {
+    const username = el.querySelector("#u").value.trim();
+    const password = el.querySelector("#p").value;
+    if (!username || !password) {
+      authState.error = "Bitte Benutzername und Passwort eingeben.";
+      return renderAuth();
+    }
+    authState.busy = true; authState.error = "";
+    renderAuth();
+    try {
+      const r = await api(isRegister ? "/api/register" : "/api/login", {
+        method: "POST", body: JSON.stringify({ username, password }),
+      });
+      currentUser = r.username;
+      await loadProgress().catch(() => {});
+      authState = { mode: "login", error: "", busy: false };
+      go("index");
+      return;
+    } catch (e) {
+      authState.error = e.message;
+      authState.busy = false;
+      renderAuth();
+    }
+  };
+
+  el.querySelector("#submit").onclick = submit;
+  el.querySelector("#p").addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  el.querySelector("#switchMode").onclick = () => {
+    authState = { mode: isRegister ? "login" : "register", error: "", busy: false };
+    renderAuth();
+  };
+}
+
+async function logout() {
+  await api("/api/logout", { method: "POST" }).catch(() => {});
+  currentUser = null;
+  Progress.tasks = {}; Progress.lessons = {}; Progress.review = {}; Progress.history = [];
+  authState = { mode: "login", error: "", busy: false };
+  view = "auth";
+  render();
+}
+
 /* ------------------------------- Übersicht -------------------------------- */
 
 function renderIndex() {
   const reviewCount = Object.keys(Progress.review).length;
   el.innerHTML = `
   <section class="rise">
+    <div style="display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-bottom:16px">
+      <span style="font-size:13px;color:var(--ink-soft)">${esc(currentUser || "")}</span>
+      <button class="link" id="toDashboard">Lernstand</button>
+      <button class="link" id="logout">Abmelden</button>
+    </div>
     <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:6px">
       <div class="eyebrow">Geschichte · 8. Klasse · Gymnasium Bayern</div>
       <h1 style="font-size:32px;margin:8px 0 6px;line-height:1.1">Wo willst du anfangen?</h1>
@@ -378,20 +478,82 @@ function renderIndex() {
     }).join("")}
     <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
       ${reviewCount ? `<span style="font-size:13px;color:var(--ox)">${reviewCount} Wiederholungskarte${reviewCount > 1 ? "n" : ""} offen</span>` : ""}
-      ${!Store.persistent ? `<span style="font-size:12px;color:var(--ochre)">Fortschritt wird nicht dauerhaft gespeichert</span>` : ""}
-      <button class="link" id="reset" style="margin-left:auto">Fortschritt zurücksetzen</button>
     </div>
   </section>`;
 
   el.querySelectorAll("[data-lesson]").forEach(b =>
     b.onclick = () => go("lesson", b.dataset.lesson));
-  el.querySelector("#reset").onclick = () => {
-    if (confirm("Allen gespeicherten Fortschritt löschen?")) {
-      Store.clear();
-      Progress.tasks = {}; Progress.lessons = {}; Progress.review = {};
-      render();
-    }
-  };
+  el.querySelector("#toDashboard").onclick = () => go("dashboard");
+  el.querySelector("#logout").onclick = logout;
+}
+
+/* -------------------------------- Lernstand -------------------------------- */
+
+function statTile(label, value) {
+  return `<div style="background:var(--card);border:1px solid var(--rule);padding:14px">
+    <div style="font-size:11px;color:var(--ink-soft);letter-spacing:.04em">${esc(label)}</div>
+    <div style="font-family:var(--serif);font-size:24px;margin-top:5px">${esc(value)}</div>
+  </div>`;
+}
+
+function renderDashboard() {
+  const totalTasks = Object.keys(DATA.tasks).length;
+  const attempted = Object.keys(Progress.tasks).length;
+  const avgQuote = attempted
+    ? Object.values(Progress.tasks).reduce((s, t) => s + t.best, 0) / attempted
+    : 0;
+  const totalLessons = Object.keys(DATA.lessons).length;
+  const heardCount = Object.values(Progress.lessons).filter(l => l.heard).length;
+  const reviewCards = Object.values(Progress.review);
+  const history = (Progress.history || []).slice(0, 12);
+
+  el.innerHTML = `
+  <section class="rise">
+    <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
+    <div class="eyebrow">Angemeldet als ${esc(currentUser || "")}</div>
+    <h1 style="font-size:30px;margin:8px 0 24px;line-height:1.15">Lernstand</h1>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:32px">
+      ${statTile("Wissenstexte gehört", `${heardCount} / ${totalLessons}`)}
+      ${statTile("Aufgaben bearbeitet", `${attempted} / ${totalTasks}`)}
+      ${statTile("Ø Trefferquote", attempted ? `${Math.round(avgQuote * 100)} %` : "—")}
+      ${statTile("Wiederholungskarten offen", `${reviewCards.length}`)}
+    </div>
+
+    <h2 style="font-size:17px;margin-bottom:12px">Fortschritt je Kapitel</h2>
+    ${DATA.chapters.map(ch => {
+      const p = chapterProgress(ch);
+      return `<div style="padding:10px 0;border-bottom:1px solid var(--rule)">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px">
+          <span>${esc(ch.title)}</span>
+          <span class="mono" style="color:var(--ink-soft);flex:0 0 auto">${Math.round(p * 100)} %</span>
+        </div>
+        <div class="bar" style="max-width:none"><i style="width:${Math.round(p * 100)}%"></i></div>
+      </div>`;
+    }).join("")}
+
+    ${reviewCards.length ? `
+    <h2 style="font-size:17px;margin:32px 0 12px">Offene Wiederholungskarten</h2>
+    ${reviewCards.map(r => `
+      <div style="background:var(--ox-bg);border-left:3px solid var(--ox);padding:13px 15px;margin-bottom:8px">
+        <p style="margin:0;font-size:14px;font-weight:500">${esc(r.text)}</p>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${esc(r.correction)}</p>
+      </div>`).join("")}` : ""}
+
+    ${history.length ? `
+    <h2 style="font-size:17px;margin:32px 0 12px">Letzte Versuche</h2>
+    <div>
+      ${history.map(h => `<div style="display:flex;justify-content:space-between;gap:10px;
+          padding:8px 0;border-bottom:1px solid var(--rule);font-size:13.5px">
+        <span class="mono">${esc(h.taskId)}</span>
+        <span style="color:var(--ink-soft)">${esc(new Date(h.at).toLocaleString("de-DE",
+          { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}</span>
+        <span class="mono" style="flex:0 0 auto">${Math.round(h.quote * 100)} %</span>
+      </div>`).join("")}
+    </div>` : ""}
+  </section>`;
+
+  el.querySelector("#back").onclick = () => go("index");
 }
 
 /* ------------------------------- Wissensteil ------------------------------- */
@@ -605,8 +767,10 @@ async function check() {
     const r = await res.json();
     if (r.error) throw new Error(r.error);
     quizState.result = r;
-    Progress.saveTask(taskId, r.quote);
-    if (r.fehlkonzepte && r.fehlkonzepte.length) Progress.addReview(r.fehlkonzepte);
+    // Der Server hat den Versuch bereits gespeichert (siehe /api/evaluate) -
+    // hier nur den lokalen Stand nachziehen, damit Kapitelbalken und
+    // Dashboard sofort stimmen.
+    await loadProgress().catch(() => {});
   } catch (e) {
     quizState.error = e.message + " Läuft der Server? (python lernhilfe.py serve)";
   }
@@ -647,12 +811,26 @@ function wireShell() {
 }
 
 function render() {
-  if (view === "index") renderIndex();
+  if (view === "auth") renderAuth();
+  else if (view === "index") renderIndex();
   else if (view === "lesson") renderLesson();
-  else renderQuiz();
+  else if (view === "quiz") renderQuiz();
+  else if (view === "dashboard") renderDashboard();
 }
 
-render();
+async function boot() {
+  try {
+    const me = await api("/api/me");
+    currentUser = me.username;
+    await loadProgress();
+    view = "index";
+  } catch (e) {
+    currentUser = null;
+    view = "auth";
+  }
+  render();
+}
+boot();
 </script>
 </body>
 </html>

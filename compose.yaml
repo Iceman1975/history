@@ -9,4 +9,7 @@ services:
     volumes:
       # Vorgerenderte MP3s vom Host einhängen, statt sie ins Image zu backen.
       - ./web/audio:/app/web/audio:ro
+      # Benutzer- und Fortschrittsdatenbank (SQLite). Ohne dieses Volume
+      # verliert der Container sie bei jedem Neustart.
+      - ./data:/app/data
     restart: unless-stopped
