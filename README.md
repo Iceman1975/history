@@ -4,8 +4,10 @@ Vorbereitung auf eine Nachprüfung. Jede Einheit besteht aus einem
 **Wissensteil zum Anhören** und einem anschließenden **Fragenteil**, dessen
 Freitextantworten gegen einen hinterlegten Erwartungshorizont geprüft werden.
 
-Der Stoff reicht von der Französischen Revolution bis zum Ersten Weltkrieg
-und ist auf weitere Jahrgangsstufen erweiterbar.
+Der Stoff reicht von der Aufklärung bis zum Ersten Weltkrieg und ist auf
+weitere Jahrgangsstufen erweiterbar. Neben Freitextaufgaben gibt es
+Multiple-Choice und Zuordnungsaufgaben, die der Server ohne Sprachmodell
+sofort auswertet.
 
 ---
 
@@ -130,7 +132,9 @@ und den gespeicherten Lernstand.
 
 ```
 content/     Fachinhalte als YAML — die eigentliche Substanz des Projekts
+content/quellen/  Rohtext der Unterrichtsmitschriften (Markdown)
 web/         Statisches Frontend, keine Abhängigkeiten außer Google Fonts
+web/quellen/ Aus content/quellen/ erzeugte Lesefassung, nicht im Repo
 docs/        Entwurfsentscheidungen und Prompt-Vorlagen
 lernhilfe.py Audio-Rendering, content.js-Erzeugung, Entwicklungsserver
 db.py        Benutzer, Sitzungen und Lernfortschritt (SQLite)
@@ -148,9 +152,29 @@ Fragenteil zu genau der Passage zurückspringen, die eine Lücke erklärt.
 
 | AFB | Art | Bewertung |
 |-----|-----|-----------|
-| I | Fakten, Begriffe, Daten | Karteikarten, binär |
-| II | Zusammenhänge erklären | Aspekte mit Gewichten |
+| I | Fakten, Begriffe, Daten | Multiple-Choice oder Karteikarten |
+| II | Zusammenhänge erklären | Aspekte mit Gewichten, oder Zuordnung |
 | III | Urteilen, Stellung nehmen | Argumentationsstruktur, **kein** vorgegebenes Ergebnis |
+
+Freitext (`free_text_tasks`) geht über `/api/evaluate` ans Sprachmodell.
+Multiple-Choice (`multiple_choice_tasks`) und Zuordnung (`matching_tasks`)
+prüft der Server deterministisch über `/api/quiz/check` - kein
+Sprachmodell nötig, kostet nichts und antwortet sofort. Karteikarten
+(`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen ebenfalls in
+den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
+
+Bei Multiple-Choice und Zuordnung gilt dasselbe Prinzip wie beim Freitext:
+Die Lösung steht nicht in `content.js`. Bei der Zuordnung bekommen linke
+und rechte Spalte absichtlich unabhängig verteilte Kennungen (siehe
+`_matching_layout` in `lernhilfe.py`) - sonst ließe sich die richtige
+Zuordnung allein aus den IDs ablesen.
+
+**Quellen.** Zu manchen Lektionen gehört eine echte Unterrichtsmitschrift
+(`content/quellen/`). `python lernhilfe.py web` rendert sie zu statischem
+HTML unter `web/quellen/`; ein Link "📄 ... ansehen" führt direkt aus der
+Lektion dorthin. Die Hörtexte sind trotzdem keine Kopie der Mitschrift,
+sondern eigens für die Sprachausgabe geschriebene Lerntexte auf ihrer
+Grundlage.
 
 **Längsschnitte** laufen quer zu den Kapiteln. Der Bayern-Längsschnitt
 (`kapitel-03`) dupliziert nichts, sondern verweist über `references` auf
@@ -193,13 +217,20 @@ und teilweise `onend` auslöst.
 
 | Kapitel | Karten | Aufgaben | Lektionen | Abschnitte |
 |---------|-------:|---------:|----------:|-----------:|
+| 0 Die Aufklärung | 0 | 11 | 3 | 12 |
 | 1 Französische Revolution | 11 | 6 | 4 | 20 |
 | 2 Restauration und Revolution | 11 | 6 | 3 | 15 |
 | 3 Längsschnitt Bayern | 5 | 3 | 2 | 10 |
 | 4 Industrialisierung | 11 | 6 | 3 | 14 |
 | 5 Kaiserreich | 12 | 6 | 3 | 14 |
 | 6 Imperialismus und Weltkrieg | 13 | 6 | 4 | 19 |
-| **Summe** | **63** | **33** | **19** | **92** |
+| **Summe** | **63** | **44** | **22** | **104** |
+
+Kapitel 0 ist das erste Kapitel, das aus einer echten Unterrichtsmitschrift
+entstanden ist (`content/quellen/aufklaerung/`), nicht nur aus dem
+Schulbuch. Die Mitschrift deckt inhaltlich auch die Kapitel 1, 2, 4, 5 und
+6 ab und enthält eine Liste bekannter Übertragungsfehler - beides wartet
+noch darauf, in die entsprechenden Kapitel einzufließen.
 
 Der Stoff ist damit inhaltlich vollständig. Die Schreibregeln für weitere
 Lektionen stehen als Kommentarblock oben in `wissenskapitel-01.yaml`.
@@ -228,5 +259,9 @@ demotiviert aufhört.
 - Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
   Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
   den Prüfungstermin, wo sie wertlos sind.
-- Karteikarten, Sortier- und Zuordnungsaufgaben liegen in den YAML-Dateien,
-  werden im Frontend aber noch nicht ausgespielt.
+- Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen
+  in den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
+  Zuordnung (`matching_tasks`) und Multiple-Choice sind es inzwischen.
+- Nur Kapitel 0 (Aufklärung) ist bisher aus der Unterrichtsmitschrift
+  entstanden. Die Kapitel 1, 2, 4, 5 und 6 warten noch auf den Abgleich mit
+  den Korrekturhinweisen aus `content/quellen/aufklaerung/00-README.md`.

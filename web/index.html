@@ -67,6 +67,18 @@ textarea.rec{border-color:var(--ox)}
         text-align:center;padding:3px 0;height:fit-content}
 .beleg{margin:8px 0 0;padding-left:11px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
 .note{padding:12px 15px;font-size:13.5px;line-height:1.6;margin-top:14px}
+.mcopt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;
+       border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:14.5px}
+.mcopt.on{border-color:var(--blue);background:var(--blue-bg)}
+.mcopt.right{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.mcopt.wrong{border-color:var(--ox);background:var(--ox-bg);color:var(--ox)}
+.mcopt[disabled]{cursor:default}
+.matchrow{display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:8px 10px;
+          border-left:3px solid transparent}
+.matchrow.right{border-left-color:var(--green);background:var(--green-bg)}
+.matchrow.wrong{border-left-color:var(--ox);background:var(--ox-bg)}
+.matchrow select{flex:1;padding:8px;border:1px solid var(--rule);background:var(--card);
+                 color:var(--ink);font-family:inherit;font-size:14px}
 @media (max-width:520px){
   .status{flex-basis:62px}
   main{padding:24px 16px 70px}
@@ -208,11 +220,31 @@ const DEMO = {
     "f-01-002": { id: "f-01-002", afb: "II", mode: "aspektbasiert", minAspects: 3,
       question: "Erkläre, warum die Einberufung der Generalstände 1789 in einen offenen Konflikt mündete." },
   },
+  mc: {}, matching: {},
 };
 
 const DATA = window.LERNSTOFF || DEMO;
 const el = document.getElementById("app");
-let view = "index", lessonId = null, taskId = null;
+let view = "index", lessonId = null;
+let quizItems = [], quizIndex = 0;
+
+function quizItemsFor(les) {
+  return (les.tasks || []).map(id => {
+    if (DATA.tasks[id]) return { id, kind: "freitext" };
+    if (DATA.mc[id]) return { id, kind: "mc" };
+    if (DATA.matching[id]) return { id, kind: "matching" };
+    return null;
+  }).filter(Boolean);
+}
+function currentQuizItem() { return quizItems[quizIndex] || null; }
+function hasNextQuizItem() { return quizIndex < quizItems.length - 1; }
+function goToQuizIndex(i) {
+  quizIndex = i;
+  quizState = freshFreitextState();
+  mcState = freshMcState();
+  matchState = freshMatchState();
+  render();
+}
 
 /* --------------------------------------------------------------------------- */
 
@@ -347,9 +379,15 @@ function go(v, id) {
   Narrator.stop();
   view = v;
   if (v === "lesson" || v === "quiz") {
-    if (id) lessonId = id;
+    if (id && id !== lessonId) {
+      lessonId = id;
+      quizItems = quizItemsFor(DATA.lessons[lessonId]);
+      quizIndex = 0;
+      quizState = freshFreitextState();
+      mcState = freshMcState();
+      matchState = freshMatchState();
+    }
     const les = DATA.lessons[lessonId];
-    taskId = (les.tasks || []).find(t => DATA.tasks[t]) || null;
     if (v === "lesson") Narrator.init(les.segments);
   }
   window.scrollTo(0, 0);
@@ -358,7 +396,11 @@ function go(v, id) {
 
 function chapterProgress(ch) {
   const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
-  const tasksDone = Object.keys(Progress.tasks).filter(t => t.startsWith("f-" + ch.id.slice(-2))).length;
+  // Aufgaben-IDs folgen dem Muster <typ>-<kapitel>-<nr>, z.B. f-01-001, q-01-001,
+  // m-01-001. Nur auf "f-" zu prüfen würde Multiple-Choice und Zuordnung
+  // unterschlagen, seit es die auch gibt.
+  const code = ch.id.slice(-2);
+  const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === code).length;
   const total = (ch.counts.lessons || 0) + (ch.counts.tasks || 0);
   return total ? (done + tasksDone) / total : 0;
 }
@@ -566,6 +608,9 @@ function shell(inner) {
   <header style="border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:18px">
     <div class="eyebrow">${esc(ch ? ch.title : les.chapter || "")}</div>
     <h1 style="font-size:27px;margin-top:8px;line-height:1.15">${esc(les.title)}</h1>
+    ${les.source ? `<a href="${esc(les.source.href)}" target="_blank" rel="noopener"
+        style="display:inline-block;margin-top:10px;font-size:12.5px;color:var(--ink-soft);text-decoration:underline">
+        📄 ${esc(les.source.label)} ansehen</a>` : ""}
   </header>
   <div style="display:flex;border:1px solid var(--rule);margin-bottom:26px">
     <button id="tab-lesson" style="flex:1;padding:9px 0;font-size:13px;border-right:1px solid var(--rule);
@@ -573,7 +618,7 @@ function shell(inner) {
       color:${view === "lesson" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "lesson" ? 600 : 400}">1 · Wissensteil</button>
     <button id="tab-quiz" style="flex:1;padding:9px 0;font-size:13px;
       background:${view === "quiz" ? "var(--blue-bg)" : "transparent"};
-      color:${view === "quiz" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "quiz" ? 600 : 400}">2 · Fragenteil</button>
+      color:${view === "quiz" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "quiz" ? 600 : 400}">2 · Fragenteil${quizItems.length ? ` (${quizItems.length})` : ""}</button>
   </div>${inner}`;
 }
 
@@ -644,54 +689,71 @@ function paintPlayer() {
 
 /* ------------------------------- Fragenteil -------------------------------- */
 
-let quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false };
+function freshFreitextState() { return { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false }; }
+function freshMcState() { return { selected: null, busy: false, result: null, error: "" }; }
+function freshMatchState() { return { answer: {}, busy: false, result: null, error: "" }; }
+
+let quizState = freshFreitextState();
+let mcState = freshMcState();
+let matchState = freshMatchState();
 let recognition = null;
 
+function nextQuestionHtml() {
+  return hasNextQuizItem()
+    ? `<button class="primary" id="next-question" style="margin-top:20px">Weiter zur nächsten Frage →</button>`
+    : `<p style="margin-top:20px;font-size:13.5px;color:var(--ink-soft)">Das war die letzte Frage zu dieser Lektion.</p>`;
+}
+
 function renderQuiz() {
-  const task = DATA.tasks[taskId];
-  if (!task) {
+  const item = currentQuizItem();
+  if (!item) {
     el.innerHTML = shell(`<p style="color:var(--ink-soft)">Zu diesem Wissensteil ist noch keine Aufgabe hinterlegt.</p>`);
     return wireShell();
   }
-  const srOK = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const p = Progress.tasks[taskId];
+  const label = quizItems.length > 1
+    ? `<div class="eyebrow" style="margin-bottom:16px">Frage ${quizIndex + 1} von ${quizItems.length}</div>` : "";
+  const body = item.kind === "freitext" ? renderFreitext(item.id)
+             : item.kind === "mc" ? renderMc(item.id)
+             : renderMatching(item.id);
 
-  el.innerHTML = shell(`
-    <section class="rise">
-      <div class="panel" style="margin-bottom:22px">
-        <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
-          ${p ? ` · bisher bestes Ergebnis ${Math.round(p.best * 100)} %` : ""}</div>
-        <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
-        ${task.mode === "argumentativ" ? `<p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
-          Beide Positionen sind vertretbar. Bewertet werden Argumente und Begründung, nicht dein Ergebnis.</p>` : ""}
-      </div>
-      <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px">
-        Deine Antwort${quizState.fromSpeech ? " · aus Spracherkennung, vor dem Prüfen korrigierbar" : ""}
-      </label>
-      <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
-        placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
-        <button class="primary" id="check" ${quizState.busy ? "disabled" : ""}>
-          ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
-        ${srOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
-            style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}">
-            ${quizState.recording ? "● Aufnahme stoppen" : "Sprechen"}</button>`
-          : `<span style="font-size:12px;color:var(--gray)">Spracheingabe nur in Chrome oder Edge</span>`}
-      </div>
-      ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
-      <div id="result">${quizState.result ? resultHtml(quizState.result) : ""}</div>
-    </section>`);
-
-  const ta = el.querySelector("#answer");
-  ta.oninput = e => { quizState.answer = e.target.value; };
-  el.querySelector("#check").onclick = check;
-  const mic = el.querySelector("#mic");
-  if (mic) mic.onclick = toggleMic;
-  wireResult();
+  el.innerHTML = shell(`<section class="rise">${label}${body}</section>`);
+  wireCurrentQuiz(item);
   wireShell();
 }
 
-function resultHtml(r) {
+/* -- Freitext (LLM-Bewertung) ------------------------------------------- */
+
+function renderFreitext(taskId) {
+  const task = DATA.tasks[taskId];
+  const srOK = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const p = Progress.tasks[taskId];
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
+        ${p ? ` · bisher bestes Ergebnis ${Math.round(p.best * 100)} %` : ""}</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
+      ${task.mode === "argumentativ" ? `<p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
+        Beide Positionen sind vertretbar. Bewertet werden Argumente und Begründung, nicht dein Ergebnis.</p>` : ""}
+    </div>
+    <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px">
+      Deine Antwort${quizState.fromSpeech ? " · aus Spracherkennung, vor dem Prüfen korrigierbar" : ""}
+    </label>
+    <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
+      placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
+      <button class="primary" id="check" ${quizState.busy ? "disabled" : ""}>
+        ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
+      ${srOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
+          style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}">
+          ${quizState.recording ? "● Aufnahme stoppen" : "Sprechen"}</button>`
+        : `<span style="font-size:12px;color:var(--gray)">Spracheingabe nur in Chrome oder Edge</span>`}
+    </div>
+    ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
+    <div id="result">${quizState.result ? resultHtml(quizState.result, taskId) : ""}</div>
+    ${quizState.result ? nextQuestionHtml() : ""}`;
+}
+
+function resultHtml(r, taskId) {
   const S = { erfuellt: ["erfüllt", "var(--green)", "var(--green-bg)"],
               teilweise: ["teilweise", "var(--ochre)", "var(--ochre-bg)"],
               fehlt: ["fehlt", "var(--gray)", "var(--gray-bg)"] };
@@ -749,7 +811,7 @@ function wireResult() {
   });
 }
 
-async function check() {
+async function check(taskId) {
   if (quizState.answer.trim().length < 10) {
     quizState.error = "Schreib oder sprich zuerst eine Antwort.";
     return renderQuiz();
@@ -759,12 +821,10 @@ async function check() {
   quizState.busy = true; quizState.error = ""; quizState.result = null;
   renderQuiz();
   try {
-    const res = await fetch("/api/evaluate", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+    const r = await api("/api/evaluate", {
+      method: "POST",
       body: JSON.stringify({ taskId, answer: quizState.answer, fromSpeech: quizState.fromSpeech }),
     });
-    if (!res.ok) throw new Error("Der Server konnte die Antwort nicht bewerten.");
-    const r = await res.json();
     if (r.error) throw new Error(r.error);
     quizState.result = r;
     // Der Server hat den Versuch bereits gespeichert (siehe /api/evaluate) -
@@ -800,11 +860,136 @@ function toggleMic() {
   renderQuiz();
 }
 
+/* -- Multiple-Choice (Server prüft, kein LLM nötig) ---------------------- */
+
+function renderMc(taskId) {
+  const task = DATA.mc[taskId];
+  const s = mcState;
+  const answered = !!s.result;
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Frage ${esc(task.id)} · AFB ${esc(task.afb)} · Multiple-Choice</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
+    </div>
+    <div>
+      ${task.options.map((opt, i) => {
+        let cls = "mcopt";
+        if (answered && i === s.result.correctIndex) cls += " right";
+        else if (answered && i === s.selected) cls += " wrong";
+        else if (!answered && s.selected === i) cls += " on";
+        return `<button class="${cls}" data-opt="${i}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+      }).join("")}
+    </div>
+    ${!answered ? `<button class="primary" id="check-mc" style="margin-top:6px" ${s.selected === null || s.busy ? "disabled" : ""}>
+      ${s.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>` : ""}
+    ${s.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(s.error)}</p>` : ""}
+    ${answered ? `<div class="rise" style="margin-top:16px">
+      <p style="margin:0;font-size:14.5px;font-weight:500;color:${s.result.correct ? "var(--green)" : "var(--ox)"}">
+        ${s.result.correct ? "Richtig." : "Leider falsch."}</p>
+      ${s.result.explanation ? `<p style="margin:8px 0 0;font-size:14px;color:var(--ink-soft)">${esc(s.result.explanation)}</p>` : ""}
+    </div>` : ""}
+    ${answered ? nextQuestionHtml() : ""}`;
+}
+
+async function checkMc(taskId) {
+  mcState.busy = true; mcState.error = "";
+  renderQuiz();
+  try {
+    const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: mcState.selected }) });
+    mcState.result = r;
+    await loadProgress().catch(() => {});
+  } catch (e) {
+    mcState.error = e.message;
+  }
+  mcState.busy = false;
+  renderQuiz();
+}
+
+/* -- Zuordnung (Server prüft, kein LLM nötig) ----------------------------- */
+
+function renderMatching(taskId) {
+  const task = DATA.matching[taskId];
+  const s = matchState;
+  const answered = !!s.result;
+  const allAnswered = task.left.every(l => s.answer[l.id]);
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Zuordnung ${esc(task.id)} · AFB ${esc(task.afb)}</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.prompt)}</p>
+    </div>
+    ${task.left.map(l => {
+      const chosen = s.answer[l.id] || "";
+      const right = answered && s.result.results[l.id] !== undefined
+        ? (s.result.results[l.id] ? "right" : "wrong") : "";
+      return `<div class="matchrow ${right}">
+        <div style="flex:1;font-size:14.5px">${esc(l.text)}</div>
+        <select data-left="${l.id}" ${answered ? "disabled" : ""}>
+          <option value="">– wählen –</option>
+          ${task.right.map(r => `<option value="${r.id}" ${chosen === r.id ? "selected" : ""}>${esc(r.text)}</option>`).join("")}
+        </select>
+      </div>`;
+    }).join("")}
+    ${!answered ? `<button class="primary" id="check-match" style="margin-top:6px" ${!allAnswered || s.busy ? "disabled" : ""}>
+      ${s.busy ? "Wird geprüft …" : "Zuordnung prüfen"}</button>` : ""}
+    ${s.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(s.error)}</p>` : ""}
+    ${answered ? `<p style="margin-top:16px;font-size:14.5px">${s.result.correctCount} von ${s.result.total} richtig zugeordnet.</p>` : ""}
+    ${answered ? nextQuestionHtml() : ""}`;
+}
+
+async function checkMatching(taskId) {
+  matchState.busy = true; matchState.error = "";
+  renderQuiz();
+  try {
+    const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: matchState.answer }) });
+    matchState.result = r;
+    await loadProgress().catch(() => {});
+  } catch (e) {
+    matchState.error = e.message;
+  }
+  matchState.busy = false;
+  renderQuiz();
+}
+
+/* -- gemeinsame Verdrahtung ------------------------------------------------ */
+
+function wireCurrentQuiz(item) {
+  if (item.kind === "freitext") {
+    const ta = el.querySelector("#answer");
+    if (ta) ta.oninput = e => { quizState.answer = e.target.value; };
+    const chk = el.querySelector("#check");
+    if (chk) chk.onclick = () => check(item.id);
+    const mic = el.querySelector("#mic");
+    if (mic) mic.onclick = toggleMic;
+    wireResult();
+  } else if (item.kind === "mc") {
+    el.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+      mcState.selected = +b.dataset.opt;
+      renderQuiz();
+    });
+    const chk = el.querySelector("#check-mc");
+    if (chk) chk.onclick = () => checkMc(item.id);
+  } else if (item.kind === "matching") {
+    el.querySelectorAll("[data-left]").forEach(sel => sel.onchange = e => {
+      if (e.target.value) matchState.answer[e.target.dataset.left] = e.target.value;
+      else delete matchState.answer[e.target.dataset.left];
+      renderQuiz();
+    });
+    const chk = el.querySelector("#check-match");
+    if (chk) chk.onclick = () => checkMatching(item.id);
+  }
+  const next = el.querySelector("#next-question");
+  if (next) next.onclick = () => goToQuizIndex(quizIndex + 1);
+}
+
 /* --------------------------------------------------------------------------- */
 
 function wireShell() {
   const b = el.querySelector("#back");
-  if (b) b.onclick = () => { quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false }; go("index"); };
+  if (b) b.onclick = () => {
+    quizState = freshFreitextState(); mcState = freshMcState(); matchState = freshMatchState();
+    lessonId = null; quizItems = []; quizIndex = 0;
+    go("index");
+  };
   const tl = el.querySelector("#tab-lesson"), tq = el.querySelector("#tab-quiz");
   if (tl) tl.onclick = () => go("lesson");
   if (tq) tq.onclick = () => go("quiz");

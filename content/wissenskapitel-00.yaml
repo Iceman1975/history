@@ -1,0 +1,285 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 0: Die Aufklärung
+#
+# SCHREIBREGELN für diese Texte (sie werden VORGELESEN, nicht gelesen):
+#   - Kurze Hauptsätze. Keine verschachtelten Nebensätze.
+#   - Keine Abkürzungen: nicht "z. B.", "ca.", "u. a." - immer ausschreiben.
+#     Die Sprachausgabe liest sie falsch, und die Satzerkennung bricht daran.
+#   - Zahlen als Ziffern sind in Ordnung (1789 wird korrekt gelesen).
+#     Ordnungszahlen wie "17." ebenfalls - der Satzsplitter erkennt sie.
+#   - Keine Klammern und Fußnoten. Was wichtig ist, gehört in den Satz.
+#   - 120 bis 180 Wörter pro Abschnitt. Das sind etwa 50 bis 70 Sekunden.
+#
+# teaches: Verweis auf die Aspekte, die dieser Abschnitt vermittelt.
+#   Format "aufgabenId:aspektId". Damit kann die App nach dem Fragenteil
+#   gezielt zu dem Abschnitt zurückspringen, der eine Lücke erklärt.
+#
+# Quelle: content/quellen/aufklaerung/ - Transkription der Unterrichtsmitschrift.
+# Diese Texte sind KEINE Kopie der Mitschrift, sondern eigens für die
+# Sprachausgabe geschriebene Lerntexte auf ihrer Grundlage.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-00-01
+    topic: kap-00-01
+    title: "Was ist Aufklärung?"
+    guiding_question: >-
+      Warum wurde eine beiläufige Frage in einer Fußnote zum Wahlspruch
+      einer ganzen Epoche?
+    estimated_seconds: 280
+    follow_up_tasks: [f-00-001, q-00-001, q-00-002, q-00-003]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S01-03", label: "Mitschrift S. 1–3"}
+    segments:
+
+      - id: s1
+        heading: "Eine Frage in einer Fußnote"
+        teaches: []
+        text: >-
+          Im Jahr 1783 schrieb ein Berliner Prediger einen kurzen Aufsatz
+          über die Zivilehe. Er hieß Johann Friedrich Zöllner. In einer
+          Fußnote stellte er eine Frage, die er selbst kaum beachtete. Er
+          fragte: Was ist Aufklärung? Er schrieb, diese Frage sei fast so
+          wichtig wie die Frage, was Wahrheit ist. Man solle sie
+          beantworten, bevor man überhaupt mit dem Aufklären beginne. Diese
+          beiläufige Frage löste eine öffentliche Debatte aus. Ein Jahr
+          später, im Dezember 1784, lieferte Immanuel Kant die berühmteste
+          Antwort. Aufklärung sei der Ausgang des Menschen aus seiner
+          selbstverschuldeten Unmündigkeit. Sein Wahlspruch dazu lautete:
+          Sapere aude. Habe Mut, dich deines eigenen Verstandes zu
+          bedienen. Selbstverschuldet heißt dabei nicht, dass der Mensch
+          dumm ist. Kant meinte: Der Mensch ist zu bequem und zu ängstlich,
+          selbst zu denken.
+
+      - id: s2
+        heading: "Das Licht der Vernunft"
+        teaches: ["f-00-001:a2"]
+        text: >-
+          Aufklärung war eine Denkrichtung, die sich im siebzehnten und
+          achtzehnten Jahrhundert in ganz Europa ausbreitete. Im Deutschen
+          spricht man vom Licht der Vernunft. Im Französischen heißt die
+          Epoche das Jahrhundert der Lichter. Im Englischen heißt sie
+          Enlightenment. Diese Lichtmetapher ist kein Zufall. Sie steckt in
+          allen drei Sprachen und beschreibt ein Programm. Die Vernunft
+          sollte wie ein Licht den Aberglauben und die Willkür vertreiben.
+          Die Aufklärer erklärten die Vernunft zur einzigen Quelle der
+          Erkenntnis. Nicht mehr die Kirche, nicht mehr der Herrscher,
+          nicht mehr die Überlieferung sollten entscheiden, was wahr und
+          was richtig ist. Sondern der eigene, geprüfte Verstand. Das
+          klingt heute selbstverständlich. Im achtzehnten Jahrhundert war
+          es eine Kampfansage an fast jede bestehende Ordnung.
+
+      - id: s3
+        heading: "Drei Gegner"
+        teaches: ["f-00-001:a1"]
+        text: >-
+          Die Aufklärung richtete sich gegen drei Gegner gleichzeitig. Der
+          erste Gegner war die kirchliche Ordnung. Sie begründete Wahrheit
+          durch Offenbarung und Dogma. Die Aufklärer forderten stattdessen
+          Toleranz, Religionsfreiheit und die Prüfung durch Vernunft. Genau
+          dafür kämpfte der Denker Voltaire. Der zweite Gegner war die
+          feudale Ordnung. Dort entschied allein die Geburt über den Rang
+          eines Menschen. Die Aufklärer forderten Gleichheit vor dem
+          Gesetz. Der dritte Gegner war die absolutistische Herrschaft. Ein
+          Herrscher regierte dort unbegrenzt, angeblich von Gottes Gnaden.
+          Die Aufklärer forderten Gewaltenteilung, Volkssouveränität und
+          Menschenrechte. Diese drei Forderungen kommen nicht von
+          irgendwoher. Sie stammen von einzelnen Denkern, die genau diese
+          drei Gegner ins Visier nahmen. Von ihnen handelt eine der
+          nächsten Lektionen.
+
+      - id: s4
+        heading: "Beobachten, nachdenken, prüfen"
+        teaches: ["f-00-001:a3"]
+        text: >-
+          Die Aufklärung griff nicht nur einzelne Lehren an. Sie
+          veränderte die Art, wie Menschen überhaupt zu einer Wahrheit
+          kommen wollten. Vorher galt: Etwas ist wahr, weil es schon immer
+          so gesagt wurde, oder weil eine Autorität es verkündet hat. Die
+          Aufklärer übernahmen stattdessen die Methode der neuen
+          Naturwissenschaft. Man beobachtet. Man denkt selbst nach. Man
+          prüft das Ergebnis. Diese Methode stammte ursprünglich von
+          Forschern wie Newton. Die Aufklärer übertrugen sie auf
+          Gesellschaft, Staat und Religion. Ein Erzieher dieser Zeit
+          brachte seinen Schülern genau das bei: selbst hinschauen und
+          nachdenken, statt zu glauben, was im Buch steht. Diese Haltung
+          war der eigentliche Bruch mit der alten Welt. Nicht eine neue
+          Meinung war entscheidend, sondern eine neue Methode, überhaupt zu
+          einer Meinung zu kommen.
+
+  # -------------------------------------------------------------------------
+  - id: l-00-02
+    topic: kap-00-02
+    title: "Wie sich die Aufklärung verbreitete"
+    guiding_question: >-
+      Wie verbreiteten sich neue Ideen, lange bevor es Zeitungen für alle
+      gab?
+    estimated_seconds: 290
+    follow_up_tasks: [f-00-002, q-00-004, q-00-005]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S01-03", label: "Mitschrift S. 1–3"}
+    segments:
+
+      - id: s1
+        heading: "Eine Bewegung der gebildeten Minderheit"
+        teaches: ["f-00-002:a1"]
+        text: >-
+          Die Aufklärung war am Anfang keine Massenbewegung. Sie war die
+          Sache einer kleinen, gebildeten Gruppe. Das zeigen Bilder aus
+          dieser Zeit sehr deutlich. Sie zeigen oft einen Salon oder eine
+          Lesegesellschaft. Im Raum sitzen Menschen im Halbkreis. An den
+          Wänden hängen Ölgemälde. Kerzen leuchten. Diese Bildelemente
+          sind keine bloße Ausschmückung. Der Halbkreis zeigt ein Gespräch
+          unter Gleichen, keinen Vortrag von oben herab. Die Ölgemälde
+          zeigen ein wohlhabendes Publikum aus Adel und Bürgertum. Die
+          Kerzen greifen wieder das Motiv vom Licht der Vernunft auf. Die
+          meisten Menschen im Land blieben von solchen Gesprächen
+          ausgeschlossen. Viele blieben der neuen Kritik gegenüber sogar
+          skeptisch. Wer sein Leben lang gelernt hatte, die bestehende
+          Ordnung sei gottgewollt, empfand Kritik daran nicht als
+          Befreiung, sondern als Bedrohung.
+
+      - id: s2
+        heading: "Lesegesellschaften und Kaffeehäuser"
+        teaches: ["f-00-002:a2"]
+        text: >-
+          Trotzdem verbreiteten sich die neuen Ideen. Bücher und
+          Zeitschriften waren teuer. Deshalb schlossen sich Menschen zu
+          Lesegesellschaften zusammen und legten ihr Geld zusammen. So
+          konnten sich auch weniger wohlhabende Bürger Zeitschriften und
+          Bücher leisten. Wichtiger als das Geld war aber ein neues
+          Prinzip. In diesen Gesellschaften zählte das bessere Argument,
+          nicht der höhere Stand. Ein reicher Kaufmann und ein Adliger
+          diskutierten dort auf gleicher Stufe. Zusammen mit den Salons
+          und den Kaffeehäusern entstand so etwas völlig Neues. Man nennt
+          es heute die bürgerliche Öffentlichkeit. Dort wurden Fragen
+          verhandelt, die vorher nur Fürsten und Bischöfen zustanden. Auch
+          Freimaurerlogen gehörten zu diesen neuen Orten. Sie alle waren
+          die Kanäle, durch die sich die Ideen der Aufklärung langsam
+          verbreiteten, lange bevor es Zeitungen für alle gab.
+
+      - id: s3
+        heading: "Lernen durch eigene Beobachtung"
+        teaches: ["f-00-002:a3"]
+        text: >-
+          Auch die Erziehung veränderte sich in dieser Zeit. Der Pfarrer
+          und Pädagoge Christian Gotthilf Salzmann gründete 1784 eine
+          Schule in Thüringen. Sie hieß Schnepfenthal. Salzmann gehörte zu
+          einer Gruppe von Reformpädagogen, die man Philanthropen nannte,
+          also Menschenfreunde. Seine Grundidee war einfach. Kinder
+          sollten nicht nur auswendig lernen, was in Büchern steht. Sie
+          sollten selbst beobachten und selbst nachdenken. Ein bekanntes
+          Beispiel ist ein einfacher Kanarienvogel. Statt einen Steckbrief
+          über Vögel auswendig zu lernen, sollten die Schüler das Tier
+          lange und genau betrachten. Dazu kam für Salzmann auch
+          körperliche Bewegung als Teil der Bildung. Diese Methode war
+          Aufklärung im Klassenzimmer. Genau wie in den Lesegesellschaften
+          ging es um dasselbe Prinzip: selbst denken, statt nur zu
+          glauben, was eine Autorität sagt.
+
+      - id: s4
+        heading: "Bereit für neue Baupläne"
+        teaches: []
+        text: >-
+          Lesegesellschaften, Salons und neue Schulen hatten über
+          Jahrzehnte etwas geschaffen. Eine wachsende Zahl von Menschen
+          war es gewohnt, selbst zu denken und eigene Fragen zu stellen.
+          Diese Menschen begannen auch, ganz konkrete politische
+          Forderungen zu formulieren. Sie forderten die Aufhebung alter
+          Vorrechte, eine gerechtere Verteilung der Steuerlast und ein
+          Mitspracherecht in der Politik. Doch eine Forderung allein
+          reicht nicht. Es fehlten noch die genauen Baupläne für einen
+          Staat ohne einen allmächtigen König. Diese Baupläne lieferten
+          drei politische Denker, deren Namen bis heute bekannt sind: John
+          Locke, Charles de Montesquieu und Jean-Jacques Rousseau. Jeder
+          von ihnen beantwortete eine andere Frage. Einer fragte, woher
+          Herrschaft ihr Recht nimmt. Einer fragte, wie man Machtmissbrauch
+          verhindert. Einer fragte, wer im Staat eigentlich das letzte
+          Wort haben sollte. Ihre Antworten stehen im Mittelpunkt der
+          nächsten Lektion.
+
+  # -------------------------------------------------------------------------
+  - id: l-00-03
+    topic: kap-00-03
+    title: "Locke, Montesquieu und Rousseau"
+    guiding_question: >-
+      Welche drei Denker lieferten die Bauanleitung für einen Staat ohne
+      einen König von Gottes Gnaden?
+    estimated_seconds: 300
+    follow_up_tasks: [f-00-003, q-00-006, q-00-007, m-00-001, s-00-001]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S04-09", label: "Mitschrift S. 4–9"}
+    segments:
+
+      - id: s1
+        heading: "Locke: Ein Vertrag mit Bedingungen"
+        teaches: ["f-00-003:a1"]
+        text: >-
+          John Locke stellte eine einfache, aber folgenreiche Idee auf.
+          Freigeborene Menschen unterordnen sich einer Regierung
+          freiwillig. Das nennt man den Gesellschaftsvertrag. Wichtig ist
+          aber die Bedingung, die oft vergessen wird. Dieser Vertrag gilt
+          nicht bedingungslos und für immer. Der Staat muss im Gegenzug
+          die natürlichen Rechte der Menschen schützen. Dazu zählen für
+          Locke Leben, Freiheit und Eigentum. Tut der Staat das nicht,
+          verliert er seine Berechtigung. Dann darf das Volk ihn absetzen.
+          Locke nennt das ein Widerstandsrecht. Freiwillig heißt bei Locke
+          also nicht: einmal unterschrieben, für immer gültig. Diese Idee
+          wurde später sehr konkret. Sie steht im Kern der amerikanischen
+          Unabhängigkeitserklärung von 1776. Dort heißt es, Regierungen
+          leiten ihre gerechte Macht aus der Zustimmung der Regierten ab.
+
+      - id: s2
+        heading: "Montesquieu: Macht muss Macht begrenzen"
+        teaches: ["f-00-003:a2"]
+        text: >-
+          Charles de Montesquieu stellte eine andere Frage. Locke fragte,
+          woher Herrschaft ihr Recht hat. Montesquieu fragte, wie man
+          verhindert, dass diese Macht missbraucht wird. Seine Antwort war
+          die Gewaltenteilung. Er teilte die staatliche Gewalt in drei
+          Teile. Die Legislative macht die Gesetze. Die Exekutive führt
+          sie aus. Die Judikative spricht im Streitfall Recht. Diese drei
+          Gewalten sollten in unterschiedlichen Händen liegen. So kann
+          keine einzelne Person oder Gruppe die gesamte Macht im Staat an
+          sich reißen. Montesquieu veröffentlichte diese Idee 1748 in
+          seinem Werk Vom Geist der Gesetze. Erfunden hat er die
+          Gewaltenteilung nicht ganz allein, erste Ansätze finden sich
+          schon bei Locke. Aber Montesquieu machte daraus ein
+          durchdachtes System. Als Vorbild diente ihm dabei die englische
+          Verfassungspraxis seiner Zeit.
+
+      - id: s3
+        heading: "Rousseau: Die Herrschaft des Volkes"
+        teaches: ["f-00-003:a3"]
+        text: >-
+          Jean-Jacques Rousseau stellte eine dritte, noch grundsätzlichere
+          Frage. Wer ist im Staat eigentlich der wahre Herrscher? Seine
+          Antwort lautete: das Volk selbst, und niemand sonst. Alle
+          Staatsgewalt geht vom Volk aus. Das nennt man Volkssouveränität,
+          und es ist bis heute ein Grundprinzip der Demokratie. Ein
+          Herrscher regiert für Rousseau nur so lange, wie das Volk ihm
+          zustimmt. Rousseau bevorzugte deshalb die Republik, also eine
+          Staatsform ohne Monarchie. In einer Republik orientiert sich die
+          Politik am Gemeinwohl, nicht am Willen eines Einzelnen. Rousseau
+          veröffentlichte diese Idee 1762 in seinem Werk Der
+          Gesellschaftsvertrag. Der Satz Alle Staatsgewalt geht vom Volke
+          aus steht heute wörtlich im deutschen Grundgesetz, in Artikel
+          zwanzig. Der Satz direkt danach im Grundgesetz stammt inhaltlich
+          wiederum von Montesquieu.
+
+      - id: s4
+        heading: "Von der Theorie zur Wirklichkeit"
+        teaches: []
+        text: >-
+          Diese drei Antworten blieben nicht graue Theorie in
+          irgendwelchen Büchern. Sie wurden zur Grundlage wirklicher
+          politischer Umwälzungen. Lockes Idee vom Widerstandsrecht findet
+          sich in der amerikanischen Unabhängigkeitserklärung von 1776
+          wieder. Die Ideen von Montesquieu und Rousseau fließen 1791 in
+          die erste französische Verfassung ein. Auch die Erklärung der
+          Menschen- und Bürgerrechte von 1789 beruht auf diesen Gedanken.
+          Damit lieferten drei Denker, die selbst nie ein Staatsamt
+          innehatten, die Bauanleitung für eine politische Ordnung, die
+          bis heute in weiten Teilen der Welt gilt. Ein Beispiel für den
+          langen Atem dieser Ideen ist Frankreich im Jahr 1789. Dort
+          verändert sich innerhalb weniger Monate eine jahrhundertealte
+          Ordnung. Wie das im Einzelnen geschah, zeigt das nächste
+          Kapitel.

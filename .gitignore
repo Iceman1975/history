@@ -1,6 +1,7 @@
 .env
 web/audio/
 web/content.js
+web/quellen/
 data/
 __pycache__/
 *.pyc

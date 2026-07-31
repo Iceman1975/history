@@ -1,0 +1,277 @@
+# Fragenkatalog - Kapitel 0: Die Aufklärung
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Pilotkapitel: erstes Kapitel, das aus der Unterrichtsmitschrift (siehe
+# content/quellen/aufklaerung/) entstanden ist, statt nur aus dem Schulbuch.
+# Steht chronologisch vor Kapitel 1 (order: 0) - die Ideen hier sind die
+# Voraussetzung für die Revolution von 1789.
+#
+# afb: I = Reproduktion, II = Reorganisation/Zusammenhang, III = Reflexion/Urteil
+# weight: Gewicht des Aspekts bei der Punktberechnung (1 = Randaspekt, 3 = Kern)
+
+chapter:
+  id: kap-00
+  title: Die Aufklärung
+  order: 0
+  guiding_question: >-
+    Woher kamen die Ideen, die die Revolutionen von 1776 und 1789
+    erst begründbar machten?
+
+topics:
+  - id: kap-00-01
+    title: "Was ist Aufklärung?"
+  - id: kap-00-02
+    title: "Wie sich die Aufklärung verbreitete"
+  - id: kap-00-03
+    title: "Locke, Montesquieu und Rousseau"
+
+# ---------------------------------------------------------------------------
+# AFB I - Reihenfolge
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-00-001
+    topic: kap-00-03
+    afb: I
+    prompt: "Bringe die Werke und Ereignisse in die richtige zeitliche Reihenfolge."
+    items:
+      - "Locke: Zwei Abhandlungen über die Regierung (1689)"
+      - "Montesquieu: Vom Geist der Gesetze (1748)"
+      - "Rousseau: Der Gesellschaftsvertrag (1762)"
+      - "Zöllner stellt die Frage „Was ist Aufklärung?“ (1783)"
+      - "Kant antwortet mit „Sapere aude!“ (1784)"
+    note: >-
+      Zeigt, dass die politische Theorie der Aufklärung schon Jahrzehnte alt
+      war, bevor die berühmte Definitionsdebatte überhaupt begann.
+
+# ---------------------------------------------------------------------------
+# AFB II - Zuordnung
+# ---------------------------------------------------------------------------
+
+matching_tasks:
+  - id: m-00-001
+    topic: kap-00-03
+    afb: II
+    prompt: "Ordne jedem Denker seine Kernidee zu."
+    pairs:
+      - left: "John Locke"
+        right: "Gesellschaftsvertrag mit Widerstandsrecht, wenn der Staat Leben, Freiheit oder Eigentum nicht schützt"
+      - left: "Charles de Montesquieu"
+        right: "Gewaltenteilung in Legislative, Exekutive und Judikative verhindert Machtkonzentration"
+      - left: "Jean-Jacques Rousseau"
+        right: "Volkssouveränität: alle Staatsgewalt geht vom Volk aus"
+      - left: "Voltaire"
+        right: "Kritik an kirchlicher Bevormundung, Forderung nach Toleranz und Religionsfreiheit"
+
+# ---------------------------------------------------------------------------
+# AFB I - Multiple-Choice
+# ---------------------------------------------------------------------------
+
+multiple_choice_tasks:
+  - id: q-00-001
+    topic: kap-00-01
+    afb: I
+    question: "Wer stellte 1783 in einer Fußnote die Frage 'Was ist Aufklärung?'"
+    options:
+      - "Immanuel Kant"
+      - "Johann Friedrich Zöllner"
+      - "Christian Gotthilf Salzmann"
+      - "Jean-Jacques Rousseau"
+    correct: 1
+    explanation: >-
+      Zöllner stellte die Frage 1783 in der Berlinischen Monatsschrift.
+      Kant lieferte im Dezember 1784 in derselben Zeitschrift die
+      berühmteste Antwort.
+
+  - id: q-00-002
+    topic: kap-00-01
+    afb: I
+    question: "Was bedeutet Kants Wahlspruch 'Sapere aude'?"
+    options:
+      - "Gehorche der Obrigkeit"
+      - "Habe Mut, dich deines eigenen Verstandes zu bedienen"
+      - "Vertraue der Tradition deiner Vorfahren"
+      - "Glaube nur, was die Kirche lehrt"
+    correct: 1
+    explanation: >-
+      Wörtlich 'Wage zu wissen'. Kant wirft dem Menschen keine Dummheit vor,
+      sondern Bequemlichkeit und Angst, den eigenen Verstand zu benutzen.
+
+  - id: q-00-003
+    topic: kap-00-01
+    afb: II
+    question: "Wogegen richtete sich die Aufklärung NICHT in erster Linie?"
+    options:
+      - "kirchliche Dogmen und Offenbarungswahrheit"
+      - "die feudale Ständeordnung"
+      - "unbegrenzte absolutistische Herrschaft"
+      - "die naturwissenschaftliche Methode des Beobachtens und Prüfens"
+    correct: 3
+    explanation: >-
+      Die Aufklärung übernahm die Methode der neuzeitlichen
+      Naturwissenschaft - Beobachten, Nachdenken, Prüfen - und wandte sie auf
+      Gesellschaft, Staat und Religion an. Sie richtete sich gegen kirchliche,
+      feudale und absolutistische Traditionen.
+
+  - id: q-00-004
+    topic: kap-00-02
+    afb: I
+    question: "In welchem Jahr gründete Christian Gotthilf Salzmann seine Erziehungsanstalt Schnepfenthal?"
+    options:
+      - "1774"
+      - "1784"
+      - "1794"
+      - "1804"
+    correct: 1
+    explanation: >-
+      1784, in Thüringen. Salzmann gehörte zu den Philanthropen, die auf
+      eigene Beobachtung statt Auswendiglernen setzten.
+
+  - id: q-00-005
+    topic: kap-00-02
+    afb: II
+    question: "Was unterschied eine Lesegesellschaft von der ständischen Ordnung ihrer Zeit?"
+    options:
+      - "Nur Adlige durften Mitglied werden"
+      - "Das bessere Argument zählte, nicht der höhere Stand"
+      - "Nur Geistliche durften vorlesen"
+      - "Frauen hatten dort das alleinige Rederecht"
+    correct: 1
+    explanation: >-
+      In Lesegesellschaften, Salons und Kaffeehäusern galt ein neues Prinzip:
+      Gespräch unter Gleichen. Das machte sie zu einer Keimzelle der
+      bürgerlichen Öffentlichkeit.
+
+  - id: q-00-006
+    topic: kap-00-03
+    afb: I
+    question: "Wer entwickelte das Prinzip der Gewaltenteilung in Legislative, Exekutive und Judikative?"
+    options:
+      - "John Locke"
+      - "Charles de Montesquieu"
+      - "Jean-Jacques Rousseau"
+      - "Voltaire"
+    correct: 1
+    explanation: >-
+      Montesquieu machte die Gewaltenteilung 1748 in 'Vom Geist der Gesetze'
+      zum System. Vorbild war die englische Verfassungspraxis.
+
+  - id: q-00-007
+    topic: kap-00-03
+    afb: II
+    question: "Welcher Satz beschreibt Rousseaus Volkssouveränität am besten?"
+    options:
+      - "Der König regiert von Gottes Gnaden"
+      - "Alle Staatsgewalt geht vom Volke aus"
+      - "Nur wer genug Steuern zahlt, darf mitbestimmen"
+      - "Die Kirche legitimiert die weltliche Herrschaft"
+    correct: 1
+    explanation: >-
+      Rousseaus Grundprinzip steckt wörtlich in Artikel 20 des Grundgesetzes.
+      Locke dagegen fragt, WANN Herrschaft ihr Recht verliert - nicht WER
+      der eigentliche Souverän ist.
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-00-001
+    topic: kap-00-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, wogegen sich die Aufklärung richtete und mit welcher
+      Vorstellung von Erkenntnis sie das begründete.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Sie richtete sich gegen kirchliche, feudale und absolutistische
+          Traditionen - also gegen Offenbarungswahrheit, Geburtsstand als
+          Vorrecht und unbegrenzte Herrschaft.
+      - id: a2
+        weight: 3
+        text: >-
+          Sie erklärte die Vernunft zur einzigen Quelle der Erkenntnis
+          ("Licht der Vernunft"), nicht mehr Autorität oder Überlieferung.
+      - id: a3
+        weight: 2
+        text: >-
+          Sie übertrug die Methode der Naturwissenschaft - Beobachten,
+          Nachdenken, Prüfen - auf Gesellschaft, Staat und Religion.
+    misconceptions:
+      - id: mk-00-001
+        text: "Die Aufklärung lehnte Religion grundsätzlich ab."
+        correction: >-
+          Die meisten Aufklärer kritisierten kirchliche Macht und starre
+          Dogmen, nicht den Glauben an sich. Gefordert wurden Toleranz und
+          Religionsfreiheit, nicht Areligiosität.
+
+  - id: f-00-002
+    topic: kap-00-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Aufklärung zunächst eine Bewegung einer kleinen
+      Gruppe war und wie sich ihre Ideen trotzdem verbreiteten.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 2
+        text: >-
+          Die Aufklärung war zunächst eine Bewegung einer gebildeten
+          Minderheit, nicht der breiten Bevölkerung.
+      - id: a2
+        weight: 3
+        text: >-
+          Lesegesellschaften, Salons und Kaffeehäuser verbreiteten die Ideen -
+          dort zählte das bessere Argument, nicht der höhere Stand.
+      - id: a3
+        weight: 2
+        text: >-
+          Auch die Erziehung veränderte sich: Reformpädagogen wie Salzmann
+          setzten auf eigene Beobachtung statt auf Auswendiglernen.
+    misconceptions:
+      - id: mk-00-002
+        text: "Die Ideen der Aufklärung erreichten von Anfang an die gesamte Bevölkerung."
+        correction: >-
+          Die meisten Menschen blieben skeptisch oder gleichgültig. Wer sein
+          Leben lang gelernt hatte, die Ordnung sei gottgewollt, empfand
+          Kritik daran eher als bedrohlich denn als Befreiung.
+
+  - id: f-00-003
+    topic: kap-00-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre die zentralen politischen Ideen von Locke, Montesquieu und
+      Rousseau und ordne sie den richtigen Denkern zu.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Locke: Der Gesellschaftsvertrag gilt nur unter einer Bedingung -
+          der Staat muss Leben, Freiheit und Eigentum schützen. Tut er das
+          nicht, hat das Volk ein Widerstandsrecht.
+      - id: a2
+        weight: 3
+        text: >-
+          Montesquieu forderte Gewaltenteilung in Legislative, Exekutive und
+          Judikative, damit keine Person die Macht allein an sich reißt.
+      - id: a3
+        weight: 3
+        text: >-
+          Rousseau vertrat die Volkssouveränität: Alle Staatsgewalt geht vom
+          Volk aus, ein Herrscher regiert nur mit dessen Zustimmung.
+    misconceptions:
+      - id: mk-00-003
+        text: "Rousseaus Volkssouveränität und Montesquieus Gewaltenteilung sind dieselbe Idee."
+        correction: >-
+          Montesquieu fragt, WIE man Machtmissbrauch verhindert (Teilung der
+          Gewalten). Rousseau fragt, WER der eigentliche Souverän ist
+          (das Volk, nicht der König). Beide Antworten fließen 1791 in die
+          französische Verfassung ein, sind aber verschiedene Ideen.
