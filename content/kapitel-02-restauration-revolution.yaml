@@ -1,0 +1,504 @@
+# Fragenkatalog - Kapitel 2: Deutschland zwischen Restauration und Revolution
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Struktur identisch zu Kapitel 1. Siehe dort für die Feldkonventionen.
+
+chapter:
+  id: kap-02
+  title: "Einigkeit und Recht und Freiheit? - Restauration und Revolution"
+  order: 2
+
+topics:
+  - id: kap-02-01
+    title: "Der Wiener Kongress: Restauration, Neuordnung, Deutscher Bund"
+  - id: kap-02-02
+    title: "Vormärz und Protest: Wartburgfest und Hambacher Fest"
+  - id: kap-02-03
+    title: "Die Revolution von 1848/49: Barrikaden, Paulskirche, Scheitern"
+
+# ---------------------------------------------------------------------------
+# AFB I - Faktenkarten
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-02-001
+    topic: kap-02-01
+    afb: I
+    front: "Nenne die drei Leitprinzipien des Wiener Kongresses."
+    back: >-
+      Restauration: Wiederherstellung der Ordnung von vor 1789.
+      Legitimität: Nur angestammte Herrscherhäuser sind rechtmäßig.
+      Solidarität: Die Fürsten unterstützen sich gegenseitig gegen Revolutionen.
+      Dazu kam das Ziel eines Gleichgewichts der Großmächte.
+    tags: [begriff]
+
+  - id: c-02-002
+    topic: kap-02-01
+    afb: I
+    front: "Wer leitete den Wiener Kongress und wann tagte er?"
+    back: >-
+      September 1814 bis Juni 1815 in Wien, geleitet vom österreichischen
+      Staatskanzler Fürst Metternich. Er wurde zur prägenden Figur der
+      folgenden Jahrzehnte - die Epoche heißt nach ihm auch „Metternichsches System“.
+    tags: [datum]
+
+  - id: c-02-003
+    topic: kap-02-01
+    afb: I
+    front: "Was war der Deutsche Bund - und was war er nicht?"
+    back: >-
+      Ein loser Staatenbund von 39 souveränen Staaten (1815), mit der
+      Bundesversammlung in Frankfurt am Main unter österreichischem Vorsitz.
+      Er war KEIN Bundesstaat: kein Staatsoberhaupt, keine gemeinsame Regierung,
+      keine einheitliche Währung, kein einheitliches Recht.
+    tags: [struktur]
+
+  - id: c-02-004
+    topic: kap-02-02
+    afb: I
+    front: "Was geschah beim Wartburgfest 1817?"
+    back: >-
+      Rund 500 Burschenschafter feierten auf der Wartburg 300 Jahre Reformation
+      und vier Jahre Völkerschlacht. Sie forderten nationale Einheit und
+      Freiheitsrechte und verbrannten symbolisch Bücher und Zeichen der
+      Restauration - das erste große politische Studentenfest.
+    tags: [ereignis]
+
+  - id: c-02-005
+    topic: kap-02-02
+    afb: I
+    front: "Was waren die Karlsbader Beschlüsse (1819)?"
+    back: >-
+      Reaktion auf die Ermordung des Schriftstellers Kotzebue durch den
+      Studenten Karl Ludwig Sand. Sie brachten Pressezensur, staatliche
+      Überwachung der Universitäten, das Verbot der Burschenschaften und die
+      Verfolgung politisch Andersdenkender („Demagogenverfolgung“).
+    tags: [ereignis]
+
+  - id: c-02-006
+    topic: kap-02-02
+    afb: I
+    front: "Was war das Besondere am Hambacher Fest 1832?"
+    back: >-
+      20.000 bis 30.000 Menschen aus allen Schichten - nicht nur Studenten -
+      zogen zum Hambacher Schloss. Gefordert wurden nationale Einheit,
+      Freiheitsrechte und Volkssouveränität. Schwarz-Rot-Gold wurde
+      zum Symbol der Bewegung.
+    tags: [ereignis]
+
+  - id: c-02-007
+    topic: kap-02-02
+    afb: I
+    front: "Was bedeutet 'Vormärz'?"
+    back: >-
+      Die Zeit vor der Märzrevolution von 1848, meist gerechnet ab 1815 oder
+      1830. Gekennzeichnet durch Zensur und Überwachung einerseits, wachsende
+      liberale und nationale Bewegungen andererseits.
+    tags: [begriff]
+
+  - id: c-02-008
+    topic: kap-02-03
+    afb: I
+    front: "Nenne die zentralen Märzforderungen von 1848."
+    back: >-
+      Pressefreiheit, Versammlungsfreiheit, Schwurgerichte, Volksbewaffnung
+      (Bürgerwehr), eine Verfassung und ein gesamtdeutsches Parlament.
+    tags: [struktur]
+
+  - id: c-02-009
+    topic: kap-02-03
+    afb: I
+    front: "Wann und wo tagte die Nationalversammlung?"
+    back: >-
+      Ab 18. Mai 1848 in der Frankfurter Paulskirche. Sie war das erste
+      frei gewählte gesamtdeutsche Parlament. Wegen der vielen Beamten,
+      Professoren und Juristen wurde sie auch „Professorenparlament“ genannt.
+    tags: [datum]
+
+  - id: c-02-010
+    topic: kap-02-03
+    afb: I
+    front: "Was war der Streit zwischen großdeutsch und kleindeutsch?"
+    back: >-
+      Großdeutsche Lösung: ein Deutschland mit Österreich, aber ohne dessen
+      nichtdeutsche Gebiete - praktisch kaum umsetzbar.
+      Kleindeutsche Lösung: ohne Österreich, unter preußischer Führung.
+      Die Nationalversammlung entschied sich schließlich kleindeutsch.
+    tags: [begriff]
+
+  - id: c-02-011
+    topic: kap-02-03
+    afb: I
+    front: "Wie endete die Arbeit der Paulskirchenversammlung?"
+    back: >-
+      Am 28. März 1849 verabschiedete sie eine Reichsverfassung mit Grundrechten
+      und Erbkaisertum. Am 3. April 1849 lehnte der preußische König
+      Friedrich Wilhelm IV. die Kaiserkrone ab, weil sie ihm von einem Parlament
+      und nicht von den Fürsten angetragen wurde. Damit war die Verfassung
+      gescheitert.
+    tags: [datum]
+
+# ---------------------------------------------------------------------------
+# Sortier- und Zuordnungsaufgaben
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-02-001
+    topic: kap-02-02
+    afb: I
+    prompt: "Ordne chronologisch."
+    items:
+      - "Wiener Kongress (1814/15)"
+      - "Wartburgfest (1817)"
+      - "Karlsbader Beschlüsse (1819)"
+      - "Hambacher Fest (1832)"
+      - "Märzrevolution in Berlin und Wien (März 1848)"
+      - "Eröffnung der Nationalversammlung in der Paulskirche (Mai 1848)"
+      - "Ablehnung der Kaiserkrone durch Friedrich Wilhelm IV. (April 1849)"
+
+matching_tasks:
+  - id: m-02-001
+    topic: kap-02-02
+    afb: II
+    prompt: "Ordne jeder Forderung die passende Gegenmaßnahme der Restauration zu."
+    pairs:
+      - left: "Freie Presse und offene politische Debatte"
+        right: "Pressezensur durch die Karlsbader Beschlüsse"
+      - left: "Studentische Vereinigungen für Einheit und Freiheit"
+        right: "Verbot der Burschenschaften, Überwachung der Universitäten"
+      - left: "Nationale Einheit in einem deutschen Staat"
+        right: "Deutscher Bund als loser Staatenbund souveräner Fürsten"
+      - left: "Volkssouveränität und Mitbestimmung"
+        right: "Legitimitätsprinzip - nur angestammte Herrscher sind rechtmäßig"
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-02-001
+    topic: kap-02-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Ergebnisse des Wiener Kongresses viele Deutsche
+      enttäuschten.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Statt eines Nationalstaats entstand mit dem Deutschen Bund nur ein
+          loser Staatenbund von 39 souveränen Staaten.
+      - id: a2
+        weight: 3
+        text: >-
+          Die Fürsten stellten ihre alte Macht wieder her; die im Kampf gegen
+          Napoleon in Aussicht gestellten Verfassungen kamen vielerorts nicht.
+      - id: a3
+        weight: 2
+        text: >-
+          In den Befreiungskriegen hatten besonders Studenten und Bürger für ein
+          einiges, freies Deutschland gekämpft - diese Erwartung wurde enttäuscht.
+      - id: a4
+        weight: 2
+        text: >-
+          Über die Neuordnung entschieden die Großmächte nach ihren eigenen
+          Interessen, nicht nach dem Willen der Bevölkerung.
+      - id: a5
+        weight: 2
+        text: >-
+          Einzelne Staaten - darunter Bayern 1818 - gaben sich zwar Verfassungen,
+          aber auf gesamtdeutscher Ebene geschah nichts dergleichen.
+    core_statement: >-
+      Der Kongress stellte die Ordnung der Fürsten wieder her und ging über
+      die Forderungen nach Einheit und Freiheit hinweg.
+    longitudinal: [bayern]
+    misconceptions:
+      - id: fk_bund_staat
+        text: "Der Deutsche Bund war ein deutscher Staat."
+        correction: >-
+          Er war ein Staatenbund: 39 souveräne Staaten mit einer gemeinsamen
+          Gesandtenversammlung, ohne Staatsoberhaupt, Regierung oder
+          einheitliches Recht.
+      - id: fk_wien_deutschlandkonferenz
+        text: "Der Wiener Kongress war eine deutsche Versammlung."
+        correction: >-
+          Es war ein europäischer Kongress der Großmächte nach dem Sieg über
+          Napoleon. Die deutsche Frage war nur einer von vielen Punkten.
+
+  - id: f-02-002
+    topic: kap-02-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Vergleiche Wartburgfest und Hambacher Fest. Was hatte sich zwischen
+      1817 und 1832 verändert?
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Die Teilnehmerzahl stieg gewaltig: von einigen hundert Studenten
+          auf 20.000 bis 30.000 Menschen.
+      - id: a2
+        weight: 3
+        text: >-
+          Aus einer studentischen wurde eine breite gesellschaftliche Bewegung -
+          Handwerker, Bauern, Bürger und auch Frauen nahmen teil.
+      - id: a3
+        weight: 2
+        text: >-
+          Die Forderungen wurden politisch schärfer: In Hambach ging es
+          ausdrücklich um Volkssouveränität, nicht nur um nationale Gesinnung.
+      - id: a4
+        weight: 2
+        text: >-
+          Schwarz-Rot-Gold hatte sich als gemeinsames Symbol durchgesetzt.
+      - id: a5
+        weight: 2
+        text: >-
+          Beide Feste lösten Repression aus: 1819 die Karlsbader Beschlüsse,
+          nach 1832 verschärfte Verbote von Vereinen und Versammlungen.
+    core_statement: >-
+      Aus einer kleinen studentischen Elitebewegung war binnen fünfzehn Jahren
+      eine politische Massenbewegung geworden.
+    misconceptions:
+      - id: fk_feste_gleich
+        text: "Beide Feste waren im Wesentlichen dasselbe."
+        correction: >-
+          Der entscheidende Unterschied ist die soziale Breite: 1817 einige
+          hundert Studenten, 1832 Zehntausende aus allen Schichten.
+
+  - id: f-02-003
+    topic: kap-02-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum es ausgerechnet 1848 zur Revolution kam.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Politische Ursachen: Seit Jahrzehnten unerfüllte Forderungen nach
+          Verfassung, Grundrechten und nationaler Einheit, dazu Zensur
+          und Verfolgung.
+      - id: a2
+        weight: 3
+        text: >-
+          Soziale Ursachen: Massenarmut (Pauperismus), Missernten 1846/47,
+          Hungerkrise und Not der Handwerker durch die beginnende Industrialisierung.
+      - id: a3
+        weight: 3
+        text: >-
+          Der Auslöser kam von außen: die Februarrevolution 1848 in Paris,
+          deren Nachricht sich über die neuen Eisenbahnen und Zeitungen
+          rasch verbreitete.
+      - id: a4
+        weight: 2
+        text: >-
+          Die Fürsten waren zunächst überrascht und gaben nach - Metternich
+          floh im März aus Wien, Märzministerien wurden eingesetzt.
+      - id: a5
+        weight: 2
+        text: >-
+          Zwei Bewegungen trafen zusammen: die bürgerlich-liberale Forderung
+          nach Rechten und die soziale Not der Unterschichten.
+    core_statement: >-
+      Der Zündfunke kam aus Paris, aber gebrannt hat es, weil politische
+      Unzufriedenheit und soziale Not gleichzeitig ihren Höhepunkt erreichten.
+    misconceptions:
+      - id: fk_nur_hunger
+        text: "1848 war ein reiner Hungeraufstand."
+        correction: >-
+          Die Not war eine wichtige Ursache, die Forderungen waren aber
+          ausdrücklich politisch: Verfassung, Grundrechte, Nationalparlament.
+
+  - id: f-02-004
+    topic: kap-02-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Revolution von 1848/49 scheiterte.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Die Nationalversammlung besaß keine eigene Macht: kein Heer,
+          keine Verwaltung, keine Steuereinnahmen. Sie war auf die Zustimmung
+          der Fürsten angewiesen.
+      - id: a2
+        weight: 3
+        text: >-
+          Die Revolutionäre waren untereinander zerstritten - großdeutsch gegen
+          kleindeutsch, Monarchisten gegen Republikaner, Liberale gegen Demokraten.
+      - id: a3
+        weight: 2
+        text: >-
+          Die Beratungen dauerten fast ein Jahr; in dieser Zeit erholten sich
+          die Fürsten vom Schock und gewannen ihre Truppen zurück.
+      - id: a4
+        weight: 3
+        text: >-
+          Friedrich Wilhelm IV. lehnte im April 1849 die Kaiserkrone ab, weil
+          er sie nicht aus der Hand eines Parlaments annehmen wollte.
+      - id: a5
+        weight: 2
+        text: >-
+          Das Bürgertum schreckte vor den sozialen Forderungen der Arbeiter
+          und Handwerker zurück und suchte lieber die Ordnung als den Umsturz.
+      - id: a6
+        weight: 2
+        text: >-
+          Die Reichsverfassungskampagne im Frühjahr 1849 wurde militärisch
+          niedergeschlagen, zuletzt in Rastatt.
+    core_statement: >-
+      Die Versammlung hatte Argumente, aber keine Macht - und ihre Gegner
+      hatten Zeit, sich zu erholen.
+    misconceptions:
+      - id: fk_1848_folgenlos
+        text: "Die Revolution war völlig erfolglos."
+        correction: >-
+          Die Grundrechte der Paulskirche wurden zum Vorbild für die Verfassungen
+          von 1919 und 1949. Außerdem entstanden erstmals politische Parteien
+          und eine öffentliche politische Kultur; die Bauernbefreiung wurde
+          vielerorts vollendet.
+      - id: fk_ns_hatte_armee
+        text: "Die Nationalversammlung hätte ihre Beschlüsse durchsetzen können."
+        correction: >-
+          Genau das war das Kernproblem: Sie verfügte über keinerlei
+          Machtmittel und musste auf die Bereitschaft der Fürsten hoffen.
+
+# ---------------------------------------------------------------------------
+# AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)
+# ---------------------------------------------------------------------------
+
+  - id: f-02-005
+    topic: kap-02-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      „Die Revolution von 1848/49 war ein Fehlschlag.“ Nimm zu dieser
+      Aussage begründet Stellung.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für „Fehlschlag“ - etwa: die Reichsverfassung trat nie in
+          Kraft, die Fürsten behielten die Macht, Revolutionäre wurden verfolgt
+          oder mussten emigrieren.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument dagegen - etwa: die Grundrechte wurden Vorbild für 1919 und
+          1949, Parteien und politische Öffentlichkeit entstanden, Schwarz-Rot-Gold
+          setzte sich als nationales Symbol durch.
+      - id: e_massstab
+        weight: 2
+        text: >-
+          Es wird deutlich, nach welchem Maßstab geurteilt wird - kurzfristiges
+          Ergebnis oder langfristige Wirkung.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes Urteil wird formuliert UND begründet - gleich welches."
+      - id: e_beleg
+        weight: 2
+        text: >-
+          Mindestens ein konkreter Beleg (Paulskirche, Reichsverfassung 1849,
+          Grundgesetz 1949, Rastatt).
+    grading_note: >-
+      Beide Positionen sind vertretbar, ebenso „kurzfristig gescheitert,
+      langfristig wirksam“. Bewertet werden Maßstab, Belege und Begründung.
+
+  - id: f-02-006
+    topic: kap-02-01
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, ob die Ordnung des Wiener Kongresses vor allem Sicherheit
+      geschaffen oder Fortschritt verhindert hat.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für Sicherheit - etwa: Europa blieb nach Jahrzehnten der
+          Kriege lange ohne großen Krieg zwischen den Großmächten;
+          das Mächtegleichgewicht wirkte stabilisierend.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument für verhinderten Fortschritt - etwa: Zensur, Verfolgung,
+          keine Verfassung auf Bundesebene, Missachtung nationaler Bewegungen.
+      - id: e_perspektive
+        weight: 2
+        text: >-
+          Es wird zwischen der Sicht der Fürsten und der Sicht der Bevölkerung
+          bzw. der nationalen Bewegungen unterschieden.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes, begründetes Urteil wird formuliert."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg stützt die Argumentation."
+    grading_note: >-
+      Kein vorgegebenes Ergebnis. Besonders stark ist eine Antwort, die
+      benennt, für wen die Ordnung Sicherheit bedeutete und für wen nicht.
+
+# ---------------------------------------------------------------------------
+# Sprechkarten
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-02-001
+    topic: kap-02-02
+    afb: II
+    prompt: >-
+      Erzähle zusammenhängend, wie aus der Enttäuschung über den Wiener Kongress
+      bis 1848 eine Revolution wurde.
+    target_seconds: 150
+    skeleton:
+      - "1815: Deutscher Bund statt Nationalstaat, Enttäuschung"
+      - "1817 Wartburgfest: studentischer Protest"
+      - "1819 Karlsbader Beschlüsse: Zensur und Verfolgung"
+      - "1832 Hambacher Fest: aus Protest wird Massenbewegung"
+      - "1840er: Pauperismus, Missernten, Hungerkrise"
+      - "Februar 1848 Paris, März 1848 Berlin und Wien"
+    evaluation_focus: [vollstaendigkeit, chronologische_ordnung, zusammenhang, fachbegriffe]
+
+  - id: sp-02-002
+    topic: kap-02-03
+    afb: II
+    prompt: >-
+      Erkläre einem Mitschüler in zwei Minuten, warum die Paulskirchenversammlung
+      trotz eines Jahres Arbeit nichts durchsetzen konnte.
+    target_seconds: 120
+    skeleton:
+      - "Was sie war: erstes frei gewähltes gesamtdeutsches Parlament"
+      - "Was sie schuf: Grundrechte, Reichsverfassung 1849"
+      - "Was ihr fehlte: Heer, Verwaltung, Steuern"
+      - "Innere Zerstrittenheit: großdeutsch/kleindeutsch, Monarchie/Republik"
+      - "Ablehnung der Kaiserkrone, April 1849"
+      - "Trotzdem Wirkung: Vorbild 1919 und 1949"
+    evaluation_focus: [vollstaendigkeit, zusammenhang, fachbegriffe]
+
+speech_recognition_hints:
+  difficult_terms:
+    - Metternich
+    - Restauration
+    - Legitimität
+    - Deutscher Bund
+    - Bundesversammlung
+    - Burschenschaft
+    - Wartburgfest
+    - Karlsbader Beschlüsse
+    - Demagogenverfolgung
+    - Hambacher Fest
+    - Vormärz
+    - Pauperismus
+    - Paulskirche
+    - Reichsverfassung
+    - Friedrich Wilhelm IV.
+    - Rastatt

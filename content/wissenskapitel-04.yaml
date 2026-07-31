@@ -1,0 +1,251 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 4: Industrialisierung und Soziale Frage
+#
+# Schreibregeln siehe wissenskapitel-01.yaml.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-04-01
+    topic: kap-04-01
+    title: "Warum England zuerst"
+    guiding_question: >-
+      Die Technik war bekannt. Warum begann die Industrialisierung
+      trotzdem in England und nicht in Deutschland?
+    estimated_seconds: 250
+    follow_up_tasks: [f-04-001, c-04-001, c-04-002, c-04-003]
+    segments:
+
+      - id: s1
+        heading: "Fünf Startvorteile"
+        teaches: []
+        text: >-
+          England hatte fünf Dinge gleichzeitig, die anderswo fehlten. Erstens
+          große Kohle- und Eisenerzvorkommen im eigenen Land, oft nahe
+          beieinander. Zweitens Kolonien, die Rohstoffe wie Baumwolle
+          lieferten und zugleich als Absatzmarkt dienten. Drittens Kapital aus
+          dem Überseehandel, das investiert werden konnte. Viertens den frühen
+          Wegfall des Zunftzwangs, sodass jeder produzieren durfte, was er
+          wollte. Fünftens die Einhegungen in der Landwirtschaft. Große
+          Grundbesitzer machten aus Gemeinschaftsland Privatland. Viele Bauern
+          verloren dabei ihre Existenz und zogen in die Städte. Für die
+          Fabriken bedeutete das ein großes Angebot an Arbeitskräften.
+
+      - id: s2
+        heading: "Deutschland: viele Grenzen, wenig Bewegung"
+        teaches: ["f-04-001:a1", "f-04-001:a2", "f-04-001:a3"]
+        text: >-
+          In Deutschland fehlte fast alles davon. Der wichtigste Unterschied
+          war die politische Zersplitterung. Wer Waren von Hamburg nach München
+          brachte, überquerte ein Dutzend Staatsgrenzen und zahlte an jeder
+          Zoll. Dazu kamen unterschiedliche Maße, Gewichte und Währungen. Ein
+          großer Markt entstand so nicht. Kolonien gab es nicht, Kapital war
+          knapp. Der Zunftzwang bestand länger fort und schrieb vor, wer was
+          herstellen durfte. Und die Bauernbefreiung kam spät, sodass Menschen
+          länger an ihre Scholle gebunden blieben. Merke dir gut: Es fehlte
+          nicht an Erfindungen. Die Technik war bekannt und wurde teilweise
+          aus England übernommen. Es fehlten die Rahmenbedingungen.
+
+      - id: s3
+        heading: "1834: der Zollverein"
+        teaches: ["f-04-001:a4", "f-04-001:a5"]
+        text: >-
+          Die Wende kam 1834 mit dem Deutschen Zollverein. Unter preußischer
+          Führung schafften zahlreiche deutsche Staaten die Zölle
+          untereinander ab. Nach außen gab es einen gemeinsamen Zoll. Damit
+          entstand zum ersten Mal ein einheitlicher Wirtschaftsraum. Achte auf
+          eine wichtige Unterscheidung. Der Zollverein war kein Staat und keine
+          politische Einigung. Er regelte nur den Handel. Aber er zeigte, wie
+          viel möglich war, wenn Grenzen fielen. Die wirtschaftliche Einigung
+          kam damit fast vierzig Jahre vor der politischen. Österreich blieb
+          außen vor, was später bei der Frage großdeutsch oder kleindeutsch
+          eine Rolle spielen sollte.
+
+      - id: s4
+        heading: "Die verspätete Aufholjagd"
+        teaches: []
+        text: >-
+          Ab den 1840er Jahren ging es dann schnell. Deutschland konnte
+          Erfahrungen und Maschinen aus England übernehmen und musste manche
+          Umwege nicht selbst gehen. Der Staat förderte Bergbau, Straßen und
+          Eisenbahnen stärker als in England. Und das deutsche Bildungswesen
+          mit technischen Schulen und Universitäten zahlte sich aus, besonders
+          später in der Chemie und der Elektrotechnik. Ab etwa 1870 sprach man
+          von Hochindustrialisierung. Bis 1900 hatte Deutschland England in
+          mehreren Bereichen überholt. Aus dem Nachzügler war ein Konkurrent
+          geworden - was für die Außenpolitik des Kaiserreichs noch
+          bedeutsam wird.
+
+  # -------------------------------------------------------------------------
+  - id: l-04-02
+    topic: kap-04-02
+    title: "Kohle, Eisen, Eisenbahn"
+    guiding_question: >-
+      Warum gilt ausgerechnet die Eisenbahn als Motor der Industrialisierung
+      und nicht die Dampfmaschine oder die Fabrik?
+    estimated_seconds: 240
+    follow_up_tasks: [f-04-002, c-04-004, c-04-005, c-04-006]
+    segments:
+
+      - id: s1
+        heading: "Die Dampfmaschine befreit den Standort"
+        teaches: []
+        text: >-
+          Vor der Dampfmaschine brauchte eine Werkstatt fließendes Wasser oder
+          Wind, um Maschinen anzutreiben. Das bestimmte, wo produziert werden
+          konnte. James Watt verbesserte die Dampfmaschine ab 1769
+          entscheidend. Danach war Antriebskraft transportabel. Eine Fabrik
+          konnte überall stehen, wo Kohle hinkam. Das klingt technisch, hatte
+          aber gewaltige Folgen. Produktion wanderte dorthin, wo Kohle im Boden
+          lag. So entstanden die großen Industriereviere: das Ruhrgebiet,
+          Oberschlesien, das Saarland. Menschen zogen den Arbeitsplätzen
+          hinterher. Ganze Landschaften veränderten in wenigen Jahrzehnten
+          ihr Gesicht.
+
+      - id: s2
+        heading: "Der Kreislauf aus Kohle und Eisen"
+        teaches: ["f-04-002:a1"]
+        text: >-
+          Kohle und Eisen nennt man die Leitsektoren der Industrialisierung.
+          Sie verstärkten sich gegenseitig. Zur Eisenherstellung brauchte man
+          Kohle. Um Kohle zu fördern und zu transportieren, brauchte man Eisen
+          für Loren, Schienen und Maschinen. Das Problem war lange der
+          Transport. Kohle ist schwer. Auf Pferdefuhrwerken über schlechte
+          Straßen war sie nach wenigen Dutzend Kilometern unbezahlbar. Genau
+          hier setzte die Eisenbahn an. Sie machte es erstmals möglich, große
+          Mengen Kohle und Erz schnell und günstig über weite Strecken zu
+          bewegen. Ohne diese Lösung wäre die Schwerindustrie
+          stecken geblieben.
+
+      - id: s3
+        heading: "Die Bahn als eigener Kunde"
+        teaches: ["f-04-002:a2", "f-04-002:a4"]
+        text: >-
+          Und jetzt kommt der Punkt, der die Eisenbahn zum Motor macht. Sie
+          war nicht nur Transportmittel, sondern zugleich der größte Abnehmer
+          genau der Industrien, die sie belieferte. Jeder Kilometer Strecke
+          brauchte Schienen aus Eisen. Es brauchte Lokomotiven, Waggons,
+          Brücken, Bahnhöfe, Signale. Und Loks fahren mit Kohle. Der Bau der
+          Bahn erzeugte also die Nachfrage, die den Bau überhaupt lohnend
+          machte. Ein sich selbst verstärkender Kreislauf. Dazu kam der
+          Kapitalbedarf. Streckenbau kostete so viel, dass einzelne Kaufleute
+          das nicht stemmen konnten. Es entstanden Aktiengesellschaften und
+          ein modernes Bankwesen.
+
+      - id: s4
+        heading: "Nürnberg-Fürth und was folgte"
+        teaches: ["f-04-002:a3", "f-04-002:a5"]
+        longitudinal: [bayern]
+        text: >-
+          Die erste deutsche Eisenbahn fuhr am 7. Dezember 1835 zwischen
+          Nürnberg und Fürth. Die Lokomotive hieß Adler, die Strecke war nur
+          etwa sechs Kilometer lang. Man belächelte sie damals durchaus. 1850
+          gab es bereits rund sechstausend Kilometer Strecke in Deutschland,
+          1870 fast zwanzigtausend. Die Folgen gingen weit über die Wirtschaft
+          hinaus. Aus regionalen Märkten wurde ein überregionaler. Menschen
+          wurden mobil, wodurch die Landflucht in die Industriestädte erst im
+          großen Maßstab möglich wurde. Nachrichten reisten schneller, was
+          1848 noch eine Rolle spielen sollte. Ein Randgedanke, der aber
+          stimmt: Auch die einheitliche Zeit in Deutschland entstand,
+          weil Fahrpläne sie erzwangen.
+
+  # -------------------------------------------------------------------------
+  - id: l-04-03
+    topic: kap-04-03
+    title: "Die Soziale Frage"
+    guiding_question: >-
+      Warum nahmen Menschen Arbeitsbedingungen hin, die wir heute
+      für unerträglich halten - und wer versuchte das zu ändern?
+    estimated_seconds: 300
+    follow_up_tasks: [f-04-003, f-04-004, f-04-005, f-04-006, c-04-007, c-04-008, c-04-009, c-04-010, c-04-011]
+    segments:
+
+      - id: s1
+        heading: "Ein Tag in der Fabrik"
+        teaches: []
+        text: >-
+          Ein Arbeitstag dauerte zwölf bis sechzehn Stunden, sechs Tage die
+          Woche. Die Maschinen bestimmten das Tempo, nicht der Mensch. Es gab
+          keine Schutzvorrichtungen. Wer in ein Getriebe geriet, verlor eine
+          Hand. Lärm, Staub und schlechte Luft machten krank. Kinder arbeiteten
+          mit, weil sie klein und billig waren und unter laufende Maschinen
+          kriechen konnten. Hier ist eine Verwechslung häufig. Kinderarbeit
+          entstand nicht erst durch die Industrialisierung. Kinder hatten
+          immer in Landwirtschaft und Heimgewerbe mitgearbeitet. Neu waren der
+          Umfang, die gefährlichen Maschinen, die starren langen Schichten
+          und die Trennung von der Familie.
+
+      - id: s2
+        heading: "Warum das hingenommen wurde"
+        teaches: ["f-04-003:a1", "f-04-003:a2", "f-04-003:a5"]
+        text: >-
+          Die entscheidende Frage ist, warum Menschen das mitmachten. Die
+          Antwort liegt im Machtgefälle. Durch die Landflucht strömten weit
+          mehr Menschen in die Städte, als es Arbeitsplätze gab. Wer eine
+          Bedingung ablehnte, wurde durch den nächsten ersetzt, der vor dem
+          Tor wartete. Dieses Überangebot drückte die Löhne auf das
+          Existenzminimum. Der Lohn eines Mannes reichte nicht zum Leben,
+          also mussten Frau und Kinder mitarbeiten. Und zusammenschließen
+          durften sich die Arbeiter lange nicht, denn Koalitionsverbote
+          untersagten Vereinigungen. Der Einzelne stand dem Unternehmer
+          allein gegenüber.
+
+      - id: s3
+        heading: "Wohnen ohne Wohnung"
+        teaches: ["f-04-003:a3", "f-04-003:a4"]
+        text: >-
+          Die Städte wuchsen schneller, als gebaut wurde. In Mietskasernen
+          lebten Familien mit sechs oder acht Personen in einem Zimmer. Wo das
+          Geld nicht reichte, nahm man Schlafgänger auf. Das waren Menschen,
+          die nur ein Bett mieteten, oft stundenweise, sodass sich mehrere im
+          Schichtwechsel dieselbe Matratze teilten. Sanitäre Anlagen gab es
+          kaum, sauberes Wasser oft nicht. Cholera und Tuberkulose fanden hier
+          ideale Bedingungen. Und über allem stand die vollständige
+          Unsicherheit. Wer krank wurde, verunglückte oder zu alt war,
+          verlor Lohn und Arbeit ohne jeden Ersatz. Es gab keine
+          Versicherung, auf die man einen Anspruch gehabt hätte.
+
+      - id: s4
+        heading: "Vier Antworten"
+        teaches: ["f-04-005:e_ansatz_a", "f-04-005:e_ansatz_b"]
+        text: >-
+          Auf dieses Elend gab es vier verschiedene Antworten. Die Kirchen
+          halfen zuerst. Evangelisch gründete Johann Hinrich Wichern die
+          Innere Mission. Katholisch schuf Adolph Kolping Gesellenvereine, die
+          jungen Handwerkern Unterkunft und Bildung boten, und Bischof
+          Ketteler forderte gerechte Löhne. Einzelne Unternehmer bauten
+          Werkswohnungen und Betriebskrankenkassen, etwa Krupp in Essen.
+          Beachte dabei aber die Kehrseite: Wer im Werkshaus wohnte, verlor
+          mit der Arbeit auch das Dach über dem Kopf. Der dritte Weg war der
+          Staat, der vierte die Arbeiterbewegung selbst.
+
+      - id: s5
+        heading: "Marx und die Arbeiterbewegung"
+        teaches: ["f-04-005:e_grenze"]
+        text: >-
+          Karl Marx und Friedrich Engels formulierten 1848 im Kommunistischen
+          Manifest die radikalste Antwort. Ihre These lautete, die Geschichte
+          sei eine Geschichte von Klassenkämpfen. Die Arbeiterklasse werde die
+          Besitzer der Produktionsmittel in einer Revolution stürzen. Ziel war
+          die Abschaffung des Privateigentums an Fabriken und Boden und eine
+          klassenlose Gesellschaft. Praktischer wirkten die Gewerkschaften und
+          die Parteien. 1863 gründete Ferdinand Lassalle den Allgemeinen
+          Deutschen Arbeiterverein, 1869 entstand die Sozialdemokratische
+          Arbeiterpartei, 1875 vereinigten sie sich. Zum ersten Mal
+          organisierten sich Arbeiter in großem Maßstab selbst.
+
+      - id: s6
+        heading: "Bismarcks Zuckerbrot und Peitsche"
+        teaches: ["f-04-004:a1", "f-04-004:a2", "f-04-004:a3", "f-04-004:a5"]
+        text: >-
+          Bismarck reagierte mit zwei gegensätzlichen Mitteln. 1878 verbot er
+          mit dem Sozialistengesetz sozialdemokratische Vereine, Versammlungen
+          und Zeitungen. Ab 1883 führte er zugleich Sozialversicherungen ein:
+          Krankenversicherung 1883, Unfallversicherung 1884, Alters- und
+          Invaliditätsversicherung 1889. Es waren die ersten dieser Art in
+          Europa. Der Zweck war bei beidem derselbe. Die Arbeiter sollten sich
+          dem Staat verpflichtet fühlen und nicht der Sozialdemokratie. Aus
+          Mitgefühl geschah das nicht. Die Strategie scheiterte im Übrigen.
+          Nach dem Auslaufen des Verbots 1890 wurde die Sozialdemokratie
+          stärker als zuvor und war 1912 die größte Fraktion im Reichstag.
+          Die Versicherungen aber blieben - und gibt es bis heute.

@@ -1,0 +1,272 @@
+# Längsschnitt - Kapitel 3: Bayern. Identität, Staatsgebiet, kulturelles Erbe
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# ACHTUNG: Dies ist KEIN Kapitel im gleichen Sinn wie 1, 2, 4, 5, 6.
+# Der Längsschnitt läuft quer zu allen anderen. Der überwiegende Teil des
+# Stoffs ist bereits in den anderen Katalogen mit `longitudinal: [bayern]`
+# markiert und wird hier nur referenziert - nicht dupliziert.
+#
+# Die Lerneinheit entsteht zur Laufzeit aus:
+#   (a) allen Items mit longitudinal-Tag "bayern" aus den anderen Kapiteln
+#   (b) den unten definierten eigenen Items
+# Der Lernstand wird NICHT doppelt geführt: Ein referenziertes Item behält
+# seinen Fortschritt aus dem Ursprungskapitel.
+
+unit:
+  id: laengsschnitt-bayern
+  type: longitudinal
+  title: "Bayern - Identität, Staatsgebiet und kulturelles Erbe"
+  order: 3
+  guiding_question: >-
+    Wie wurde aus zusammengewürfelten Territorien innerhalb eines Jahrhunderts
+    ein Staat mit eigenem Selbstverständnis?
+
+# ---------------------------------------------------------------------------
+# Referenzen auf bestehende Items (keine Kopien)
+# ---------------------------------------------------------------------------
+
+references:
+  - ref: c-01-009      # Reichsdeputationshauptschluss 1803
+    note: "Grundlage des heutigen Staatsgebiets"
+  - ref: c-01-011      # Königreich 1806, Max I. Joseph
+    note: "Rangerhöhung und Souveränität"
+  - ref: f-01-004      # Bayern als Gewinner der napoleonischen Neuordnung
+    note: "Kernaufgabe des Längsschnitts"
+  - ref: f-02-001      # Enttäuschung über den Wiener Kongress
+    note: "Bayerische Verfassung 1818 als Gegenbeispiel zur Bundesebene"
+  - ref: c-04-005      # Erste deutsche Eisenbahn Nürnberg-Fürth 1835
+    note: "Bayern als früher Industriestandort im Norden des Landes"
+  - ref: c-05-005      # Novemberverträge, Reservatrechte, Kaiserbrief
+    note: "Eigenständigkeit im Reich"
+  - ref: sp-05-002     # Sprechkarte Reservatrechte
+    note: "Mündlicher Abschluss des Längsschnitts"
+
+# ---------------------------------------------------------------------------
+# Eigene Faktenkarten - nur was in keinem anderen Kapitel vorkommt
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-03-001
+    afb: I
+    front: "Nenne vier Reformen des Ministers Montgelas."
+    back: >-
+      Einheitliche staatliche Verwaltung mit Ministerien und Kreisen statt
+      der alten Territorialflickenteppiche.
+      Aufhebung der Steuerprivilegien von Adel und Klerus.
+      Allgemeine Schulpflicht (1802).
+      Religionsfreiheit für Protestanten und - eingeschränkt - für Juden
+      (Judenedikt 1813); dazu die Konstitution von 1808.
+    tags: [reformen]
+
+  - id: c-03-002
+    afb: I
+    front: "Warum musste Bayern nach 1803 überhaupt ein Staatsvolk erst schaffen?"
+    back: >-
+      Zum altbayerischen Kernland kamen große fränkische und schwäbische
+      Gebiete, ehemalige Bistümer und Reichsstädte hinzu. Deren Bewohner
+      hatten eigene Traditionen, Rechte und Dialekte - und waren teils
+      protestantisch, während Altbayern nahezu rein katholisch war.
+    tags: [zusammenhang]
+
+  - id: c-03-003
+    afb: I
+    front: "Was brachte die bayerische Verfassung von 1818?"
+    back: >-
+      Eine der ersten Verfassungen in Deutschland: Ständeversammlung aus zwei
+      Kammern, Grundrechte wie Gleichheit vor dem Gesetz und Religionsfreiheit,
+      Schutz des Eigentums. Die Macht des Königs blieb aber groß - es war eine
+      vom Monarchen gewährte Verfassung, keine erkämpfte.
+    tags: [struktur]
+
+  - id: c-03-004
+    afb: I
+    front: "Wie förderte Ludwig I. das bayerische Selbstverständnis?"
+    back: >-
+      Durch ein umfangreiches Bauprogramm: die Ludwigstraße und die
+      Museumsbauten in München, die Walhalla bei Regensburg als Ruhmeshalle
+      und die Befreiungshalle bei Kelheim. Kunst und Architektur sollten
+      dem jungen Königreich eine gemeinsame Identität geben.
+    tags: [kultur]
+
+  - id: c-03-005
+    afb: I
+    front: "Seit wann gibt es das Oktoberfest und warum?"
+    back: >-
+      Seit 1810. Anlass war die Hochzeit des Kronprinzen Ludwig mit
+      Therese von Sachsen-Hildburghausen. Aus dem höfischen Fest mit
+      Pferderennen wurde ein Volksfest - ein Beispiel dafür, wie
+      Staatsanlässe zu gemeinsamer Tradition wurden.
+    tags: [kultur]
+
+# ---------------------------------------------------------------------------
+# AFB II - eigene Freitextaufgaben des Längsschnitts
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-03-001
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, vor welchem Problem der bayerische Staat nach den Gebietsgewinnen
+      von 1803 stand und wie er darauf reagierte.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Das Staatsgebiet war neu zusammengesetzt: Altbayern, Franken und
+          Schwaben mit jeweils eigenen Rechten, Traditionen und Dialekten.
+      - id: a2
+        weight: 3
+        text: >-
+          Erstmals lebte eine große protestantische Bevölkerung im bis dahin
+          nahezu rein katholischen Bayern - Religionsfreiheit wurde zur
+          Staatsnotwendigkeit.
+      - id: a3
+        weight: 3
+        text: >-
+          Montgelas schuf eine einheitliche Verwaltung mit Ministerien und
+          Kreisen und beseitigte die alten Sonderrechte der Territorien.
+      - id: a4
+        weight: 2
+        text: >-
+          Die allgemeine Schulpflicht (1802) und ein einheitliches Recht sollten
+          aus Untertanen verschiedener Herkunft Staatsbürger machen.
+      - id: a5
+        weight: 2
+        text: >-
+          Die Verfassung von 1818 gab allen Landesteilen dieselben Rechte
+          und band sie damit an den Gesamtstaat.
+      - id: a6
+        weight: 2
+        text: >-
+          Später kam die kulturelle Ebene hinzu: Ludwig I. förderte mit Bauten
+          wie Walhalla und Befreiungshalle ein gemeinsames Geschichtsbild.
+    core_statement: >-
+      Bayern musste aus einem Gebietszuwachs erst einen Staat machen -
+      durch Verwaltung, Recht, Bildung und bewusst geschaffene Symbole.
+    misconceptions:
+      - id: fk_bayern_immer_bayern
+        text: "Bayern hatte schon immer ungefähr die heutigen Grenzen."
+        correction: >-
+          Franken und Schwaben kamen erst durch die napoleonische Neuordnung
+          ab 1803 hinzu. Die heutige Gestalt ist rund 200 Jahre alt.
+      - id: fk_bayern_rein_katholisch
+        text: "Bayern war im 19. Jahrhundert rein katholisch."
+        correction: >-
+          Mit den fränkischen Gebieten kam eine große protestantische
+          Bevölkerung hinzu - ein Hauptgrund für die Religionsfreiheit
+          unter Montgelas.
+
+  - id: f-03-002
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Zeige an drei Beispielen, wie Bayern zwischen 1806 und 1871 seine
+      Eigenständigkeit gegenüber größeren Mächten behauptete.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          1806: Durch das Bündnis mit Napoleon und den Rheinbund erlangte Bayern
+          den Königstitel und die Souveränität nach dem Ende des Alten Reiches.
+      - id: a2
+        weight: 3
+        text: >-
+          1813: Der rechtzeitige Seitenwechsel im Vertrag von Ried sicherte
+          die Gebietsgewinne auch nach Napoleons Niederlage.
+      - id: a3
+        weight: 2
+        text: >-
+          1818: Mit einer eigenen Verfassung ging Bayern über das hinaus,
+          was der Deutsche Bund verlangte.
+      - id: a4
+        weight: 3
+        text: >-
+          1870/71: In den Novemberverträgen sicherte sich Bayern Reservatrechte -
+          eigene Post, Eisenbahn, Bier- und Branntweinsteuer sowie im Frieden
+          eine eigene Armee.
+      - id: a5
+        weight: 2
+        text: >-
+          Der Kaiserbrief Ludwigs II. wahrte die Form: Die Kaiserwürde wurde
+          von den Fürsten angetragen, nicht von Preußen erzwungen.
+    core_statement: >-
+      Bayern hat seine Eigenständigkeit weniger militärisch als durch
+      geschicktes Taktieren im richtigen Moment verteidigt.
+    misconceptions:
+      - id: fk_bayern_widerstandslos
+        text: "Bayern wurde 1871 einfach von Preußen einverleibt."
+        correction: >-
+          Der Beitritt erfolgte durch Verträge, in denen Bayern erhebliche
+          Sonderrechte durchsetzte, die bis 1918 galten.
+
+  - id: f-03-003
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, ob das bayerische Selbstverständnis im 19. Jahrhundert eher
+      gewachsen oder bewusst geschaffen wurde.
+    required_elements:
+      - id: e_gewachsen
+        weight: 3
+        text: >-
+          Argument für „gewachsen“ - etwa: alte Traditionen, Dialekte, das
+          jahrhundertealte Herrscherhaus der Wittelsbacher, religiöse Prägung.
+      - id: e_geschaffen
+        weight: 3
+        text: >-
+          Argument für „bewusst geschaffen“ - etwa: Verwaltungsreformen, einheitliche
+          Schule und Recht, Bauprogramm Ludwigs I., Staatsfeste wie das Oktoberfest.
+      - id: e_spannung
+        weight: 2
+        text: >-
+          Die Spannung wird benannt: Franken und Schwaben mussten erst in ein
+          Selbstverständnis einbezogen werden, das stark altbayerisch geprägt war.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes Urteil wird formuliert UND begründet - gleich welches."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg stützt die Argumentation."
+    grading_note: >-
+      Besonders stark ist die differenzierte Antwort, dass Vorhandenes
+      aufgegriffen und zugleich planvoll ausgebaut wurde. Ein eindeutiges
+      Urteil in eine Richtung ist ebenso vollwertig.
+
+# ---------------------------------------------------------------------------
+# Sprechkarte
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-03-001
+    afb: II
+    prompt: >-
+      Erzähle in drei Minuten die Geschichte Bayerns von 1803 bis 1871
+      als einen zusammenhängenden Weg.
+    target_seconds: 180
+    skeleton:
+      - "1803: Gebietsgewinne, neues Staatsgebiet aus Altbayern, Franken, Schwaben"
+      - "1806: Königreich, Souveränität, Rheinbund"
+      - "Montgelas: Verwaltung, Schulpflicht, Religionsfreiheit"
+      - "1813: Seitenwechsel in Ried"
+      - "1818: eigene Verfassung"
+      - "Ludwig I.: Bauten und Geschichtsbild"
+      - "1835: Eisenbahn Nürnberg–Fürth"
+      - "1871: Beitritt mit Reservatrechten"
+    evaluation_focus: [vollstaendigkeit, chronologische_ordnung, zusammenhang, fachbegriffe]
+
+speech_recognition_hints:
+  difficult_terms:
+    - Montgelas
+    - Konstitution
+    - Judenedikt
+    - Ständeversammlung
+    - Wittelsbacher
+    - Walhalla
+    - Befreiungshalle
+    - Ludwigstraße
+    - Reservatrechte
+    - Altbayern

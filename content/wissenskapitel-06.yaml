@@ -1,0 +1,336 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 6: Imperialismus und Erster Weltkrieg
+#
+# Schreibregeln siehe wissenskapitel-01.yaml.
+#
+# Hinweis: Dieses Kapitel behandelt Kolonialverbrechen und Krieg.
+# Die Texte benennen das sachlich und ohne Ausschmückung.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-06-01
+    topic: kap-06-01
+    title: "Die Aufteilung der Welt"
+    guiding_question: >-
+      Mit welchen Begründungen rechtfertigten europäische Staaten
+      ihre Kolonialherrschaft - und was stimmte daran nicht?
+    estimated_seconds: 270
+    follow_up_tasks: [f-06-001, f-06-006, c-06-001, c-06-002, c-06-003, c-06-004]
+    segments:
+
+      - id: s1
+        heading: "Der Wettlauf"
+        teaches: []
+        text: >-
+          Um 1880 setzte ein Wettlauf ein, der die Weltkarte in wenigen
+          Jahrzehnten veränderte. 1880 waren etwa zehn Prozent Afrikas unter
+          europäischer Herrschaft, um 1900 fast der gesamte Kontinent. Den
+          Rahmen dafür setzte die Berliner Kongokonferenz von 1884 und 1885.
+          Dort verhandelten europäische Mächte Regeln für die Aufteilung
+          Afrikas. Afrikanische Herrscher und Bevölkerungen waren nicht
+          eingeladen. Grenzen wurden mit dem Lineal über Landkarten gezogen,
+          quer durch Sprachräume und bestehende Reiche. Viele dieser Linien
+          sind bis heute Staatsgrenzen - und bis heute Ursache
+          von Konflikten.
+
+      - id: s2
+        heading: "Vier Motive"
+        teaches: ["f-06-001:a3"]
+        text: >-
+          Die Motive lassen sich in vier Gruppen ordnen. Wirtschaftlich ging es
+          um Rohstoffe wie Kautschuk, Baumwolle und Erze, um Absatzmärkte und
+          um Anlagemöglichkeiten für Kapital. Machtpolitisch ging es um
+          Prestige und um Stützpunkte für die Flotte. Ideologisch berief man
+          sich auf eine angebliche Sendung, Zivilisation und Christentum zu
+          bringen. Demografisch dachte man an Siedlungsraum für die wachsende
+          Bevölkerung. Für Deutschland gilt eine Einschränkung, die oft
+          übersehen wird. Wirtschaftlich waren die Kolonien überwiegend ein
+          Zuschussgeschäft. Der Hauptantrieb war Geltung, nicht Gewinn.
+
+      - id: s3
+        heading: "Die Rechtfertigung und ihr Kern"
+        teaches: ["f-06-001:a1", "f-06-001:a2", "f-06-001:a4"]
+        text: >-
+          Die wichtigste Rechtfertigung war die sogenannte
+          Zivilisierungsmission. Man behauptete, Fortschritt und Bildung in
+          rückständige Gebiete zu bringen. Untermauert wurde das mit dem
+          Sozialdarwinismus. Dieser übertrug Darwins Gedanken vom Überleben
+          des Stärkeren fälschlich auf ganze Völker und behauptete eine
+          natürliche Rangordnung der Rassen. Beides ist wissenschaftlich
+          haltlos und zutiefst rassistisch. Und es war zugleich eine
+          Verdrehung der Tatsachen. In Afrika gab es überall bestehende
+          Staaten, Handelsnetze und Rechtsordnungen. Sie wurden nicht
+          zivilisiert, sondern gewaltsam überlagert oder zerstört.
+
+      - id: s4
+        heading: "Herero und Nama"
+        teaches: ["f-06-001:a5"]
+        text: >-
+          Wohin diese Herrschaft führen konnte, zeigt Deutsch-Südwestafrika,
+          das heutige Namibia. Deutsche Siedler nahmen Land und Vieh in
+          Besitz. 1904 erhoben sich die Herero dagegen. Der deutsche
+          Befehlshaber Lothar von Trotha erließ einen Vernichtungsbefehl. Die
+          Herero wurden in die Omaheke-Wüste getrieben, Wasserstellen wurden
+          besetzt. Wer nicht im Kampf starb, verdurstete. Später traf dasselbe
+          Vorgehen die Nama. Zehntausende Menschen kamen um, ein großer Teil
+          der beiden Völker. Historiker sehen darin den ersten Völkermord des
+          zwanzigsten Jahrhunderts. Deutschland hat ihn 2021 offiziell als
+          Völkermord anerkannt.
+
+      - id: s5
+        heading: "Was heute daraus folgt"
+        teaches: ["f-06-006:e_verantwortung", "f-06-006:e_formen"]
+        text: >-
+          Damit stellt sich eine Frage, über die bis heute gestritten wird.
+          Welche Verantwortung tragen heutige Staaten für ihre
+          Kolonialgeschichte? Für eine fortbestehende Verantwortung spricht,
+          dass die Folgen weiterwirken: willkürliche Grenzen, wirtschaftliche
+          Abhängigkeiten, geraubte Kulturgüter in europäischen Museen.
+          Dagegen wird eingewandt, dass die Handelnden seit über hundert
+          Jahren tot sind und Nachgeborene nicht für fremde Taten haften.
+          Praktisch reicht der Umgang von Entschuldigungen über die Rückgabe
+          von Kulturgütern bis zu Entwicklungszusammenarbeit. Die
+          historischen Tatsachen stehen dabei nicht zur Debatte -
+          nur die Frage, was daraus folgt.
+
+  # -------------------------------------------------------------------------
+  - id: l-06-02
+    topic: kap-06-02
+    title: "Weltmacht und Isolation"
+    guiding_question: >-
+      Deutschland wollte Anerkennung als Weltmacht.
+      Warum stand es 1914 fast allein da?
+    estimated_seconds: 250
+    follow_up_tasks: [f-06-002, c-06-005, c-06-006, c-06-007]
+    segments:
+
+      - id: s1
+        heading: "Bismarcks Bündnissystem"
+        teaches: []
+        text: >-
+          Bismarck hatte nach 1871 ein Ziel: das Reich sollte satt wirken.
+          Weitere Eroberungen lehnte er ab, denn er fürchtete nichts mehr als
+          eine Koalition mehrerer Gegner. Sein Werkzeug war ein Geflecht von
+          Verträgen. Der Dreibund mit Österreich-Ungarn und Italien ab 1882.
+          Der Rückversicherungsvertrag mit Russland ab 1887, der sicherstellen
+          sollte, dass Russland und Frankreich nicht zusammenfanden.
+          Frankreich sollte isoliert bleiben. Das war kompliziert und
+          verlangte ständige Aufmerksamkeit, aber es funktionierte. Zwanzig
+          Jahre lang blieb Deutschland aus großen Konflikten heraus.
+
+      - id: s2
+        heading: "Der neue Kurs"
+        teaches: ["f-06-002:a1", "f-06-002:a3"]
+        text: >-
+          1888 wurde Wilhelm der Zweite Kaiser, 1890 entließ er Bismarck. Der
+          neue Kurs war lauter und weniger vorsichtig. Der
+          Rückversicherungsvertrag mit Russland wurde nicht verlängert. Die
+          Folge kam prompt: 1894 schlossen Russland und Frankreich ein
+          Bündnis. Genau die Verbindung, die Bismarck zwanzig Jahre lang
+          verhindert hatte, war da. Wilhelm der Zweite beanspruchte offen
+          einen Platz an der Sonne, also Weltgeltung. Seine Auftritte waren
+          selbstbewusst und oft unbedacht. In anderen Hauptstädten las man
+          das nicht als Selbstbewusstsein, sondern als Drohung.
+
+      - id: s3
+        heading: "Der Flottenbau"
+        teaches: ["f-06-002:a2"]
+        text: >-
+          Am folgenreichsten war die Flottenpolitik. Mit den Flottengesetzen ab
+          1898 baute Admiral Tirpitz eine große Schlachtflotte auf. Die Idee
+          dahinter: Eine Flotte, die Großbritannien gefährlich werden kann,
+          zwingt London zu Zugeständnissen. Das ging gründlich schief. Für
+          eine Insel ist die Marine keine Frage des Prestiges, sondern des
+          Überlebens. Großbritannien antwortete mit einem eigenen Bauprogramm
+          und mit dem Schlachtschiff Dreadnought, das alle bisherigen veralten
+          ließ. Ein teures Wettrüsten begann. Vor allem aber suchte
+          Großbritannien nun Partner: 1904 die Entente cordiale mit
+          Frankreich, 1907 eine Verständigung mit Russland.
+
+      - id: s4
+        heading: "Krisen, die zusammenschweißen"
+        teaches: ["f-06-002:a4", "f-06-002:a5"]
+        text: >-
+          Zweimal versuchte Deutschland, die neuen Partner auseinanderzutreiben.
+          1905 und 1911 stellte es sich in Marokko gegen französische
+          Interessen. Beide Male geschah das Gegenteil des Gewünschten:
+          Frankreich und Großbritannien rückten enger zusammen. Am Ende stand
+          die Triple Entente aus Frankreich, Russland und Großbritannien.
+          Deutschland blieb im Wesentlichen Österreich-Ungarn, ein
+          Vielvölkerstaat mit eigenen inneren Problemen. In Deutschland sprach
+          man von Einkreisung, als sei das von außen über einen gekommen.
+          Tatsächlich war es zu einem großen Teil das Ergebnis der eigenen
+          Politik. Das Streben nach Weltgeltung hatte eine Koalition
+          der Gegner erzeugt.
+
+  # -------------------------------------------------------------------------
+  - id: l-06-03
+    topic: kap-06-03
+    title: "Fünf Wochen bis zum Krieg"
+    guiding_question: >-
+      Wie wurde aus zwei Schüssen in Sarajevo binnen fünf Wochen
+      ein Krieg, der die halbe Welt erfasste?
+    estimated_seconds: 260
+    follow_up_tasks: [f-06-003, f-06-005, c-06-008, c-06-009]
+    segments:
+
+      - id: s1
+        heading: "Anlass und Ursache"
+        teaches: ["f-06-003:a1", "f-06-003:a2"]
+        text: >-
+          Eine Unterscheidung musst du hier unbedingt sicher beherrschen, denn
+          sie wird fast immer geprüft. Der Anlass ist das auslösende
+          Einzelereignis. Die Ursachen sind die langfristigen Bedingungen,
+          die aus diesem Ereignis erst eine Katastrophe machen. Der Anlass war
+          das Attentat von Sarajevo am 28. Juni 1914. Die Ursachen waren die
+          Bündnissysteme, das Wettrüsten zu Lande und zur See, die
+          imperialistische Rivalität und ein aggressiver Nationalismus in
+          allen beteiligten Staaten. Ohne diese Ursachen wäre das Attentat
+          vermutlich ein regionaler Konflikt geblieben. Ein Funke entzündet
+          kein Pulverfass, das nicht gefüllt ist.
+
+      - id: s2
+        heading: "Das Pulverfass Balkan"
+        teaches: ["f-06-003:a4"]
+        text: >-
+          Gefüllt wurde es vor allem auf dem Balkan. Das Osmanische Reich
+          zerfiel dort seit Jahrzehnten. In die entstehende Lücke drängten
+          junge Nationalstaaten wie Serbien, die sich vergrößern wollten.
+          Österreich-Ungarn fürchtete um seinen Bestand, denn es war ein
+          Vielvölkerstaat, in dem sich viele Gruppen nach Unabhängigkeit
+          sehnten. Ein starkes Serbien konnte für die Südslawen im Reich zum
+          Vorbild werden. Russland wiederum sah sich als Schutzmacht der
+          slawischen Staaten. Die Balkankriege von 1912 und 1913 verschärften
+          alles weiter. Die Lage war so gespannt, dass Beobachter
+          schon Jahre vorher vom Pulverfass Europas sprachen.
+
+      - id: s3
+        heading: "Der Juli 1914"
+        teaches: []
+        text: >-
+          Am 28. Juni erschoss der bosnisch-serbische Nationalist Gavrilo
+          Princip in Sarajevo den österreichischen Thronfolger Franz Ferdinand
+          und dessen Frau. Anfang Juli sicherte Deutschland Österreich-Ungarn
+          bedingungslose Unterstützung zu, egal wie es gegen Serbien vorgehe.
+          Diese Zusage nennt man den Blankoscheck. Sie ermutigte Wien zu einem
+          Ultimatum am 23. Juli, das kaum erfüllbar war. Serbien nahm fast
+          alle Punkte an, aber nicht alle. Am 28. Juli erklärte
+          Österreich-Ungarn den Krieg. Danach griffen die Bündnisse wie ein
+          Uhrwerk ineinander. Russland mobilisierte, Deutschland erklärte
+          Russland und dann Frankreich den Krieg.
+
+      - id: s4
+        heading: "Belgien und Großbritannien"
+        teaches: ["f-06-003:a5"]
+        text: >-
+          Der deutsche Aufmarschplan sah vor, Frankreich in wenigen Wochen
+          niederzuwerfen und sich danach gegen Russland zu wenden. Der Weg
+          dorthin führte durch das neutrale Belgien. Am 4. August marschierten
+          deutsche Truppen dort ein. Damit trat Großbritannien in den Krieg
+          ein, das Belgiens Neutralität garantiert hatte. Aus einem Konflikt
+          zwischen Österreich-Ungarn und Serbien war innerhalb von fünf
+          Wochen ein europäischer Krieg geworden, und durch die Kolonien
+          und Großbritannien bald ein weltweiter. Genau das ist gemeint,
+          wenn man sagt, die Bündnisse hätten den Krieg nicht
+          verhindert, sondern vergrößert.
+
+      - id: s5
+        heading: "Die Schuldfrage"
+        teaches: ["f-06-005:e_deutsch", "f-06-005:e_andere", "f-06-005:e_kontroverse"]
+        text: >-
+          Wer trägt die Verantwortung? Darüber streiten Historiker bis heute,
+          und du sollst dazu selbst Stellung nehmen. Für eine besondere
+          deutsche Verantwortung spricht der Blankoscheck, das Drängen auf
+          rasches Handeln, der Flottenbau und der Einmarsch ins neutrale
+          Belgien. Für eine geteilte Verantwortung spricht, dass
+          Österreich-Ungarn das Ultimatum stellte, dass Russland früh
+          mobilisierte, dass Frankreich Zusagen gab und dass Wettrüsten und
+          Nationalismus überall herrschten. Wichtig ist, dass du beide Seiten
+          kennst und weißt: Das ist eine offene Forschungskontroverse,
+          keine geklärte Tatsache.
+
+  # -------------------------------------------------------------------------
+  - id: l-06-04
+    topic: kap-06-04
+    title: "Ein Krieg neuer Art"
+    guiding_question: >-
+      Alle rechneten mit wenigen Wochen. Warum dauerte es vier Jahre -
+      und warum spricht man vom totalen Krieg?
+    estimated_seconds: 280
+    follow_up_tasks: [f-06-004, c-06-010, c-06-011, c-06-012, c-06-013]
+    segments:
+
+      - id: s1
+        heading: "Der Plan scheitert"
+        teaches: ["f-06-004:a1"]
+        text: >-
+          Der deutsche Plan rechnete mit einem schnellen Sieg über Frankreich.
+          Im September 1914 wurde der Vormarsch an der Marne gestoppt. Danach
+          versuchten beide Seiten, sich gegenseitig zu umgehen, bis die Front
+          von der Schweiz bis zur Nordsee reichte und keine Flanke mehr übrig
+          war. Die Soldaten gruben sich ein. Aus dem geplanten Bewegungskrieg
+          wurde ein Stellungskrieg, der über drei Jahre kaum von der Stelle
+          kam. Zur Kriegsbegeisterung ein wichtiger Hinweis: Der Jubel im
+          August 1914 war vor allem ein städtisches, bürgerliches Phänomen.
+          In der Landbevölkerung und in Teilen der Arbeiterschaft
+          überwogen Sorge und Ablehnung.
+
+      - id: s2
+        heading: "Materialschlachten"
+        teaches: ["f-06-004:a2", "f-06-004:a3"]
+        text: >-
+          Nicht mehr Taktik entschied, sondern Menge. Vor einem Angriff
+          beschoss die Artillerie tagelang die gegnerischen Gräben.
+          Maschinengewehre machten jeden Sturmangriff über offenes Feld zum
+          Selbstmord. Bei Verdun und an der Somme, beide 1916, starben jeweils
+          Hunderttausende für Geländegewinne von wenigen Kilometern. Dafür
+          steht der Begriff Materialschlacht. Neue Waffen veränderten das
+          Töten zusätzlich: Giftgas ab 1915 bei Ypern, Panzer ab 1916 an der
+          Somme, dazu U-Boote und Flugzeuge. Entscheidend wurde damit, welche
+          Volkswirtschaft mehr Granaten produzieren konnte. Der Krieg
+          war industriell geworden.
+
+      - id: s3
+        heading: "Die Heimatfront"
+        teaches: ["f-06-004:a4", "f-06-004:a6"]
+        text: >-
+          Weil die Wirtschaft entschied, wurde auch die Zivilbevölkerung Teil
+          der Kriegführung. Man nennt das die Heimatfront. Frauen übernahmen
+          Arbeiten in Rüstungsbetrieben, in der Verwaltung und im Verkehr, die
+          zuvor Männern vorbehalten waren. Lebensmittel wurden rationiert. Die
+          britische Seeblockade führte im Winter 1916 auf 1917 zum
+          Steckrübenwinter, in dem Kartoffeln fehlten und Zehntausende an
+          Unterernährung und ihren Folgen starben. Presse und Post wurden
+          zensiert, Propaganda sollte die Stimmung halten. Wenn die gesamte
+          Gesellschaft in den Krieg einbezogen wird, spricht man
+          vom totalen Krieg.
+
+      - id: s4
+        heading: "1917 und 1918"
+        teaches: ["f-06-004:a5"]
+        text: >-
+          Zwei Ereignisse 1917 kippten das Gleichgewicht. Deutschland nahm den
+          uneingeschränkten U-Boot-Krieg wieder auf, woraufhin die Vereinigten
+          Staaten im April in den Krieg eintraten. Und in Russland brachten
+          Revolutionen die Regierung zu Fall. Im März 1918 schied Russland mit
+          dem Frieden von Brest-Litowsk aus. Deutschland warf alle Kräfte in
+          eine letzte Offensive im Westen. Sie scheiterte, und die
+          amerikanischen Truppen wurden immer mehr. Im Herbst 1918 war die
+          militärische Lage aussichtslos. Es kam zur Novemberrevolution, der
+          Kaiser dankte ab, und am 11. November wurde in Compiègne der
+          Waffenstillstand unterzeichnet.
+
+      - id: s5
+        heading: "Was übrig blieb"
+        teaches: []
+        text: >-
+          Rund siebzehn Millionen Menschen waren tot. Vier Imperien
+          existierten nicht mehr: das Deutsche Kaiserreich, Österreich-Ungarn,
+          das Russische Reich und das Osmanische Reich. An ihre Stelle traten
+          Republiken und neue Nationalstaaten, oft mit Grenzen, die niemanden
+          zufriedenstellten. Millionen Überlebende kehrten versehrt zurück,
+          körperlich oder seelisch. Die alte Ordnung Europas, die 1815 in Wien
+          begonnen hatte, war endgültig zu Ende. Damit endet dein Stoff für
+          dieses Schuljahr. Was danach kam, gehört bereits in
+          die nächste Jahrgangsstufe.

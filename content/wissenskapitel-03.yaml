@@ -1,0 +1,178 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Längsschnitt Bayern
+#
+# Schreibregeln siehe wissenskapitel-01.yaml.
+# Das topic-Präfix muss zur unit-id in kapitel-03-laengsschnitt-bayern.yaml
+# passen, sonst findet der Build die Kapitelzuordnung nicht.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-03-01
+    topic: laengsschnitt-bayern-01
+    title: "Aus Gebieten wird ein Staat"
+    guiding_question: >-
+      Bayern bekam ab 1803 riesige neue Gebiete. Warum war das
+      zunächst ein Problem und nicht nur ein Gewinn?
+    estimated_seconds: 250
+    longitudinal: [bayern]
+    follow_up_tasks: [f-03-001, c-03-001, c-03-002, c-03-003]
+    segments:
+
+      - id: s1
+        heading: "Was 1803 dazukam"
+        teaches: []
+        text: >-
+          Bis um 1800 war Bayern im Wesentlichen das, was man heute Altbayern
+          nennt. Oberbayern, Niederbayern, die Oberpfalz. Dann kam der
+          Reichsdeputationshauptschluss von 1803, und das Land wuchs
+          sprunghaft. Bistümer wie Freising, Augsburg und Passau fielen an
+          Bayern. Klosterbesitz wurde übernommen. Freie Reichsstädte verloren
+          ihre Selbstständigkeit. Weite Teile Frankens und Schwabens kamen
+          hinzu. Auf der Landkarte sah das nach einem großen Erfolg aus. Aus
+          einem mittelgroßen Kurfürstentum war fast über Nacht ein
+          bedeutender Staat geworden. Nur bestand dieser Staat aus lauter
+          Teilen, die vorher nichts miteinander zu tun gehabt hatten.
+
+      - id: s2
+        heading: "Ein Land, das keines war"
+        teaches: ["f-03-001:a1", "f-03-001:a2"]
+        text: >-
+          Stell dir die Lage aus Sicht eines Bauern bei Würzburg vor. Bis
+          gestern lebtest du unter einem Fürstbischof. Heute untersteht dein
+          Dorf einem Kurfürsten in München, dessen Dialekt du kaum verstehst.
+          Deine Rechte, deine Abgaben, deine Maße und Gewichte, dein Gericht -
+          alles war anders geregelt als dort. Dazu kam ein zweiter Bruch, der
+          noch tiefer ging. Altbayern war nahezu rein katholisch. Mit Franken
+          kam nun eine große protestantische Bevölkerung ins Land. Ein Staat,
+          in dem verschiedene Konfessionen leben, brauchte andere Regeln als
+          einer mit nur einer.
+
+      - id: s3
+        heading: "Die Werkzeuge des Ministers Montgelas"
+        teaches: ["f-03-001:a3", "f-03-001:a4"]
+        text: >-
+          Der leitende Minister Maximilian von Montgelas ging das planvoll an.
+          Sein erstes Werkzeug war die Verwaltung. Er schuf Ministerien und
+          teilte das Land in Kreise ein, deren Grenzen bewusst quer zu den
+          alten Territorien verliefen. Wer in einem Kreis lebte, sollte sich
+          nicht mehr als Untertan eines ehemaligen Bistums fühlen. Sein
+          zweites Werkzeug war das Recht. Die Steuerprivilegien von Adel und
+          Kirche fielen. Vor dem Gesetz sollten alle gleich sein. Sein drittes
+          Werkzeug war die Schule. Schon 1802 führte Bayern die allgemeine
+          Schulpflicht ein, früher als die meisten anderen deutschen Staaten.
+          Wer dieselbe Schule besucht, denkt am Ende ähnlicher.
+
+      - id: s4
+        heading: "Religionsfreiheit aus Notwendigkeit"
+        teaches: []
+        text: >-
+          Auch die Religionsfreiheit war weniger eine philosophische
+          Entscheidung als eine praktische Notwendigkeit. Ein Staat mit
+          hunderttausenden Protestanten konnte diese nicht als Fremde
+          behandeln, wenn er sie als Bürger gewinnen wollte. Protestanten
+          erhielten Religionsfreiheit. Für Juden brachte das Judenedikt von
+          1813 eine Verbesserung ihrer Rechtslage, allerdings mit deutlichen
+          Einschränkungen. Vieles von dem, was Montgelas durchsetzte, war
+          von den Ideen der Französischen Revolution beeinflusst. Nur kam
+          es in Bayern nicht durch einen Aufstand von unten, sondern durch
+          Anordnung von oben.
+
+      - id: s5
+        heading: "Die Verfassung von 1818"
+        teaches: ["f-03-001:a5"]
+        text: >-
+          Den Abschluss dieser Staatsbildung bildete die Verfassung von 1818.
+          Sie schuf eine Ständeversammlung aus zwei Kammern und garantierte
+          Gleichheit vor dem Gesetz, Religionsfreiheit und Schutz des
+          Eigentums. Für alle Landesteile galt nun dasselbe Recht. Genau darin
+          lag ihre einigende Wirkung. Ein Franke und ein Altbayer waren vor
+          dem Gesetz nicht mehr Angehörige verschiedener Herrschaften,
+          sondern Bürger desselben Königreichs. Die Macht des Königs blieb
+          dabei groß, und die Verfassung wurde gewährt, nicht erkämpft.
+          Für die damalige Zeit war sie trotzdem fortschrittlich.
+
+  # -------------------------------------------------------------------------
+  - id: l-03-02
+    topic: laengsschnitt-bayern-02
+    title: "Bayern behauptet sich"
+    guiding_question: >-
+      Wie hat sich ein mittelgroßes Königreich zwischen Frankreich,
+      Österreich und Preußen seine Eigenständigkeit bewahrt?
+    estimated_seconds: 260
+    longitudinal: [bayern]
+    follow_up_tasks: [f-03-002, f-03-003, c-03-004, c-03-005]
+    segments:
+
+      - id: s1
+        heading: "1806 und 1813: das richtige Timing"
+        teaches: ["f-03-002:a1", "f-03-002:a2"]
+        text: >-
+          Bayerns Erfolg beruhte weniger auf militärischer Stärke als auf dem
+          richtigen Zeitpunkt. 1806 zahlte sich das Bündnis mit Napoleon aus.
+          Bayern wurde Königreich, trat dem Rheinbund bei, und als das Heilige
+          Römische Reich in diesem Jahr endete, gab es keinen Kaiser mehr über
+          ihm. Sieben Jahre später kam der zweite entscheidende Moment. Als
+          Napoleons Niederlage absehbar wurde, wechselte Bayern im Oktober
+          1813 mit dem Vertrag von Ried die Seite. Wenige Tage danach verlor
+          Napoleon die Völkerschlacht bei Leipzig. Weil Bayern rechtzeitig
+          gewechselt hatte, durfte es alle Gebietsgewinne behalten.
+
+      - id: s2
+        heading: "Ludwig der Erste baut ein Selbstbild"
+        teaches: ["f-03-001:a6", "f-03-003:e_geschaffen"]
+        text: >-
+          König Ludwig der Erste regierte ab 1825 und verstand etwas, das man
+          leicht unterschätzt. Ein Staat hält nicht nur durch Verwaltung
+          zusammen, sondern auch durch gemeinsame Bilder. Er ließ in München
+          die Ludwigstraße anlegen und große Museumsbauten errichten. Bei
+          Regensburg entstand die Walhalla, eine Ruhmeshalle mit Büsten
+          bedeutender Deutscher. Bei Kelheim folgte die Befreiungshalle zur
+          Erinnerung an die Kriege gegen Napoleon. München sollte eine
+          Kunststadt von europäischem Rang werden. Das war Politik mit
+          Bauwerken. Ein junges Königreich gab sich damit eine Geschichte,
+          auf die alle seine Teile stolz sein konnten.
+
+      - id: s3
+        heading: "Vom Hoffest zum Volksfest"
+        teaches: []
+        text: >-
+          Ein zweites Beispiel für dieselbe Logik ist das Oktoberfest. Es
+          begann 1810 als Feier zur Hochzeit des Kronprinzen Ludwig mit
+          Therese von Sachsen-Hildburghausen, mit einem Pferderennen auf der
+          Wiese vor der Stadt. Aus diesem höfischen Anlass wurde ein
+          jährliches Volksfest. Genau das ist die Bewegung, die den ganzen
+          Längsschnitt kennzeichnet. Etwas beginnt als Angelegenheit des
+          Staates oder des Hofes und wird nach und nach zu etwas, das die
+          Menschen als ihr Eigenes empfinden. Traditionen wachsen nicht nur,
+          sie werden auch gestiftet.
+
+      - id: s4
+        heading: "1871: dabei sein, aber auf eigene Rechnung"
+        teaches: ["f-03-002:a4", "f-03-002:a5"]
+        text: >-
+          1870 stand die Frage an, ob Bayern dem neuen Deutschen Reich
+          beitritt. Bismarck brauchte diese Zustimmung, denn ein Reich gegen
+          den Willen des größten Südstaates wäre schwach gewesen. In den
+          Novemberverträgen setzte Bayern deshalb Sonderrechte durch, die
+          sogenannten Reservatrechte. Es behielt eigene Post und Telegrafie,
+          eigene Eisenbahnen, die Steuer auf Bier und Branntwein sowie im
+          Frieden eine eigene Armee unter dem Befehl des Königs. Auch die Form
+          wurde gewahrt. König Ludwig der Zweite bot dem preußischen König
+          im sogenannten Kaiserbrief die Kaiserwürde an. Die Krone kam
+          damit von den Fürsten, nicht durch Zwang.
+
+      - id: s5
+        heading: "Gewachsen oder gemacht?"
+        teaches: ["f-03-003:e_gewachsen", "f-03-003:e_spannung"]
+        text: >-
+          Damit steht die Frage im Raum, über die du selbst urteilen sollst.
+          Ist das bayerische Selbstverständnis gewachsen oder wurde es
+          gemacht? Für gewachsen spricht einiges. Die Wittelsbacher regierten
+          seit dem 12. Jahrhundert. Dialekte, Bräuche und religiöse Prägung
+          sind sehr alt. Für gemacht spricht ebenso viel. Verwaltung,
+          einheitliche Schule, Verfassung, Walhalla, Oktoberfest - all das
+          wurde planvoll geschaffen. Und beachte die Spannung dahinter. Das
+          Selbstbild war stark altbayerisch geprägt, während ein großer Teil
+          der Bevölkerung fränkisch oder schwäbisch war. Beide Antworten sind
+          vertretbar. Entscheide dich und begründe.

@@ -1,0 +1,248 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 5: Das Deutsche Kaiserreich
+#
+# Schreibregeln siehe wissenskapitel-01.yaml.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-05-01
+    topic: kap-05-01
+    title: "Einheit von oben"
+    guiding_question: >-
+      1848 scheiterte die Einheit, 1871 gelang sie. Was war anders -
+      und was ging dabei verloren?
+    estimated_seconds: 270
+    follow_up_tasks: [f-05-001, f-05-005, c-05-001, c-05-002, c-05-003, c-05-004, c-05-005]
+    segments:
+
+      - id: s1
+        heading: "Drei Kriege in sieben Jahren"
+        teaches: ["f-05-001:a2"]
+        text: >-
+          Bismarck wurde 1862 preußischer Ministerpräsident und verfolgte ein
+          klares Ziel: die Einigung Deutschlands unter preußischer Führung.
+          Sein Mittel war nicht die Verhandlung, sondern der Krieg. 1864
+          kämpften Preußen und Österreich gemeinsam gegen Dänemark um
+          Schleswig und Holstein. Zwei Jahre später führte genau die Frage,
+          wie diese Gebiete verwaltet werden, zum Krieg zwischen den beiden
+          Siegern. 1866 entschied die Schlacht bei Königgrätz. Österreich war
+          geschlagen und aus Deutschland ausgeschlossen. Damit war die
+          großdeutsche Lösung erledigt. 1867 gründete Preußen den
+          Norddeutschen Bund. Es fehlten nur noch die süddeutschen Staaten.
+
+      - id: s2
+        heading: "Die Emser Depesche"
+        teaches: []
+        text: >-
+          Für den letzten Schritt brauchte Bismarck einen gemeinsamen Feind.
+          Anlass bot ein Streit um die spanische Thronfolge. 1870 traf sich der
+          preußische König Wilhelm der Erste in Bad Ems mit dem französischen
+          Botschafter. Über dieses Gespräch ging ein Bericht nach Berlin.
+          Bismarck kürzte ihn und veröffentlichte die zugespitzte Fassung. Auf
+          beiden Seiten wirkte der Text nun wie eine Beleidigung. In Frankreich
+          empörte man sich über den preußischen König, in Deutschland über den
+          französischen Botschafter. Frankreich erklärte den Krieg. Die
+          süddeutschen Staaten traten aufgrund ihrer Bündnisverträge auf
+          preußischer Seite ein. Genau das war die Absicht gewesen.
+
+      - id: s3
+        heading: "Bayern verhandelt"
+        teaches: ["f-05-001:a4"]
+        longitudinal: [bayern]
+        text: >-
+          Noch während des Krieges wurde über den Beitritt der Südstaaten
+          verhandelt. In den Novemberverträgen von 1870 sicherte sich Bayern
+          Sonderrechte, die Reservatrechte: eigene Post und Telegrafie, eigene
+          Eisenbahnen, die Steuer auf Bier und Branntwein sowie im Frieden eine
+          eigene Armee unter dem Befehl des Königs. Auch die äußere Form war
+          Bismarck wichtig. Nicht Preußen sollte sich die Kaiserwürde nehmen,
+          sondern die Fürsten sollten sie antragen. König Ludwig der Zweite von
+          Bayern unterzeichnete deshalb den sogenannten Kaiserbrief. Bismarck
+          hatte ihm dafür Zahlungen aus einem geheimen Fonds zugesagt.
+
+      - id: s4
+        heading: "Versailles, 18. Januar 1871"
+        teaches: []
+        text: >-
+          Die Proklamation fand am 18. Januar 1871 im Spiegelsaal von Schloss
+          Versailles statt. Wilhelm der Erste wurde Deutscher Kaiser. Halte
+          kurz inne und überleg dir, was dieser Ort bedeutet. Das Deutsche
+          Reich wurde nicht in Frankfurt oder Berlin ausgerufen, sondern im
+          Schloss des besiegten Gegners. Für Frankreich war das eine
+          Demütigung, die über Jahrzehnte nachwirkte, verstärkt durch den
+          Verlust von Elsass und Lothringen. Diese Kränkung gehört zu den
+          Wurzeln der Feindschaft, die 1914 noch eine Rolle spielt. Anwesend
+          waren Fürsten und Militärs. Gewählte Vertreter des Volkes
+          spielten bei diesem Akt keine Rolle.
+
+      - id: s5
+        heading: "Revolution von oben"
+        teaches: ["f-05-001:a1", "f-05-001:a3", "f-05-001:a5", "f-05-005:e_ziele"]
+        text: >-
+          Deshalb spricht man von einer Revolution von oben. Vergleiche es mit
+          1848. Damals wollte eine gewählte Versammlung Einheit und Freiheit
+          gemeinsam durchsetzen, von unten. Sie scheiterte, weil ihr die Macht
+          fehlte. 1871 kam die Einheit durch Kriege und durch Entscheidungen
+          von Fürsten zustande. Das nationale Ziel von 1848 war damit erreicht.
+          Das liberale Ziel nicht. Es gab zwar eine Verfassung und ein
+          gewähltes Parlament, aber keine Regierung, die diesem Parlament
+          verantwortlich war. Einheit ja, Freiheit nur teilweise. Ob man das
+          als Erfüllung von 1848 werten kann, ist genau die Frage, über die
+          du selbst urteilen sollst.
+
+  # -------------------------------------------------------------------------
+  - id: l-05-02
+    topic: kap-05-02
+    title: "Ein Kaiserreich ohne Demokratie"
+    guiding_question: >-
+      Männer durften wählen, gleich und geheim. Warum war das
+      Kaiserreich trotzdem keine Demokratie?
+    estimated_seconds: 270
+    follow_up_tasks: [f-05-002, f-05-003, c-05-006, c-05-007, c-05-008, c-05-009, c-05-012]
+    segments:
+
+      - id: s1
+        heading: "Was modern aussah"
+        teaches: []
+        text: >-
+          Auf den ersten Blick war die Verfassung von 1871 erstaunlich
+          fortschrittlich. Der Reichstag wurde in allgemeinen, gleichen und
+          geheimen Wahlen bestimmt. Wahlberechtigt waren Männer ab
+          fünfundzwanzig Jahren, unabhängig von Einkommen und Besitz. In
+          Großbritannien gab es damals noch Vermögensschranken. Der Reichstag
+          beschloss Gesetze und den Haushalt. Es gab Parteien, Wahlkämpfe,
+          Wahlbeteiligungen über achtzig Prozent. Wer nur diese Merkmale
+          betrachtet, könnte das Kaiserreich für eine Demokratie halten.
+          Genau davor sollst du dich hüten, denn das ist die häufigste
+          Falle bei dieser Frage.
+
+      - id: s2
+        heading: "Wo die Macht wirklich lag"
+        teaches: ["f-05-002:a1", "f-05-002:a2"]
+        text: >-
+          Entscheidend ist nicht, ob gewählt wird, sondern ob die Gewählten die
+          Regierung bestimmen und kontrollieren können. Und das konnte der
+          Reichstag nicht. Der Reichskanzler wurde vom Kaiser ernannt und
+          entlassen. Er war allein dem Kaiser verantwortlich. Ein
+          Misstrauensvotum gab es nicht. Der Reichstag konnte einen Kanzler
+          also weder einsetzen noch stürzen. Der Kaiser wiederum war zugleich
+          König von Preußen, befehligte das Heer und konnte den Reichstag
+          auflösen. Wer Gesetze machen wollte, brauchte das Parlament. Wer
+          regieren wollte, brauchte es nicht.
+
+      - id: s3
+        heading: "Preußen im Hintergrund"
+        teaches: ["f-05-002:a3", "f-05-002:a4", "f-05-002:a5"]
+        text: >-
+          Dazu kam das Gewicht Preußens. Im Bundesrat, der Vertretung der
+          Einzelstaaten, hatte Preußen siebzehn von achtundfünfzig Stimmen.
+          Für eine Verfassungsänderung genügten vierzehn Gegenstimmen zur
+          Blockade. Preußen konnte also jede Änderung allein verhindern. Und
+          in Preußen selbst galt bei Landtagswahlen das Dreiklassenwahlrecht,
+          bei dem die Stimmen nach Steueraufkommen gewichtet wurden. Die
+          Stimme eines reichen Mannes zählte dort ein Vielfaches. Frauen waren
+          vom Wahlrecht überall vollständig ausgeschlossen, ebenso Männer
+          unter fünfundzwanzig. Von allgemeinem Wahlrecht kann also nur
+          sehr eingeschränkt die Rede sein.
+
+      - id: s4
+        heading: "Reichsfeinde"
+        teaches: ["f-05-002:a6"]
+        text: >-
+          Wer nicht ins Bild passte, geriet unter Verdacht. Bismarck sprach von
+          Reichsfeinden. Im Kulturkampf ging er zwischen 1871 und 1878 gegen
+          die katholische Kirche und die Zentrumspartei vor, mit
+          Kanzelparagraph, Jesuitengesetz und Zivilehe. Er erreichte das
+          Gegenteil: Das Zentrum wurde stärker. Ab 1878 traf das
+          Sozialistengesetz die Sozialdemokraten. Im Osten richtete sich die
+          Germanisierungspolitik gegen die polnischsprachige Bevölkerung, der
+          Unterricht in der Muttersprache wurde zurückgedrängt. Ein Staat,
+          der ganze Gruppen seiner eigenen Bürger als illoyal behandelt,
+          ist kein demokratischer Staat.
+
+      - id: s5
+        heading: "Die Uniform als Ausweis"
+        teaches: ["f-05-003:a1", "f-05-003:a2", "f-05-003:a3", "f-05-003:a4"]
+        text: >-
+          Ein letzter Zug prägte das Kaiserreich besonders: der Militarismus.
+          Gemeint ist damit nicht, dass viele Kriege geführt wurden. Gemeint
+          ist, dass militärische Werte wie Gehorsam, Disziplin und Rangordnung
+          zum Maßstab des ganzen zivilen Lebens wurden. Die Uniform verlieh
+          Ansehen. Der Reserveoffizier war für Bürgerliche ein begehrter
+          Status. Das Militär unterstand dem Kaiser, nicht dem Parlament, und
+          sein Haushalt war der Kontrolle weitgehend entzogen. Wie weit das
+          ging, zeigte 1906 der Hauptmann von Köpenick. Ein Schuster in
+          gebrauchter Offiziersuniform brachte eine Wachmannschaft und einen
+          Bürgermeister dazu, ihm zu gehorchen. Nicht sein Auftrag zählte,
+          sondern der Rock, den er trug.
+
+  # -------------------------------------------------------------------------
+  - id: l-05-03
+    topic: kap-05-03
+    title: "Leben im Kaiserreich"
+    guiding_question: >-
+      Für wen war das Kaiserreich eine Zeit des Fortschritts -
+      und für wen eine der Unfreiheit?
+    estimated_seconds: 260
+    follow_up_tasks: [f-05-004, f-05-006, c-05-010, c-05-011]
+    segments:
+
+      - id: s1
+        heading: "Eine Gesellschaft im Umbruch"
+        teaches: ["f-05-006:e_pro"]
+        text: >-
+          In wenigen Jahrzehnten veränderte sich der Alltag völlig. Städte
+          wuchsen rasant, Berlin von etwa achthunderttausend Einwohnern 1871
+          auf über zwei Millionen 1910. Es gab elektrisches Licht, Straßenbahnen,
+          Telefon, Warenhäuser. Die Sozialversicherungen ab 1883 gaben zum
+          ersten Mal einen rechtlichen Anspruch bei Krankheit, Unfall und
+          Alter. Die Kindersterblichkeit sank, die Löhne stiegen, die
+          Arbeitszeit ging zurück. Deutsche Wissenschaft genoss Weltruf, man
+          denke an Robert Koch. Wer in dieser Zeit lebte, konnte den
+          Fortschritt mit eigenen Augen sehen.
+
+      - id: s2
+        heading: "Frauen: rechtlich ausgeschlossen"
+        teaches: ["f-05-004:a1", "f-05-004:a2", "f-05-004:a6"]
+        text: >-
+          Für Frauen sah die Bilanz anders aus. Sie hatten kein Wahlrecht. Bis
+          1908 durften sie in den meisten Staaten nicht einmal politischen
+          Vereinen beitreten. Universitäten öffneten sich erst spät, in Baden
+          1900, in Preußen 1908. Und das Bürgerliche Gesetzbuch von 1900, das
+          als große Modernisierung gilt, bestimmte, dass in ehelichen
+          Angelegenheiten der Mann entscheidet. Er verwaltete das Vermögen und
+          konnte über die Erwerbstätigkeit seiner Frau bestimmen. Das
+          Frauenwahlrecht kam erst 1918, also nach dem Ende des Kaiserreichs.
+          Es waren nicht nur Sitten, die Frauen ausschlossen. Es war Gesetz.
+
+      - id: s3
+        heading: "Zwei Frauenbewegungen"
+        teaches: ["f-05-004:a3", "f-05-004:a4", "f-05-004:a5"]
+        text: >-
+          Dagegen formierte sich Widerstand, allerdings gespalten. Die
+          bürgerliche Frauenbewegung um Louise Otto-Peters gründete 1865 den
+          Allgemeinen Deutschen Frauenverein. Sie forderte Zugang zu Bildung
+          und Berufen, später auch das Wahlrecht. Die proletarische
+          Frauenbewegung um Clara Zetkin war mit der Sozialdemokratie
+          verbunden und sah die Frauenfrage als Teil der Arbeiterfrage. Ihre
+          Themen waren Arbeiterinnenschutz, Mutterschutz und gleicher Lohn.
+          Beide arbeiteten kaum zusammen. Für die eine ging es um Zugang zum
+          Bürgertum, für die andere um dessen Überwindung. Die Klassengrenze
+          war stärker als das gemeinsame Geschlecht.
+
+      - id: s4
+        heading: "Minderheiten"
+        teaches: ["f-05-006:e_contra", "f-05-006:e_gruppen"]
+        text: >-
+          Auch andere Gruppen erlebten das Reich anders. Im Osten lebten
+          Millionen polnischsprachige Menschen, die unter Germanisierungsdruck
+          standen. Im Norden Schleswigs gab es eine dänische Minderheit.
+          Elsass-Lothringen wurde als Reichsland verwaltet und lange
+          benachteiligt. Juden waren seit 1871 rechtlich gleichgestellt,
+          erlebten aber wachsenden Antisemitismus und blieben von vielen
+          Ämtern faktisch ausgeschlossen. Denk beim Urteilen also nicht an
+          das Kaiserreich als Ganzes, sondern frag konkret: für wen? Ein
+          Fabrikarbeiter, eine Lehrerin, ein polnischer Bauer und ein
+          Berliner Bankier haben in demselben Staat sehr verschiedene
+          Erfahrungen gemacht.

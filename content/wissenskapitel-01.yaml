@@ -1,0 +1,371 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 1: Die Französische Revolution und Europa
+#
+# SCHREIBREGELN für diese Texte (sie werden VORGELESEN, nicht gelesen):
+#   - Kurze Hauptsätze. Keine verschachtelten Nebensätze.
+#   - Keine Abkürzungen: nicht "z. B.", "ca.", "u. a." - immer ausschreiben.
+#     Die Sprachausgabe liest sie falsch, und die Satzerkennung bricht daran.
+#   - Zahlen als Ziffern sind in Ordnung (1789 wird korrekt gelesen).
+#     Ordnungszahlen wie "17." ebenfalls - der Satzsplitter erkennt sie.
+#   - Keine Klammern und Fußnoten. Was wichtig ist, gehört in den Satz.
+#   - 120 bis 180 Wörter pro Abschnitt. Das sind etwa 50 bis 70 Sekunden.
+#
+# teaches: Verweis auf die Aspekte, die dieser Abschnitt vermittelt.
+#   Format "aufgabenId:aspektId". Damit kann die App nach dem Fragenteil
+#   gezielt zu dem Abschnitt zurückspringen, der eine Lücke erklärt.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-01-01
+    topic: kap-01-01
+    title: "Ein Land in der Krise"
+    guiding_question: >-
+      Warum geriet das reichste Land Europas in eine Lage,
+      aus der es ohne Umsturz nicht mehr herauskam?
+    estimated_seconds: 290
+    follow_up_tasks: [f-01-001, c-01-001, c-01-002, c-01-003, m-01-001]
+    segments:
+
+      - id: s1
+        heading: "Drei Stände, zwei Privilegien"
+        teaches: ["f-01-001:a2"]
+        text: >-
+          Stell dir Frankreich im Jahr 1780 als ein Land vor, das in drei
+          Gruppen geteilt ist. Man nannte sie Stände. Der erste Stand war die
+          Geistlichkeit. Das waren etwa fünf von tausend Menschen. Der zweite
+          Stand war der Adel, etwa fünfzehn von tausend. Alle anderen gehörten
+          zum dritten Stand. Das waren rund achtundneunzig Prozent der
+          Bevölkerung. Bauern gehörten dazu, aber auch Handwerker, Händler und
+          reiche Kaufleute. Entscheidend war nicht, wie viel jemand besaß.
+          Entscheidend war, in welchen Stand er hineingeboren wurde. Und
+          entscheidend war vor allem eines: Der erste und der zweite Stand
+          zahlten so gut wie keine Steuern. Die gesamte Last trug der dritte
+          Stand. Ausgerechnet die Reichsten des Landes waren also von der
+          Steuer befreit.
+
+      - id: s2
+        heading: "Der Staat ist pleite"
+        teaches: ["f-01-001:a1"]
+        text: >-
+          In den 1780er Jahren war der französische Staat hoch verschuldet.
+          Ein Grund war der Hof in Versailles. Er war prunkvoll und teuer.
+          Der größere Grund waren die Kriege. Frankreich hatte jahrzehntelang
+          gegen England gekämpft. Und es hatte die amerikanischen Kolonien in
+          ihrem Unabhängigkeitskrieg unterstützt. Das war politisch ein Erfolg
+          gegen den alten Rivalen England. Finanziell war es eine Katastrophe.
+          Am Ende floss fast die Hälfte aller Staatseinnahmen allein in die
+          Zinsen für alte Schulden. Der König brauchte dringend mehr Geld. Aber
+          neue Steuern konnte er dem dritten Stand kaum noch abverlangen. Dort
+          war schlicht nichts mehr zu holen. Es blieb nur ein Weg: Adel und
+          Geistlichkeit müssten endlich mitzahlen.
+
+      - id: s3
+        heading: "Warum die Reform scheiterte"
+        teaches: ["f-01-001:a3"]
+        text: >-
+          Genau das versuchte der König. 1787 rief Ludwig der Sechzehnte eine
+          Versammlung von Adligen zusammen, die sogenannte Notabelnversammlung.
+          Sie sollte einer Steuer zustimmen, die alle Stände betraf. Die
+          Versammlung lehnte ab. Der Adel wollte seine Privilegien nicht
+          aufgeben. Und hier liegt der Kern der ganzen Krise. Das Geldproblem
+          war ohne die Abschaffung der Vorrechte nicht lösbar. Wer die
+          Staatsfinanzen retten wollte, musste die Ständeordnung antasten.
+          Damit war aus einer Finanzkrise eine Krise des gesamten Systems
+          geworden. Ludwig der Sechzehnte war übrigens kein Gewaltherrscher. Er
+          war eher reformwillig, aber unentschlossen. Blockiert wurde er von
+          denen, die von der alten Ordnung profitierten.
+
+      - id: s4
+        heading: "Neue Gedanken über Herrschaft"
+        teaches: ["f-01-001:a5"]
+        text: >-
+          Gleichzeitig veränderte sich das Denken. Die Bewegung der Aufklärung
+          stellte Fragen, die vorher niemand laut gestellt hatte. Warum soll
+          ausgerechnet die Geburt bestimmen, welche Rechte ein Mensch hat?
+          Montesquieu forderte, die Macht im Staat aufzuteilen. Wer Gesetze
+          macht, sollte nicht auch über sie richten. Rousseau ging noch weiter.
+          Er schrieb, alle Macht gehe eigentlich vom Volk aus. Ein Herrscher
+          regiere nur, solange das Volk zustimme. Voltaire kritisierte die
+          Bevormundung durch die Kirche. Diese Ideen erklärten die Revolution
+          nicht allein. Aber sie gaben den Unzufriedenen etwas Entscheidendes:
+          eine Sprache. Man konnte nun begründen, warum die bestehende Ordnung
+          nicht nur unangenehm, sondern ungerecht war.
+
+      - id: s5
+        heading: "Der Winter, der alles zuspitzte"
+        teaches: ["f-01-001:a4"]
+        text: >-
+          1788 kam eine Missernte dazu. Der Preis für Brot stieg dramatisch.
+          Eine einfache Familie in Paris gab in diesem Winter fast ihr gesamtes
+          Einkommen für Brot aus. Hier ist eine Verwechslung leicht möglich, vor
+          der du dich hüten solltest. Hunger allein erklärt keine Revolution.
+          Missernten und Hungerkrisen hatte es in Frankreich immer wieder
+          gegeben, ohne dass die Staatsordnung zusammenbrach. Das Besondere an
+          1789 war das Zusammentreffen. Da war die akute Not. Da war eine
+          Reform, die seit Jahren blockiert wurde. Und da waren neue Ideen, mit
+          denen sich beides erklären ließ. Erst diese drei Dinge zusammen
+          machten aus Unzufriedenheit eine Revolution.
+
+  # -------------------------------------------------------------------------
+  - id: l-01-02
+    topic: kap-01-02
+    title: "Aus einer Steuerberatung wird eine Revolution"
+    guiding_question: >-
+      Wie wurde aus einer Versammlung, die nur über Geld entscheiden sollte,
+      binnen drei Monaten ein neuer Staat?
+    estimated_seconds: 300
+    follow_up_tasks: [f-01-002, f-01-003, s-01-001, c-01-004, c-01-005, c-01-006]
+    segments:
+
+      - id: s1
+        heading: "Eine Versammlung nach 175 Jahren"
+        teaches: ["f-01-002:a1"]
+        text: >-
+          Am 5. Mai 1789 trat in Versailles die Generalständeversammlung
+          zusammen. Das war ein außergewöhnliches Ereignis, denn zuletzt hatte
+          sie 1614 getagt. Einhundertfünfundsiebzig Jahre lang hatten die
+          Könige ohne sie regiert. Dass Ludwig der Sechzehnte sie nun einberief,
+          zeigte, wie verzweifelt die Lage war. Er brauchte Zustimmung zu neuen
+          Steuern, und die konnte ihm sonst niemand geben. Im Vorfeld durften
+          die Gemeinden Beschwerdehefte einreichen. Darin schrieben Menschen im
+          ganzen Land auf, was sie bedrückte. Diese Hefte zeigten dem König
+          etwas, das er vermutlich unterschätzt hatte: Die Erwartungen richteten
+          sich längst nicht mehr nur auf Steuern.
+
+      - id: s2
+        heading: "Der Streit um die Stimmen"
+        teaches: ["f-01-002:a2", "f-01-002:a3"]
+        text: >-
+          Sofort entbrannte ein Streit, der auf den ersten Blick technisch
+          wirkt. Tatsächlich war er der Kern von allem. Es ging darum, wie
+          abgestimmt wird. Traditionell stimmte man nach Ständen ab. Jeder Stand
+          hatte eine Stimme. Bei drei Ständen bedeutete das: Adel und
+          Geistlichkeit konnten den dritten Stand jedes Mal mit zwei zu eins
+          überstimmen. Der dritte Stand hatte zwar doppelt so viele Abgeordnete
+          entsenden dürfen. Das half aber nichts, wenn am Ende der ganze Stand
+          nur eine einzige Stimme hatte. Deshalb forderte der dritte Stand,
+          nach Köpfen abzustimmen. Dann hätte jeder Abgeordnete eine Stimme
+          gehabt, und die Mehrheit der Bevölkerung hätte sich durchsetzen
+          können. Genau darum wurde wochenlang gerungen.
+
+      - id: s3
+        heading: "Der 17. und der 20. Juni"
+        teaches: ["f-01-002:a4", "f-01-002:a5"]
+        text: >-
+          Dann geschah etwas, das die Lage grundlegend veränderte. Am 17. Juni
+          1789 erklärte sich der dritte Stand einseitig zur
+          Nationalversammlung. Damit beanspruchte er, nicht mehr nur einen Stand
+          zu vertreten, sondern die gesamte Nation. Das war ein Bruch mit der
+          bisherigen Ordnung. Der König ließ daraufhin den Versammlungssaal
+          schließen. Die Abgeordneten wichen in ein nahegelegenes Ballhaus aus.
+          Dort leisteten sie am 20. Juni einen Schwur. Sie würden nicht
+          auseinandergehen, bis Frankreich eine Verfassung habe. Merke dir
+          diesen Punkt gut. Damit war entschieden, dass es nicht mehr um Steuern
+          ging, sondern um die Frage, wer im Staat das Sagen hat.
+
+      - id: s4
+        heading: "Der 14. Juli"
+        teaches: ["f-01-003:a1", "f-01-003:a2", "f-01-003:a3"]
+        text: >-
+          Der König zog Truppen bei Paris zusammen und entließ einen beliebten
+          Minister. In der Stadt entstand die Angst, die Nationalversammlung
+          solle gewaltsam aufgelöst werden. Am 14. Juli suchten Pariserinnen und
+          Pariser nach Waffen und Pulver. Dabei stürmten sie die Bastille, ein
+          altes Stadtgefängnis. Befreit wurden dort ganze sieben Gefangene.
+          Trotzdem gilt dieser Tag als Schlüsseldatum, und zwar aus zwei
+          Gründen. Erstens war die Bastille ein Sinnbild. Der König konnte
+          Menschen dort ohne Gerichtsverfahren einsperren lassen. Zweitens, und
+          das ist der wichtigere Grund, griff erstmals das Volk bewaffnet ein.
+          Die Revolution war nun nicht mehr nur eine Sache von Abgeordneten in
+          Versailles. Der König musste nachgeben und die Truppen abziehen.
+
+      - id: s5
+        heading: "Der Sommer der Entscheidungen"
+        teaches: []
+        text: >-
+          Die folgenden Wochen brachten mehr Veränderung als die
+          Jahrzehnte davor. In der Nacht zum 5. August 1789 beschloss die
+          Nationalversammlung die Aufhebung der Feudalrechte. Die Vorrechte des
+          Adels und der Geistlichkeit fielen. Am 26. August folgte die Erklärung
+          der Menschen- und Bürgerrechte. Darin stand, dass Menschen frei und
+          gleich an Rechten geboren werden. Dass alle Macht vom Volk ausgeht.
+          Dass niemand willkürlich verhaftet werden darf. Achte auf die
+          Reihenfolge im ganzen Ablauf, denn hier wird oft etwas verwechselt.
+          Die Bastille fiel nicht am Anfang der Revolution. Sie fiel, als die
+          Nationalversammlung längst bestand und der Ballhausschwur bereits
+          geleistet war.
+
+  # -------------------------------------------------------------------------
+  - id: l-01-03
+    topic: kap-01-03
+    title: "Von der Republik zur Schreckensherrschaft"
+    guiding_question: >-
+      Wie konnte eine Bewegung, die mit Menschenrechten begann,
+      innerhalb von vier Jahren bei der Guillotine landen?
+    estimated_seconds: 300
+    follow_up_tasks: [f-01-005, s-01-002, c-01-007, c-01-008]
+    segments:
+
+      - id: s1
+        heading: "Der König verliert das Vertrauen"
+        teaches: []
+        text: >-
+          Zunächst schien ein Kompromiss möglich. Die Verfassung von 1791 machte
+          Frankreich zu einer konstitutionellen Monarchie. Der König blieb im
+          Amt, aber ein gewähltes Parlament machte die Gesetze. Dann geschah
+          etwas, das alles zerstörte. Im Juni 1791 versuchte Ludwig der
+          Sechzehnte mit seiner Familie heimlich aus Frankreich zu fliehen. In
+          Varennes wurde er erkannt und zurückgebracht. Der Schaden war nicht
+          mehr zu reparieren. Viele fragten sich nun, wie man einem König
+          vertrauen solle, der offenbar zu den Feinden der Revolution
+          überlaufen wollte. Die Stimmung kippte von der Hoffnung auf einen
+          Ausgleich hin zum Verdacht.
+
+      - id: s2
+        heading: "Krieg und Ende der Monarchie"
+        teaches: []
+        text: >-
+          Im April 1792 erklärte Frankreich Österreich den Krieg. Andere
+          Monarchien fürchteten, die Revolution könne auf sie übergreifen. Als
+          fremde Truppen vorrückten und mit Rache drohten, richtete sich der Zorn
+          gegen den König. Am 10. August 1792 stürmte das Volk seinen Palast,
+          die Tuilerien. Damit war die Monarchie am Ende. Am 21. September 1792
+          wurde die Republik ausgerufen. Im Januar 1793 wurde Ludwig der
+          Sechzehnte nach einem Prozess hingerichtet. Halte an dieser Stelle
+          kurz inne. Zwischen dem Sturm auf die Bastille und der Hinrichtung des
+          Königs liegen dreieinhalb Jahre. 1789 wollte kaum jemand die Monarchie
+          abschaffen.
+
+      - id: s3
+        heading: "Die Schreckensherrschaft"
+        teaches: ["f-01-005:e_beleg"]
+        text: >-
+          1793 stand die junge Republik unter enormem Druck. Sie führte Krieg
+          gegen mehrere Staaten gleichzeitig. Im Inneren gab es Aufstände. In
+          dieser Lage übernahm ein Ausschuss die Macht, der Wohlfahrtsausschuss.
+          Seine bekannteste Figur war Maximilien de Robespierre. Er war
+          überzeugt, die Republik lasse sich nur durch Härte retten.
+          Verdächtige wurden verhaftet und nach kurzen Verfahren hingerichtet.
+          Die Guillotine wurde zum Symbol dieser Zeit. Zehntausende Menschen
+          starben. Die Verfassung von 1793 wurde gar nicht erst in Kraft
+          gesetzt. Und das Grundrecht, nicht willkürlich verhaftet zu werden,
+          galt praktisch nicht mehr.
+
+      - id: s4
+        heading: "Fortsetzung oder Verrat?"
+        teaches: ["f-01-005:e_pro", "f-01-005:e_contra"]
+        text: >-
+          Über diese Zeit streiten Historiker bis heute, und du wirst dazu
+          vermutlich selbst Stellung nehmen müssen. Für eine Fortsetzung der
+          Revolution spricht: Die Bedrohung war real. Die Republik hätte ohne
+          entschlossenes Handeln untergehen können. Und die Jakobiner setzten
+          soziale Maßnahmen durch, etwa Höchstpreise für Brot. Für einen Verrat
+          spricht: In der Erklärung der Menschen- und Bürgerrechte von 1789
+          stand ausdrücklich, dass niemand willkürlich verhaftet werden darf.
+          Genau dagegen verstieß der Terror täglich. Am Ende traf er sogar die
+          eigenen Anhänger. Beide Positionen lassen sich vertreten. Wichtig ist,
+          dass du dich entscheidest und begründest, warum.
+
+      - id: s5
+        heading: "Robespierres Sturz und Napoleons Aufstieg"
+        teaches: []
+        text: >-
+          Im Juli 1794 wurde Robespierre selbst gestürzt und hingerichtet. Der
+          Terror hatte so viele Menschen getroffen, dass niemand sich mehr
+          sicher fühlte. Es folgte das Direktorium, eine Regierung aus fünf
+          Männern. Sie war schwach, unbeliebt und ständig von Umsturzversuchen
+          bedroht. In dieser Lage stieg ein junger General auf, der militärische
+          Erfolge vorzuweisen hatte: Napoleon Bonaparte. Im November 1799
+          stürzte er das Direktorium. 1804 krönte er sich selbst zum Kaiser der
+          Franzosen. Die Republik, für die so viele gestorben waren, existierte
+          damit nicht mehr.
+
+  # -------------------------------------------------------------------------
+  - id: l-01-04
+    topic: kap-01-04
+    title: "Napoleon ordnet Europa neu"
+    guiding_question: >-
+      Warum verschwand ein Reich, das achthundert Jahre bestanden hatte -
+      und warum profitierte Bayern davon?
+    estimated_seconds: 290
+    longitudinal: [bayern]
+    follow_up_tasks: [f-01-004, c-01-009, c-01-010, c-01-011]
+    segments:
+
+      - id: s1
+        heading: "Ein Flickenteppich wird neu geordnet"
+        teaches: ["f-01-004:a1"]
+        text: >-
+          Um 1800 bestand das Heilige Römische Reich aus Hunderten von
+          Herrschaften. Es gab große Staaten wie Preußen und Bayern. Es gab
+          Bistümer, in denen ein Bischof zugleich weltlicher Herrscher war. Und
+          es gab freie Reichsstädte, die niemandem außer dem Kaiser unterstanden.
+          Napoleon hatte kein Interesse an diesem Durcheinander. Er wollte
+          wenige, mittelgroße Staaten, die von ihm abhängig waren. 1803 kam es
+          deshalb zum Reichsdeputationshauptschluss. Zwei Begriffe musst du dir
+          dazu merken. Säkularisation bedeutet, dass geistliche Herrschaften und
+          Kirchenbesitz an weltliche Staaten fielen. Mediatisierung bedeutet,
+          dass kleine Reichsstände ihre Selbstständigkeit verloren und größeren
+          Staaten zugeschlagen wurden.
+
+      - id: s2
+        heading: "Bayern gewinnt"
+        teaches: ["f-01-004:a2", "f-01-004:a3"]
+        text: >-
+          Zu den größten Gewinnern gehörte Bayern. Es erhielt Bistümer,
+          Klosterbesitz und ehemalige Reichsstädte. Weite Teile Frankens und
+          Schwabens kamen hinzu. Der Preis dafür war ein Bündnis mit Frankreich.
+          1806 zahlte sich das aus. Am ersten Januar wurde Bayern zum Königreich
+          erhoben. Aus dem Kurfürsten Max Joseph wurde König Max der Erste
+          Joseph. Im selben Jahr schlossen sich sechzehn deutsche Fürsten unter
+          Napoleons Schutz zum Rheinbund zusammen. Daraufhin legte Kaiser Franz
+          der Zweite am 6. August 1806 die Reichskrone nieder. Damit endete das
+          Heilige Römische Reich nach mehr als achthundert Jahren. Für Bayern
+          hieß das: Es gab keinen Kaiser mehr über ihm. Es war nun ein
+          souveräner Staat.
+
+      - id: s3
+        heading: "Montgelas baut einen Staat"
+        teaches: ["f-01-004:a6"]
+        text: >-
+          Das neue Königreich hatte ein Problem. Sein Gebiet war
+          zusammengewürfelt. Altbayern, Franken und Schwaben hatten
+          unterschiedliche Rechte, Traditionen und Dialekte. Und erstmals lebten
+          viele Protestanten in einem bisher fast rein katholischen Land. Der
+          leitende Minister Maximilian von Montgelas löste das mit Reformen. Er
+          schuf eine einheitliche Verwaltung mit Ministerien und Kreisen. Er
+          schaffte die Steuerprivilegien von Adel und Kirche ab. Er führte die
+          allgemeine Schulpflicht ein. Und er sicherte Religionsfreiheit zu.
+          Vieles davon war von den Ideen der Französischen Revolution
+          beeinflusst. Nur kam es in Bayern nicht durch einen Aufstand von unten,
+          sondern durch Anordnung von oben.
+
+      - id: s4
+        heading: "Der rechtzeitige Seitenwechsel"
+        teaches: ["f-01-004:a4", "f-01-004:a5"]
+        text: >-
+          Das Bündnis mit Napoleon hatte seinen Preis. Bayern musste Soldaten
+          stellen. Beim Russlandfeldzug 1812 kehrte der größte Teil der
+          bayerischen Truppen nicht zurück. Als Napoleons Niederlage absehbar
+          wurde, handelte Bayern schnell. Im Oktober 1813 schloss es den Vertrag
+          von Ried und wechselte auf die Seite der Gegner. Wenige Tage später
+          verlor Napoleon die Völkerschlacht bei Leipzig. Dieser Zeitpunkt war
+          entscheidend. Weil Bayern rechtzeitig die Seite gewechselt hatte,
+          durfte es seine Gebietsgewinne behalten. Ein häufiger Fehler ist
+          deshalb die Vorstellung, Bayern habe gegen Napoleon gekämpft. Bis 1813
+          war es sein Verbündeter und verdankte ihm den Königstitel.
+
+      - id: s5
+        heading: "Was blieb"
+        teaches: []
+        text: >-
+          Napoleon wurde 1815 endgültig besiegt. Vieles wurde danach
+          zurückgedreht. Aber nicht alles ließ sich rückgängig machen. Die
+          Landkarte Deutschlands blieb neu geordnet. Aus Hunderten Herrschaften
+          waren wenige Dutzend Staaten geworden. Das Heilige Römische Reich
+          kehrte nicht zurück. Der Code civil, Napoleons Gesetzbuch, wirkte in
+          manchen Gebieten weiter. Und die Idee, dass Menschen vor dem Gesetz
+          gleich sind, ließ sich nicht mehr aus den Köpfen entfernen. Genau
+          darum wurde in den folgenden Jahrzehnten gestritten. Damit beginnt das
+          nächste Kapitel.

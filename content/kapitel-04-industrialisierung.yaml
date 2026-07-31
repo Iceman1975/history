@@ -1,0 +1,512 @@
+# Fragenkatalog - Kapitel 4: Industrialisierung und Soziale Frage
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Struktur identisch zu Kapitel 1. Siehe dort für die Feldkonventionen.
+
+chapter:
+  id: kap-04
+  title: Industrialisierung und Soziale Frage
+  order: 4
+
+topics:
+  - id: kap-04-01
+    title: "Der Aufbruch ins Industriezeitalter: England als Vorreiter, Deutschland verzögert"
+  - id: kap-04-02
+    title: "Schmieden, Bahnen, Fabriken: Wandel von Wirtschaft, Technik und Arbeitswelt"
+  - id: kap-04-03
+    title: "Die Soziale Frage und die Lösungsansätze"
+
+# ---------------------------------------------------------------------------
+# AFB I - Faktenkarten
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-04-001
+    topic: kap-04-01
+    afb: I
+    front: "Nenne vier Gründe, warum die Industrialisierung in England begann."
+    back: >-
+      Große Kohle- und Eisenerzvorkommen im eigenen Land.
+      Kolonien als Rohstoffquelle und Absatzmarkt.
+      Kapital aus Überseehandel, das investiert werden konnte.
+      Früher Wegfall des Zunftzwangs und Freisetzung von Arbeitskräften
+      durch die Einhegungen in der Landwirtschaft.
+    tags: [ursachen]
+
+  - id: c-04-002
+    topic: kap-04-01
+    afb: I
+    front: "Warum industrialisierte sich Deutschland später als England?"
+    back: >-
+      Politische Zersplitterung in viele Einzelstaaten, Zollschranken an
+      jeder Grenze, fortbestehender Zunftzwang, schlechte Verkehrswege,
+      Kapitalmangel und die späte Bauernbefreiung.
+    tags: [ursachen]
+
+  - id: c-04-003
+    topic: kap-04-01
+    afb: I
+    front: "Was war der Deutsche Zollverein und wann entstand er?"
+    back: >-
+      1834. Zusammenschluss deutscher Staaten unter preußischer Führung,
+      der die Binnenzölle abschaffte. Schuf einen einheitlichen Wirtschaftsraum -
+      wirtschaftliche Einigung lange vor der politischen. Österreich blieb außen vor.
+    tags: [begriff]
+
+  - id: c-04-004
+    topic: kap-04-02
+    afb: I
+    front: "Welche Bedeutung hatte die Dampfmaschine?"
+    back: >-
+      Von James Watt entscheidend verbessert (ab 1769). Sie machte Antriebskraft
+      unabhängig von Wasserlauf und Wind. Damit konnten Fabriken überall stehen,
+      besonders dort, wo Kohle war - und sie trieb Eisenbahn und Dampfschiff an.
+    tags: [technik]
+
+  - id: c-04-005
+    topic: kap-04-02
+    afb: I
+    front: "Wann fuhr die erste deutsche Eisenbahn - und wo?"
+    back: >-
+      7. Dezember 1835 zwischen Nürnberg und Fürth, Lokomotive „Adler“.
+      Die Strecke war nur rund 6 Kilometer lang, aber der Beginn eines
+      Streckennetzes, das den Transport von Kohle, Eisen und Waren revolutionierte.
+    longitudinal: [bayern]
+    tags: [datum]
+
+  - id: c-04-006
+    topic: kap-04-02
+    afb: I
+    front: "Warum bezeichnet man Kohle und Eisen als Leitsektoren?"
+    back: >-
+      Kohle lieferte die Energie, Eisen den Werkstoff. Beide verstärkten sich
+      gegenseitig: Eisenbahnen brauchten Schienen aus Eisen und transportierten
+      Kohle, die wiederum zur Eisenherstellung nötig war. Zentren waren das
+      Ruhrgebiet, Oberschlesien und das Saarland.
+    tags: [zusammenhang]
+
+  - id: c-04-007
+    topic: kap-04-03
+    afb: I
+    front: "Was versteht man unter der 'Sozialen Frage'?"
+    back: >-
+      Die Frage, wie mit der Massenarmut und den Lebensbedingungen der
+      Fabrikarbeiterschaft umzugehen sei: Hungerlöhne, Arbeitstage von
+      12 bis 16 Stunden, Kinderarbeit, keine Absicherung bei Unfall,
+      Krankheit und Alter, Wohnen in überfüllten Mietskasernen.
+    tags: [begriff]
+
+  - id: c-04-008
+    topic: kap-04-03
+    afb: I
+    front: "Was war ein Schlafgänger?"
+    back: >-
+      Jemand, der in einer ohnehin überfüllten Arbeiterwohnung nur ein Bett
+      mietete - oft stundenweise, sodass sich mehrere Personen im Schichtwechsel
+      dieselbe Matratze teilten.
+    tags: [begriff]
+
+  - id: c-04-009
+    topic: kap-04-03
+    afb: I
+    front: "Nenne die vier großen Lösungsansätze zur Sozialen Frage."
+    back: >-
+      Kirchen: Innere Mission (Wichern), katholisch Kolping und Bischof Ketteler.
+      Unternehmer: Werkswohnungen und Betriebskrankenkassen, etwa bei Krupp.
+      Staat: Bismarcks Sozialversicherungen ab 1883.
+      Arbeiterbewegung: Gewerkschaften und sozialistische Parteien.
+    tags: [struktur]
+
+  - id: c-04-010
+    topic: kap-04-03
+    afb: I
+    front: "Nenne Bismarcks drei Sozialversicherungen mit Jahreszahl."
+    back: >-
+      1883 Krankenversicherung, 1884 Unfallversicherung,
+      1889 Alters- und Invaliditätsversicherung.
+      Sie waren europaweit die ersten ihrer Art.
+    tags: [datum]
+
+  - id: c-04-011
+    topic: kap-04-03
+    afb: I
+    front: "Was forderten Marx und Engels im Kommunistischen Manifest (1848)?"
+    back: >-
+      Die Geschichte sei eine Geschichte von Klassenkämpfen. Die Arbeiterklasse
+      werde die Besitzer der Produktionsmittel in einer Revolution stürzen.
+      Ziel: Abschaffung des Privateigentums an Produktionsmitteln und eine
+      klassenlose Gesellschaft.
+    tags: [ideen]
+
+# ---------------------------------------------------------------------------
+# Sortier- und Zuordnungsaufgaben
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-04-001
+    topic: kap-04-02
+    afb: I
+    prompt: "Ordne chronologisch."
+    items:
+      - "Watt verbessert die Dampfmaschine (1769)"
+      - "Gründung des Deutschen Zollvereins (1834)"
+      - "Erste deutsche Eisenbahn Nürnberg–Fürth (1835)"
+      - "Kommunistisches Manifest (1848)"
+      - "Gründung des ADAV durch Lassalle (1863)"
+      - "Sozialistengesetz (1878)"
+      - "Krankenversicherung (1883)"
+
+matching_tasks:
+  - id: m-04-001
+    topic: kap-04-03
+    afb: II
+    prompt: "Ordne jedem Akteur seinen Lösungsansatz zu."
+    pairs:
+      - left: "Johann Hinrich Wichern"
+        right: "Innere Mission - evangelische Hilfe für Verarmte"
+      - left: "Adolph Kolping"
+        right: "Katholische Gesellenvereine - Bildung und Halt für junge Handwerker"
+      - left: "Alfred Krupp"
+        right: "Werkswohnungen und Betriebskrankenkasse für die eigene Belegschaft"
+      - left: "Otto von Bismarck"
+        right: "Staatliche Pflichtversicherungen ab 1883"
+      - left: "Karl Marx"
+        right: "Umsturz der Eigentumsverhältnisse durch die Arbeiterklasse"
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-04-001
+    topic: kap-04-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Industrialisierung in Deutschland später einsetzte
+      als in England.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Deutschland war politisch zersplittert; an jeder Staatsgrenze standen
+          Zölle, was überregionalen Handel teuer und umständlich machte.
+      - id: a2
+        weight: 2
+        text: >-
+          England verfügte über Kolonien als Rohstoffquelle und Absatzmarkt sowie
+          über Kapital aus dem Überseehandel - beides fehlte den deutschen Staaten.
+      - id: a3
+        weight: 2
+        text: >-
+          Der Zunftzwang bestand in Deutschland länger fort und behinderte
+          freies Unternehmertum und neue Produktionsformen.
+      - id: a4
+        weight: 2
+        text: >-
+          Schlechte Verkehrswege erschwerten den Transport von Kohle,
+          Eisen und Fertigwaren.
+      - id: a5
+        weight: 3
+        text: >-
+          Erst der Zollverein (1834) und der Eisenbahnbau ab 1835 schufen
+          die Voraussetzungen für den wirtschaftlichen Durchbruch.
+    core_statement: >-
+      Nicht Technik oder Rohstoffe fehlten, sondern der einheitliche
+      Wirtschaftsraum - deshalb kam der Durchbruch erst nach Zollverein
+      und Eisenbahn.
+    misconceptions:
+      - id: fk_technik_fehlte
+        text: "Die Deutschen kannten die Erfindungen noch nicht."
+        correction: >-
+          Die Technik war bekannt und wurde teilweise aus England übernommen.
+          Es fehlten die wirtschaftlichen und politischen Rahmenbedingungen.
+      - id: fk_zollverein_politisch
+        text: "Der Zollverein war ein politischer Zusammenschluss / ein Staat."
+        correction: >-
+          Er war rein wirtschaftlich: Abschaffung der Binnenzölle. Die politische
+          Einigung folgte erst 1871.
+
+  - id: f-04-002
+    topic: kap-04-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Eisenbahn als Motor der Industrialisierung gilt.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Sie machte den Transport großer Mengen Kohle und Eisenerz erstmals
+          schnell und bezahlbar - die Grundlage der Schwerindustrie.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Streckenbau erzeugte selbst eine gewaltige Nachfrage nach Schienen,
+          Lokomotiven und Kohle und trieb damit genau die Industrien an,
+          die er belieferte.
+      - id: a3
+        weight: 2
+        text: >-
+          Fertigwaren erreichten weit entfernte Märkte; aus regionalen Märkten
+          wurde ein überregionaler.
+      - id: a4
+        weight: 2
+        text: >-
+          Der Bau band riesige Kapitalmengen und förderte damit Aktiengesellschaften
+          und das Bankwesen.
+      - id: a5
+        weight: 2
+        text: >-
+          Menschen wurden mobil: Die Landflucht in die Industriestädte
+          wurde dadurch erst im großen Maßstab möglich.
+    core_statement: >-
+      Die Eisenbahn war zugleich Transportmittel und größter Abnehmer der
+      Schwerindustrie - dieser sich selbst verstärkende Kreislauf machte sie
+      zum Motor.
+    misconceptions:
+      - id: fk_eisenbahn_nur_personen
+        text: "Die Eisenbahn war vor allem für Reisende wichtig."
+        correction: >-
+          Wirtschaftlich entscheidend war der Gütertransport, besonders Kohle
+          und Eisenerz. Personenverkehr war anfangs Nebensache.
+
+  - id: f-04-003
+    topic: kap-04-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Lebensbedingungen der Fabrikarbeiterfamilien im
+      19. Jahrhundert so schlecht waren.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Durch die Landflucht strömten weit mehr Menschen in die Städte, als
+          Arbeitsplätze da waren. Das Überangebot an Arbeitskräften drückte
+          die Löhne auf das Existenzminimum.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Lohn eines Mannes reichte nicht zum Leben, deshalb mussten Frauen
+          und Kinder mitarbeiten - bei Arbeitstagen von 12 bis 16 Stunden.
+      - id: a3
+        weight: 2
+        text: >-
+          Es gab keinerlei Absicherung: Wer krank wurde, verunglückte oder zu
+          alt war, verlor Lohn und Arbeit ohne Ersatz.
+      - id: a4
+        weight: 2
+        text: >-
+          Der Wohnungsbau hielt mit dem Zuzug nicht Schritt: enge Mietskasernen,
+          Kellerwohnungen, Schlafgänger, kaum sanitäre Anlagen, Seuchengefahr.
+      - id: a5
+        weight: 2
+        text: >-
+          Arbeiter durften sich lange nicht zusammenschließen; Koalitionsverbote
+          verhinderten, dass sie gemeinsam bessere Bedingungen erzwingen konnten.
+    core_statement: >-
+      Entscheidend war das Machtgefälle: Ein Überangebot an Arbeitskräften
+      ohne Organisationsrecht und ohne staatlichen Schutz ließ den Einzelnen
+      jede Bedingung annehmen.
+    misconceptions:
+      - id: fk_kinderarbeit_neu
+        text: "Kinderarbeit gab es erst durch die Industrialisierung."
+        correction: >-
+          Kinder arbeiteten vorher in Landwirtschaft und Heimgewerbe mit. Neu
+          waren der Umfang, die gefährlichen Maschinen, die langen festen
+          Schichten und die Trennung von der Familie.
+      - id: fk_fabrikanten_boese
+        text: "Die Fabrikbesitzer waren einfach böse Menschen."
+        correction: >-
+          Das erklärt zu wenig. Ohne gesetzliche Mindeststandards stand jeder
+          Unternehmer unter Konkurrenzdruck: Wer freiwillig mehr zahlte, wurde
+          unterboten. Deshalb brauchte es staatliche Regeln.
+      - id: fk_alle_aermer
+        text: "Durch die Industrialisierung wurden alle Menschen ärmer."
+        correction: >-
+          Kurzfristig verelendeten breite Schichten. Langfristig stieg der
+          Lebensstandard deutlich - auch der der Arbeiterschaft.
+
+  - id: f-04-004
+    topic: kap-04-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre Bismarcks Doppelstrategie gegenüber der Arbeiterbewegung.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Repression: Mit dem Sozialistengesetz von 1878 verbot er sozialdemokratische
+          Vereine, Versammlungen und Zeitungen.
+      - id: a2
+        weight: 3
+        text: >-
+          Integration: Mit den Sozialversicherungen ab 1883 (Kranken-, Unfall-,
+          Alters- und Invaliditätsversicherung) verbesserte er die Lage der Arbeiter.
+      - id: a3
+        weight: 3
+        text: >-
+          Ziel war beides Mal dasselbe: die Arbeiterschaft dem Staat verpflichten
+          und der Sozialdemokratie den Zulauf entziehen.
+      - id: a4
+        weight: 2
+        text: >-
+          Er sah in den Sozialdemokraten „Reichsfeinde“, die die Ordnung
+          des Kaiserreichs bedrohten.
+      - id: a5
+        weight: 2
+        text: >-
+          Die Strategie scheiterte: Die SPD wurde nach dem Auslaufen des Gesetzes
+          1890 stärker als zuvor und war 1912 stärkste Reichstagsfraktion.
+    core_statement: >-
+      Verbot und Sozialgesetze waren keine Gegensätze, sondern zwei Werkzeuge
+      desselben Ziels - oft „Zuckerbrot und Peitsche“ genannt.
+    misconceptions:
+      - id: fk_bismarck_mitgefuehl
+        text: "Bismarck führte die Sozialgesetze aus Mitgefühl mit den Arbeitern ein."
+        correction: >-
+          Das Motiv war machtpolitisch: Die Arbeiter sollten dem Staat und nicht
+          der Sozialdemokratie folgen. Die Wirkung war trotzdem ein realer
+          Fortschritt.
+      - id: fk_sozialistengesetz_verwechslung
+        text: "Verwechslung von Sozialistengesetz (1878) und Sozialgesetzgebung (ab 1883)."
+        correction: >-
+          Das Sozialistengesetz verbot die Partei. Die Sozialgesetzgebung schuf
+          Versicherungen. Gegensätzliche Mittel, gleiches Ziel.
+
+# ---------------------------------------------------------------------------
+# AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)
+# ---------------------------------------------------------------------------
+
+  - id: f-04-005
+    topic: kap-04-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, welcher der Lösungsansätze zur Sozialen Frage - Kirchen,
+      Unternehmer, Staat oder Arbeiterbewegung - den Betroffenen am meisten
+      genützt hat.
+    required_elements:
+      - id: e_ansatz_a
+        weight: 3
+        text: >-
+          Ein Ansatz wird mit seiner konkreten Leistung dargestellt (z. B. staatliche
+          Versicherungen sicherten erstmals rechtlich verbindlich gegen Krankheit
+          und Alter ab).
+      - id: e_ansatz_b
+        weight: 3
+        text: >-
+          Mindestens ein weiterer Ansatz wird als Vergleich herangezogen und
+          in seiner Wirkung eingeschätzt.
+      - id: e_grenze
+        weight: 2
+        text: >-
+          Eine Grenze oder Schwäche mindestens eines Ansatzes wird benannt
+          (z. B. Werkswohnungen banden Arbeiter an den Betrieb; kirchliche Hilfe
+          erreichte nur wenige; Versicherungen änderten die Löhne nicht).
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes Urteil wird formuliert UND begründet - gleich welches."
+      - id: e_beleg
+        weight: 2
+        text: >-
+          Mindestens ein konkreter Beleg wird genannt (Jahreszahl, Person,
+          Gesetz, Einrichtung).
+    grading_note: >-
+      Jeder Ansatz ist als Ergebnis vertretbar, ebenso die Antwort, dass erst
+      das Zusammenwirken wirkte. Punkte gibt es für Vergleich, Belege und
+      Begründung, niemals für eine bestimmte Wahl.
+
+  - id: f-04-006
+    topic: kap-04-02
+    afb: III
+    mode: argumentativ
+    question: >-
+      „Die Industrialisierung war für die Menschen mehr Fluch als Segen.“
+      Nimm zu dieser Aussage begründet Stellung.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für „Fluch“ - etwa: Verelendung, Kinderarbeit, Wohnungsnot,
+          Umweltzerstörung, Verlust der gewohnten Lebensweise.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument für „Segen“ - etwa: langfristig steigender Lebensstandard,
+          neue Mobilität, medizinischer Fortschritt, Bildungschancen,
+          Entstehung von Arbeiterrechten.
+      - id: e_zeitebene
+        weight: 2
+        text: >-
+          Es wird zwischen kurz- und langfristigen Folgen oder zwischen
+          verschiedenen Gruppen unterschieden.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes, begründetes Urteil wird formuliert."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg stützt die Argumentation."
+    grading_note: >-
+      Beide Positionen und auch ein differenziertes „kommt darauf an, für wen
+      und wann“ sind vollwertig, sofern sie begründet werden.
+
+# ---------------------------------------------------------------------------
+# Sprechkarten
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-04-001
+    topic: kap-04-01
+    afb: II
+    prompt: >-
+      Erzähle zusammenhängend, wie aus dem agrarisch geprägten Deutschland
+      innerhalb weniger Jahrzehnte eine Industriemacht wurde.
+    target_seconds: 150
+    skeleton:
+      - "Ausgangslage: Zersplitterung, Zollschranken, Zunftzwang"
+      - "1834 Zollverein: ein Wirtschaftsraum"
+      - "1835 Eisenbahn: Transport von Kohle und Eisen"
+      - "Leitsektoren Kohle und Eisen, Ruhrgebiet"
+      - "Landflucht und Wachstum der Städte"
+      - "Folge: Soziale Frage"
+    evaluation_focus: [vollstaendigkeit, chronologische_ordnung, zusammenhang, fachbegriffe]
+
+  - id: sp-04-002
+    topic: kap-04-03
+    afb: II
+    prompt: >-
+      Beschreibe einen Arbeitstag in einer Fabrik um 1870 und erkläre dabei,
+      warum die Menschen diese Bedingungen hinnahmen.
+    target_seconds: 120
+    skeleton:
+      - "Arbeitszeit 12 bis 16 Stunden, sechs Tage"
+      - "Frauen- und Kinderarbeit als Notwendigkeit"
+      - "Keine Absicherung bei Unfall und Krankheit"
+      - "Wohnsituation: Mietskaserne, Schlafgänger"
+      - "Warum hingenommen: Überangebot an Arbeitskräften, Koalitionsverbot"
+    evaluation_focus: [vollstaendigkeit, zusammenhang, fachbegriffe]
+
+speech_recognition_hints:
+  difficult_terms:
+    - Zollverein
+    - Zunftzwang
+    - Mietskaserne
+    - Schlafgänger
+    - Pauperismus
+    - Innere Mission
+    - Wichern
+    - Kolping
+    - Ketteler
+    - Lassalle
+    - ADAV
+    - Sozialistengesetz
+    - Invaliditätsversicherung
+    - Kommunistisches Manifest

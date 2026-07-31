@@ -1,0 +1,12 @@
+services:
+  lernhilfe:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY fehlt}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-6}
+    volumes:
+      # Vorgerenderte MP3s vom Host einhängen, statt sie ins Image zu backen.
+      - ./web/audio:/app/web/audio:ro
+    restart: unless-stopped

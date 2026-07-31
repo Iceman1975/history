@@ -1,0 +1,208 @@
+# Lernhilfe Geschichte — 8. Klasse Gymnasium Bayern
+
+Vorbereitung auf eine Nachprüfung. Jede Einheit besteht aus einem
+**Wissensteil zum Anhören** und einem anschließenden **Fragenteil**, dessen
+Freitextantworten gegen einen hinterlegten Erwartungshorizont geprüft werden.
+
+Der Stoff reicht von der Französischen Revolution bis zum Ersten Weltkrieg
+und ist auf weitere Jahrgangsstufen erweiterbar.
+
+---
+
+## Schnellstart
+
+```bash
+pip install -r requirements.txt
+```
+
+Dann `.env.example` nach `.env` kopieren und die Schlüssel eintragen.
+Die Datei wird von `lernhilfe.py` **selbst gelesen** — du musst sie nicht
+in die Shell laden, weder unter Windows noch unter Linux.
+
+```bash
+python lernhilfe.py check     # zeigt, was gefunden wurde
+python lernhilfe.py web       # content.js erzeugen
+python lernhilfe.py serve     # http://localhost:8000
+```
+
+Ohne Audiodateien liest der Browser mit seiner eigenen Stimme vor. Das
+funktioniert sofort, klingt aber deutlich hölzerner als die gerenderten MP3s.
+
+### Wenn etwas nicht läuft
+
+`python lernhilfe.py check` ist die erste Anlaufstelle. Es zeigt den
+Projektordner, ob die `.env` gefunden wurde, welche Schlüssel gesetzt sind
+(gekürzt dargestellt) und wie viele Inhalte geladen wurden.
+
+Alle Pfade sind relativ zu `lernhilfe.py`, nicht zum Arbeitsverzeichnis —
+der Aufruf funktioniert also auch aus einem anderen Ordner heraus.
+
+## Sprachausgabe erzeugen
+
+```bash
+python lernhilfe.py voices                    # eigene Sammlung
+python lernhilfe.py voices --library          # Gemeinschaftsbibliothek, deutsch
+python lernhilfe.py sample --voice <ID>       # Testsatz rendern, ~260 Zeichen
+```
+
+In der Standardsammlung ist meist nur **eine** deutsche Stimme enthalten
+(Sabrina, `cqPdIo76zSHFDcSZpFov`). Mit `--library` durchsuchst du die
+Gemeinschaftsbibliothek nach weiteren — im kostenlosen Tarif ist die über
+die Schnittstelle allerdings gesperrt; dann auf elevenlabs.io unter
+*Voices → Explore* aussuchen und der eigenen Sammlung hinzufügen.
+
+`eleven_multilingual_v2` lässt **jede** Stimme Deutsch sprechen. Eine
+englischsprachige Stimme trägt dabei aber ihren Akzent mit — für Lerntexte
+lohnt eine deutsche Stimme mit erzählender Färbung.
+
+Der `sample`-Befehl rendert einen Testsatz mit den vier Aussprachefallen des
+Stoffs: Reichsdeputationshauptschluss (Kompositum), Montgelas (französisch),
+Ancien Régime (Nasal) und „17. Juni 1789" (Datum statt Ziffernfolge). Ein
+Aufruf kostet fast nichts und beantwortet die Stimmfrage schneller als eine
+ganze Lektion.
+
+```bash
+python lernhilfe.py audio --lesson l-01-02    # dann eine Lektion probehören
+python lernhilfe.py audio                     # dann alles
+python lernhilfe.py web                       # Manifest ins content.js einarbeiten
+```
+
+Erneutes Rendern überspringt unveränderte Abschnitte. Der Vergleich läuft
+über einen Hash aus Text, Modell und Stimme. Korrigierst du einen Satz,
+wird nur dieser eine Abschnitt neu erzeugt.
+
+**Abbrüche sind unkritisch.** Das Manifest wird nach jedem Abschnitt
+gesichert, Dateien werden erst vollständig geschrieben und dann umbenannt.
+Bricht der Lauf ab — Verbindungsfehler, Strg+C, Stromausfall —, ruf einfach
+denselben Befehl erneut auf. Bereits Gerendertes wird übersprungen, es
+werden keine Credits doppelt verbraucht.
+
+Bei Verbindungsabbrüchen mitten in der Übertragung wiederholt das Skript
+bis zu viermal mit wachsender Wartezeit. Jede Antwort wird auf eine gültige
+MP3-Kennung geprüft, damit keine abgebrochene Übertragung als fertige Datei
+im Manifest landet.
+
+**Teilweise gerendert ist nutzbar.** Abschnitte mit Aufnahme werden
+abgespielt, Abschnitte ohne vom Browser vorgelesen — innerhalb derselben
+Lektion. `python lernhilfe.py web` meldet, wie viele Abschnitte verknüpft
+wurden.
+
+Nach jedem Rendern **muss** `python lernhilfe.py web` laufen. Sonst kennt
+das Frontend die neuen Dateien nicht und nimmt weiter die Browserstimme.
+
+**Aussprache prüfen.** Erfahrungsgemäß problematisch: Montgelas (französisch),
+Reichsdeputationshauptschluss, Ancien Régime, Kiautschou, Gavrilo Princip.
+Bei Bedarf lässt sich in ElevenLabs ein Aussprachewörterbuch hinterlegen und
+über `pronunciation_dictionary_locators` einbinden.
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Audio wird bewusst **nicht** im Image gerendert — das kostet Geld und gehört
+einmalig auf den Entwicklungsrechner. `web/audio` wird als Volume eingehängt.
+
+---
+
+## Aufbau
+
+```
+content/     Fachinhalte als YAML — die eigentliche Substanz des Projekts
+web/         Statisches Frontend, keine Abhängigkeiten außer Google Fonts
+docs/        Entwurfsentscheidungen und Prompt-Vorlagen
+lernhilfe.py Audio-Rendering, content.js-Erzeugung, Entwicklungsserver
+```
+
+### Die drei Ebenen der Inhalte
+
+**Wissenskapitel** (`wissenskapitel-*.yaml`) sind fürs Hören geschrieben:
+kurze Hauptsätze, keine Abkürzungen. Jeder Abschnitt trägt ein Feld `teaches`,
+das auf die Aspekte verweist, die er vermittelt. Dadurch kann die App nach dem
+Fragenteil zu genau der Passage zurückspringen, die eine Lücke erklärt.
+
+**Aufgaben** sind nach Anforderungsbereichen gestuft:
+
+| AFB | Art | Bewertung |
+|-----|-----|-----------|
+| I | Fakten, Begriffe, Daten | Karteikarten, binär |
+| II | Zusammenhänge erklären | Aspekte mit Gewichten |
+| III | Urteilen, Stellung nehmen | Argumentationsstruktur, **kein** vorgegebenes Ergebnis |
+
+**Längsschnitte** laufen quer zu den Kapiteln. Der Bayern-Längsschnitt
+(`kapitel-03`) dupliziert nichts, sondern verweist über `references` auf
+Items aus den Kapiteln 1, 2, 4 und 5. Kapitel sind deshalb ein Graph,
+kein Baum.
+
+---
+
+## Wichtige Entwurfsentscheidungen
+
+**Der Erwartungshorizont bleibt auf dem Server.** `content.js` enthält nur
+Lerntexte und Fragestellungen. Die Aspekte kommen erst mit der
+Bewertungsantwort zurück. Stünden sie im Frontend, wären die Musterlösungen
+mit zwei Klicks in den Entwicklertools lesbar.
+
+**Das Modell erkennt, es bewertet nicht.** Es entscheidet je Aspekt nur
+`erfuellt` / `teilweise` / `fehlt` und muss dafür ein wörtliches Belegzitat
+aus der Schülerantwort liefern. Die Punktzahl rechnet Python aus Status und
+Gewicht. Sprachmodelle sind gut im Erkennen und schlecht im Zählen.
+
+**Fehlkonzepte kosten keine Punkte.** Sie lösen eine Wiederholungskarte aus.
+„Der Sturm auf die Bastille löste die Revolution aus" ist ein
+Verständnisfehler, kein Betrug — Abzug bestraft, die Karte behebt.
+
+**AFB III hat keine richtige Antwort.** Bewertet wird die Struktur: Argument,
+Gegenargument, Beleg, begründetes Urteil. Wäre eine Position hinterlegt,
+würde die App Meinungsanpassung trainieren statt Urteilsfähigkeit — und in
+der echten Prüfung punktet das Gegenteil.
+
+**Vorgerendertes Audio statt Sprachsynthese im Browser.** Die Lerntexte sind
+fester Inhalt, also reicht einmaliges Rendern. Damit funktionieren Pause,
+Sprung und Tempo über ein normales `<audio>`-Element korrekt. Die
+Web Speech API bleibt nur Rückfallebene — und dort wird bewusst **nicht**
+`speechSynthesis.pause()` verwendet, weil das in Chromium unzuverlässig ist
+und teilweise `onend` auslöst.
+
+---
+
+## Stand der Inhalte
+
+| Kapitel | Karten | Aufgaben | Lektionen | Abschnitte |
+|---------|-------:|---------:|----------:|-----------:|
+| 1 Französische Revolution | 11 | 6 | 4 | 20 |
+| 2 Restauration und Revolution | 11 | 6 | 3 | 15 |
+| 3 Längsschnitt Bayern | 5 | 3 | 2 | 10 |
+| 4 Industrialisierung | 11 | 6 | 3 | 14 |
+| 5 Kaiserreich | 12 | 6 | 3 | 14 |
+| 6 Imperialismus und Weltkrieg | 13 | 6 | 4 | 19 |
+| **Summe** | **63** | **33** | **19** | **92** |
+
+Der Stoff ist damit inhaltlich vollständig. Die Schreibregeln für weitere
+Lektionen stehen als Kommentarblock oben in `wissenskapitel-01.yaml`.
+
+`python lernhilfe.py check` prüft alle `teaches`-Verweise gegen die
+tatsächlichen Aufgaben-IDs und meldet Abschnitte mit auffälliger Länge.
+Ein Tippfehler in einem Verweis schaltet sonst still den Knopf
+„Abschnitt anhören" ab, ohne dass es jemandem auffällt.
+
+## Kalibrierung
+
+Vor jeder Änderung am Bewertungs-Prompt: je Aufgabentyp fünf feste
+Testantworten durchlaufen lassen (gut, mittelmäßig, falsch, thematisch
+daneben, leer) und die Quoten vergleichen. Sollwerte und Vorgehen stehen in
+`docs/bewertungs-prompt.md`. Ohne diesen Test verschiebt sich die
+Bewertungshärte unbemerkt — und das merkst du erst, wenn jemand
+demotiviert aufhört.
+
+## Offene Punkte
+
+- Der Entwicklungsserver hat **keine Authentifizierung**. Vor einem Betrieb
+  im Netz gehört mindestens eine Zugangssperre vor `/api/evaluate`, sonst
+  nutzt irgendwann jemand anderes den Anthropic-Schlüssel.
+- Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
+  Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
+  den Prüfungstermin, wo sie wertlos sind.
+- Karteikarten, Sortier- und Zuordnungsaufgaben liegen in den YAML-Dateien,
+  werden im Frontend aber noch nicht ausgespielt.

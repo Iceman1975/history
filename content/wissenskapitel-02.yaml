@@ -1,0 +1,259 @@
+# Wissenskapitel - Lerntexte für die Sprachausgabe
+# Kapitel 2: Deutschland zwischen Restauration und Revolution
+#
+# Schreibregeln siehe wissenskapitel-01.yaml.
+
+lessons:
+
+  # -------------------------------------------------------------------------
+  - id: l-02-01
+    topic: kap-02-01
+    title: "Die Ordnung der Fürsten"
+    guiding_question: >-
+      Warum entstand nach dem Sieg über Napoleon kein deutscher Nationalstaat,
+      obwohl viele genau dafür gekämpft hatten?
+    estimated_seconds: 250
+    follow_up_tasks: [f-02-001, f-02-006, c-02-001, c-02-002, c-02-003]
+    segments:
+
+      - id: s1
+        heading: "Wer ordnet Europa neu?"
+        teaches: []
+        text: >-
+          Napoleon war besiegt. Aber was sollte an die Stelle seines Systems
+          treten? Von September 1814 bis Juni 1815 trafen sich die europäischen
+          Mächte in Wien. Die Leitung hatte der österreichische Staatskanzler
+          Fürst Metternich. Wichtig ist gleich zu Beginn ein Missverständnis
+          auszuräumen. Der Wiener Kongress war keine deutsche Versammlung. Es
+          war ein Treffen der Großmächte über die Zukunft ganz Europas. Die
+          deutsche Frage war nur einer von vielen Punkten. Entschieden wurde
+          hinter verschlossenen Türen von wenigen Männern. Niemand fragte die
+          Bevölkerung, in welchem Staat sie leben wollte.
+
+      - id: s2
+        heading: "Drei Prinzipien"
+        teaches: []
+        text: >-
+          Der Kongress folgte drei Leitgedanken. Restauration bedeutet
+          Wiederherstellung. Die Ordnung von vor 1789 sollte zurückkehren.
+          Legitimität bedeutet, dass nur angestammte Herrscherhäuser rechtmäßig
+          sind. Wer durch Revolution an die Macht kam, galt als Usurpator.
+          Solidarität bedeutet, dass die Fürsten sich gegenseitig beistehen,
+          wenn irgendwo eine Revolution ausbricht. Dazu kam ein viertes Ziel,
+          das Gleichgewicht der Mächte. Kein Staat sollte je wieder so stark
+          werden wie Frankreich unter Napoleon. Deshalb wurde Territorium
+          verschoben wie auf einem Spielbrett, ohne Rücksicht auf Sprache
+          oder Zugehörigkeitsgefühl der Menschen.
+
+      - id: s3
+        heading: "Der Deutsche Bund"
+        teaches: ["f-02-001:a1"]
+        text: >-
+          Für Deutschland kam dabei der Deutsche Bund heraus. Neununddreißig
+          Staaten schlossen sich zusammen. Hier musst du besonders genau sein,
+          denn diese Verwechslung passiert ständig. Der Deutsche Bund war
+          kein Staat. Er war ein Staatenbund, also ein loser Verein souveräner
+          Fürsten. Es gab kein Staatsoberhaupt. Es gab keine gemeinsame
+          Regierung. Es gab kein einheitliches Recht, keine gemeinsame Währung,
+          keine gemeinsame Armee im eigentlichen Sinn. Das einzige gemeinsame
+          Organ war die Bundesversammlung in Frankfurt am Main, in die die
+          Fürsten Gesandte schickten. Den Vorsitz führte Österreich.
+
+      - id: s4
+        heading: "Die große Enttäuschung"
+        teaches: ["f-02-001:a2", "f-02-001:a3", "f-02-001:a4"]
+        text: >-
+          Für viele Menschen war das eine bittere Enttäuschung. In den
+          Befreiungskriegen gegen Napoleon hatten besonders Studenten und
+          Bürger mitgekämpft. Sie hatten das im Glauben getan, danach werde es
+          ein einiges Deutschland mit Verfassungen und Freiheitsrechten geben.
+          Manche Fürsten hatten so etwas sogar in Aussicht gestellt, als sie
+          Freiwillige brauchten. Nach dem Sieg stellten dieselben Fürsten ihre
+          alte Macht wieder her. Die versprochenen Verfassungen kamen vielerorts
+          nicht. Statt eines Nationalstaats gab es neununddreißig Einzelstaaten
+          mit Zollschranken dazwischen. Wer für Einheit und Freiheit gekämpft
+          hatte, bekam weder das eine noch das andere.
+
+      - id: s5
+        heading: "Bayern geht voran"
+        teaches: ["f-02-001:a5"]
+        longitudinal: [bayern]
+        text: >-
+          Ganz ohne Fortschritt blieb es allerdings nicht. Einzelne Staaten
+          gaben sich sehr wohl Verfassungen, vor allem im Süden. Bayern erhielt
+          1818 eine Verfassung mit einer Ständeversammlung aus zwei Kammern,
+          mit Gleichheit vor dem Gesetz und mit Religionsfreiheit. Die Macht
+          des Königs blieb dabei groß. Und wichtig ist der Unterschied zu
+          Frankreich. Diese Verfassung wurde vom Monarchen gewährt, nicht vom
+          Volk erkämpft. Trotzdem war sie für die damalige Zeit
+          fortschrittlich. Auf gesamtdeutscher Ebene aber geschah nichts
+          dergleichen. Genau daran entzündete sich der Protest der
+          folgenden Jahrzehnte.
+
+  # -------------------------------------------------------------------------
+  - id: l-02-02
+    topic: kap-02-02
+    title: "Protest unter Zensur"
+    guiding_question: >-
+      Wie wurde aus einem Fest von wenigen hundert Studenten binnen
+      fünfzehn Jahren eine politische Massenbewegung?
+    estimated_seconds: 250
+    follow_up_tasks: [f-02-002, c-02-004, c-02-005, c-02-006, c-02-007]
+    segments:
+
+      - id: s1
+        heading: "Das Wartburgfest"
+        teaches: ["f-02-002:a1"]
+        text: >-
+          Im Oktober 1817 zogen rund fünfhundert Studenten auf die Wartburg bei
+          Eisenach. Der Anlass war doppelt gewählt. Es waren dreihundert Jahre
+          seit der Reformation vergangen und vier Jahre seit der Völkerschlacht
+          bei Leipzig. Die Studenten gehörten Burschenschaften an, also
+          Vereinigungen, die sich für ein einiges und freies Deutschland
+          einsetzten. Sie hielten Reden, sangen und verbrannten am Abend
+          symbolisch Bücher und Gegenstände, die für die Restauration standen.
+          Gemessen an dem, was später kam, war das ein kleines Ereignis. Für
+          die Fürsten war es trotzdem ein Alarmsignal. Hier organisierten sich
+          Menschen politisch, ohne gefragt worden zu sein.
+
+      - id: s2
+        heading: "Ein Mord und seine Folgen"
+        teaches: []
+        text: >-
+          1819 erstach der Student Karl Ludwig Sand den Schriftsteller August
+          von Kotzebue, den er für einen russischen Spitzel hielt. Metternich
+          nutzte die Tat sofort. Noch im selben Jahr beschloss der Deutsche
+          Bund die Karlsbader Beschlüsse. Sie brachten vier Dinge. Erstens
+          Pressezensur, jede Schrift unter dreihundertzwanzig Seiten musste vor
+          dem Druck geprüft werden. Zweitens staatliche Aufsicht über die
+          Universitäten. Drittens das Verbot der Burschenschaften. Viertens die
+          Verfolgung politisch Andersdenkender, die man abwertend Demagogen
+          nannte. Aus einer Einzeltat wurde so der Vorwand für die
+          Unterdrückung einer ganzen Bewegung.
+
+      - id: s3
+        heading: "Leben unter Aufsicht"
+        teaches: []
+        text: >-
+          Was das im Alltag bedeutete, kann man sich heute schwer vorstellen.
+          Zeitungen erschienen mit weißen Stellen, wo der Zensor gestrichen
+          hatte. In Hörsälen saßen Beobachter. Professoren verloren ihre
+          Stellen, wenn sie als unzuverlässig galten. Der Dichter Heinrich
+          Heine und viele andere gingen ins Ausland. Zugleich passierte etwas,
+          womit die Behörden nicht gerechnet hatten. Die Unzufriedenheit
+          verschwand nicht, sie wanderte nur. Sie fand ihren Weg in Vereine,
+          in Gesangvereine, in Turnvereine, in private Lesezirkel. Politik
+          wurde dort besprochen, wo offiziell keine Politik stattfand.
+
+      - id: s4
+        heading: "Hambach 1832"
+        teaches: ["f-02-002:a2", "f-02-002:a3", "f-02-002:a4"]
+        text: >-
+          Im Mai 1832 zeigte sich, wie sehr sich die Lage verändert hatte. Zum
+          Hambacher Schloss in der Pfalz zogen zwanzigtausend bis
+          dreißigtausend Menschen. Es waren nicht mehr nur Studenten. Handwerker
+          waren dabei, Bauern, Kaufleute, auch Frauen, dazu politische
+          Flüchtlinge aus Polen und Frankreich. Gefordert wurden nationale
+          Einheit, Freiheitsrechte und ausdrücklich Volkssouveränität, also
+          dass die Macht vom Volk ausgeht. Über dem Zug wehten schwarz-rot-goldene
+          Fahnen. Diese Farben stammten aus den Befreiungskriegen und den
+          Burschenschaften. In Hambach wurden sie endgültig zum Symbol der
+          ganzen Bewegung.
+
+      - id: s5
+        heading: "Was sich verändert hatte"
+        teaches: ["f-02-002:a5"]
+        text: >-
+          Vergleiche die beiden Feste einmal nebeneinander. 1817 waren es
+          einige hundert Studenten, eine kleine Elite. 1832 waren es
+          Zehntausende aus allen Schichten. 1817 ging es vor allem um
+          nationale Gesinnung. 1832 ging es ausdrücklich um politische Rechte.
+          Aus einer akademischen Bewegung war eine gesellschaftliche geworden.
+          Die Reaktion des Staates blieb allerdings dieselbe. Nach Hambach
+          folgten verschärfte Verbote von Vereinen und Versammlungen. Doch
+          eine Bewegung dieser Größe ließ sich nicht mehr einfach auflösen.
+          Sie wartete nur auf eine Gelegenheit.
+
+  # -------------------------------------------------------------------------
+  - id: l-02-03
+    topic: kap-02-03
+    title: "Die Revolution, die keine Macht hatte"
+    guiding_question: >-
+      Ein Jahr lang tagte das erste frei gewählte deutsche Parlament -
+      und setzte am Ende nichts durch. Warum?
+    estimated_seconds: 290
+    follow_up_tasks: [f-02-003, f-02-004, f-02-005, c-02-008, c-02-009, c-02-010, c-02-011]
+    segments:
+
+      - id: s1
+        heading: "Warum ausgerechnet 1848"
+        teaches: ["f-02-003:a1", "f-02-003:a2"]
+        text: >-
+          Zwei Entwicklungen trafen zusammen. Die eine war politisch. Seit über
+          dreißig Jahren blieben Verfassung, Grundrechte und nationale Einheit
+          unerfüllt, dazu kamen Zensur und Verfolgung. Die andere war sozial.
+          In den 1840er Jahren litten viele Menschen bittere Not. Man nennt
+          diese Massenarmut Pauperismus. Handwerker verloren ihre Existenz an
+          die beginnende Fabrikproduktion. 1846 und 1847 kamen Missernten dazu,
+          besonders bei Kartoffeln. Die Preise für Brot stiegen stark. Es gab
+          Hungerunruhen. Beide Entwicklungen für sich hätten vielleicht nicht
+          gereicht. Zusammen ergaben sie eine Lage, in der ein Funke genügte.
+
+      - id: s2
+        heading: "Der Funke aus Paris"
+        teaches: ["f-02-003:a3", "f-02-003:a4"]
+        text: >-
+          Der Funke kam im Februar 1848 aus Paris, wo der französische König
+          gestürzt wurde. Die Nachricht verbreitete sich über Zeitungen und
+          die neuen Eisenbahnen schneller als je zuvor. Innerhalb weniger
+          Wochen brannte es überall. In Wien floh Metternich im März aus der
+          Stadt, der Mann, der die Ordnung fünfunddreißig Jahre lang verkörpert
+          hatte. In Berlin kam es am 18. und 19. März zu Barrikadenkämpfen mit
+          vielen Toten. Die Fürsten waren überrascht und gaben zunächst nach.
+          Sie beriefen liberale Minister, die sogenannten Märzministerien, und
+          sagten Pressefreiheit, Versammlungsfreiheit und Verfassungen zu.
+
+      - id: s3
+        heading: "Die Paulskirche"
+        teaches: []
+        text: >-
+          Im Mai 1848 trat in der Frankfurter Paulskirche die
+          Nationalversammlung zusammen, das erste frei gewählte gesamtdeutsche
+          Parlament. Unter den Abgeordneten waren auffällig viele Beamte,
+          Juristen und Professoren, weshalb man sie auch Professorenparlament
+          nannte. Arbeiter und Bauern waren kaum vertreten. Die Versammlung
+          arbeitete gründlich. Im Dezember 1848 verabschiedete sie die
+          Grundrechte des deutschen Volkes. Im März 1849 stand die
+          Reichsverfassung. Aber sie diskutierte auch sehr lange. Und während
+          sie diskutierte, erholten sich die Fürsten vom Schock und
+          bekamen ihre Truppen wieder unter Kontrolle.
+
+      - id: s4
+        heading: "Die abgelehnte Krone"
+        teaches: ["f-02-004:a2", "f-02-004:a4"]
+        text: >-
+          Ein Streit zog sich durch die ganze Zeit. Sollte Österreich dazugehören
+          oder nicht? Die großdeutsche Lösung mit Österreich scheiterte daran,
+          dass Österreich seine nichtdeutschen Gebiete nicht aufgeben wollte.
+          Also entschied man sich kleindeutsch, unter preußischer Führung. Am
+          3. April 1849 bot eine Abordnung dem preußischen König Friedrich
+          Wilhelm dem Vierten die Kaiserkrone an. Er lehnte ab. Sein Grund war
+          nicht Bescheidenheit. Er wollte eine Krone nicht aus der Hand eines
+          Parlaments annehmen, sondern nur von Fürsten. Damit war die
+          Verfassung gescheitert. Sie trat nie in Kraft.
+
+      - id: s5
+        heading: "Ohne Macht, aber nicht ohne Wirkung"
+        teaches: ["f-02-004:a1", "f-02-004:a5", "f-02-004:a6", "f-02-005:e_contra"]
+        text: >-
+          Der tiefere Grund für das Scheitern war einfach. Die
+          Nationalversammlung hatte kein Heer, keine Verwaltung und keine
+          Steuereinnahmen. Sie hatte Argumente, aber keine Machtmittel. Dazu
+          kam, dass die Revolutionäre selbst zerstritten waren, und dass das
+          Bürgertum vor den sozialen Forderungen der Arbeiter zurückschreckte.
+          Im Frühjahr 1849 wurde der letzte Widerstand militärisch
+          niedergeschlagen, zuletzt in Rastatt. Trotzdem wäre es falsch, von
+          einem folgenlosen Scheitern zu sprechen. Die Grundrechte der
+          Paulskirche wurden zum Vorbild für die Verfassungen von 1919 und
+          1949. Zum ersten Mal entstanden politische Parteien und eine
+          politische Öffentlichkeit. Und Schwarz-Rot-Gold blieb.

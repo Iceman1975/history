@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschichte · 8. Klasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Archivo:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F1EC; --card:#FBFAF7; --ink:#1C2333; --ink-soft:#5A6072;
+  --rule:#D9D7CE; --blue:#2D4A7C; --blue-bg:#E3E9F2;
+  --green:#3F6B4A; --green-bg:#E4EDE5; --ochre:#A8741F; --ochre-bg:#F4EBD8;
+  --gray:#9A988F; --gray-bg:#EDECE6; --ox:#9E3A2C; --ox-bg:#F5E4E0;
+  --serif:"Fraunces",Georgia,serif; --sans:"Archivo",system-ui,sans-serif;
+  --mono:"Courier Prime",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+     font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:780px;margin:0 auto;padding:36px 20px 90px}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0}
+button{font-family:inherit;border:0;border-radius:2px;cursor:pointer;font-size:14px}
+button:focus-visible,textarea:focus{outline:2px solid var(--blue);outline-offset:2px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.primary{background:var(--blue);color:var(--card);padding:10px 20px;font-weight:500}
+.primary[disabled]{opacity:.55;cursor:default}
+.ghost{background:transparent;border:1px solid var(--rule);color:var(--ink-soft);padding:9px 14px;font-size:13.5px}
+.link{background:transparent;color:var(--ink-soft);font-size:13px;padding:0;text-decoration:underline}
+.mono{font-family:var(--mono)}
+.rise{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.pulsing{animation:pulse 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rise,.pulsing{animation:none}}
+
+/* Übersicht */
+.chapter{padding:18px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px}
+.chapter:hover{background:var(--card)}
+.chapter .nr{font-family:var(--mono);font-size:26px;color:var(--gray);width:28px;flex:0 0 28px;line-height:1}
+.chapter.longi .nr{color:var(--ochre)}
+.tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px}
+.bar{height:3px;background:var(--gray-bg);margin-top:9px;max-width:220px}
+.bar i{display:block;height:100%;background:var(--green)}
+
+/* Lektion */
+.panel{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--blue);padding:16px 20px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:12px 0;
+          border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+          margin-bottom:22px;position:sticky;top:0;background:var(--paper);z-index:5}
+.chip{background:transparent;border:1px solid var(--rule);color:var(--ink-soft);padding:5px 9px;font-size:12px}
+.chip.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.seg h2{font-size:18px}
+.seg .head{background:none;padding:0;display:flex;gap:9px;align-items:baseline;margin-bottom:8px;text-align:left}
+.seg .head .n{font-family:var(--mono);font-size:12px;color:var(--gray)}
+.seg.active .head .n,.seg.active .head h2{color:var(--blue)}
+.seg p{font-size:15.5px;line-height:1.75;margin:0}
+.sent.on{background:var(--blue-bg);box-shadow:0 0 0 3px var(--blue-bg)}
+
+/* Fragenteil */
+textarea{width:100%;padding:14px;border:1px solid var(--rule);background:var(--card);
+         color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.65;resize:vertical}
+textarea.rec{border-color:var(--ox)}
+.aspect{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.status{flex:0 0 74px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+        text-align:center;padding:3px 0;height:fit-content}
+.beleg{margin:8px 0 0;padding-left:11px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.note{padding:12px 15px;font-size:13.5px;line-height:1.6;margin-top:14px}
+@media (max-width:520px){
+  .status{flex-basis:62px}
+  main{padding:24px 16px 70px}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!-- Von lernhilfe.py erzeugt. Fehlt die Datei, greift der eingebaute Demo-Inhalt. -->
+<script src="content.js" onerror="void 0"></script>
+
+<script>
+"use strict";
+
+/* ---------------------------------------------------------------------------
+   Speicher. localStorage kann fehlschlagen (privater Modus, Datei-URL,
+   volle Quota). Deshalb immer über diesen Wrapper, nie direkt.
+--------------------------------------------------------------------------- */
+const Store = (() => {
+  const P = "lernhilfe:v1:";
+  let ok = true, mem = {};
+  try { localStorage.setItem(P + "_t", "1"); localStorage.removeItem(P + "_t"); }
+  catch (e) { ok = false; }
+  return {
+    persistent: ok,
+    get(k, fallback) {
+      try {
+        const raw = ok ? localStorage.getItem(P + k) : mem[k];
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set(k, v) {
+      const raw = JSON.stringify(v);
+      try { ok ? localStorage.setItem(P + k, raw) : (mem[k] = raw); }
+      catch (e) { ok = false; mem[k] = raw; }
+    },
+    clear() {
+      try { Object.keys(localStorage).filter(x => x.startsWith(P)).forEach(x => localStorage.removeItem(x)); }
+      catch (e) {}
+      mem = {};
+    }
+  };
+})();
+
+const Progress = {
+  tasks: Store.get("tasks", {}),      // taskId -> {best, attempts, last}
+  lessons: Store.get("lessons", {}),  // lessonId -> {heard, at}
+  review: Store.get("review", {}),    // fehlkonzeptId -> {text, correction, at}
+  settings: Store.get("settings", { rate: 1 }),
+
+  saveTask(id, quote) {
+    const p = this.tasks[id] || { best: 0, attempts: 0 };
+    p.attempts += 1;
+    p.best = Math.max(p.best, quote);
+    p.last = new Date().toISOString();
+    this.tasks[id] = p; Store.set("tasks", this.tasks);
+  },
+  markHeard(id) {
+    this.lessons[id] = { heard: true, at: new Date().toISOString() };
+    Store.set("lessons", this.lessons);
+  },
+  addReview(list) {
+    list.forEach(m => { this.review[m.id] = { ...m, at: new Date().toISOString() }; });
+    Store.set("review", this.review);
+  },
+  saveSettings() { Store.set("settings", this.settings); }
+};
+
+/* --------------------------------------------------------------------------- */
+
+const DEMO = {
+  chapters: [
+    { id: "kap-01", order: 1, title: "Die Französische Revolution und Europa",
+      topics: ["Krise des Ancien Régime", "Generalstände bis Bastille", "Schreckensherrschaft und Napoleon", "Neuordnung Europas"],
+      counts: { cards: 11, tasks: 6, lessons: 1 }, lessons: ["l-01-02"] },
+    { id: "kap-02", order: 2, title: "Restauration und Revolution",
+      topics: ["Wiener Kongress", "Vormärz und Protest", "Revolution 1848/49"],
+      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
+    { id: "kap-03", order: 3, title: "Längsschnitt Bayern", longitudinal: true,
+      topics: ["Staatsgebiet und Reformen", "Kulturelle Identität"],
+      counts: { cards: 5, tasks: 3, lessons: 0 }, lessons: [] },
+    { id: "kap-04", order: 4, title: "Industrialisierung und Soziale Frage",
+      topics: ["England als Vorreiter", "Wandel der Arbeitswelt", "Die Soziale Frage"],
+      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
+    { id: "kap-05", order: 5, title: "Das Deutsche Kaiserreich",
+      topics: ["Reichsgründung 1871", "Politik und Militarismus", "Alltag und Minderheiten"],
+      counts: { cards: 12, tasks: 6, lessons: 0 }, lessons: [] },
+    { id: "kap-06", order: 6, title: "Imperialismus und Erster Weltkrieg",
+      topics: ["Aufteilung der Welt", "Weltmachtstreben", "Julikrise 1914", "Der Krieg"],
+      counts: { cards: 13, tasks: 6, lessons: 0 }, lessons: [] },
+  ],
+  lessons: {
+    "l-01-02": {
+      id: "l-01-02", chapter: "kap-01", tasks: ["f-01-002"],
+      title: "Aus einer Steuerberatung wird eine Revolution",
+      guiding: "Wie wurde aus einer Versammlung, die nur über Geld entscheiden sollte, binnen drei Monaten ein neuer Staat?",
+      segments: [
+        { id: "s1", heading: "Eine Versammlung nach 175 Jahren", teaches: ["f-01-002:a1"], audio: null,
+          text: "Am 5. Mai 1789 trat in Versailles die Generalständeversammlung zusammen. Das war ein außergewöhnliches Ereignis, denn zuletzt hatte sie 1614 getagt. Einhundertfünfundsiebzig Jahre lang hatten die Könige ohne sie regiert. Dass Ludwig der Sechzehnte sie nun einberief, zeigte, wie verzweifelt die Lage war. Er brauchte Zustimmung zu neuen Steuern, und die konnte ihm sonst niemand geben. Im Vorfeld durften die Gemeinden Beschwerdehefte einreichen. Darin schrieben Menschen im ganzen Land auf, was sie bedrückte." },
+        { id: "s2", heading: "Der Streit um die Stimmen", teaches: ["f-01-002:a2", "f-01-002:a3"], audio: null,
+          text: "Sofort entbrannte ein Streit, der auf den ersten Blick technisch wirkt. Tatsächlich war er der Kern von allem. Es ging darum, wie abgestimmt wird. Traditionell stimmte man nach Ständen ab. Jeder Stand hatte eine Stimme. Bei drei Ständen bedeutete das: Adel und Geistlichkeit konnten den dritten Stand jedes Mal mit zwei zu eins überstimmen. Der dritte Stand hatte zwar doppelt so viele Abgeordnete entsenden dürfen. Das half aber nichts, wenn am Ende der ganze Stand nur eine einzige Stimme hatte. Deshalb forderte der dritte Stand, nach Köpfen abzustimmen." },
+        { id: "s3", heading: "Der 17. und der 20. Juni", teaches: ["f-01-002:a4", "f-01-002:a5"], audio: null,
+          text: "Dann geschah etwas, das die Lage grundlegend veränderte. Am 17. Juni 1789 erklärte sich der dritte Stand einseitig zur Nationalversammlung. Damit beanspruchte er, nicht mehr nur einen Stand zu vertreten, sondern die gesamte Nation. Der König ließ daraufhin den Versammlungssaal schließen. Die Abgeordneten wichen in ein nahegelegenes Ballhaus aus. Dort leisteten sie am 20. Juni einen Schwur. Sie würden nicht auseinandergehen, bis Frankreich eine Verfassung habe. Damit war entschieden, dass es nicht mehr um Steuern ging, sondern um die Frage, wer im Staat das Sagen hat." },
+        { id: "s4", heading: "Der 14. Juli", teaches: [], audio: null,
+          text: "Der König zog Truppen bei Paris zusammen und entließ einen beliebten Minister. In der Stadt entstand die Angst, die Nationalversammlung solle gewaltsam aufgelöst werden. Am 14. Juli suchten Pariserinnen und Pariser nach Waffen und Pulver. Dabei stürmten sie die Bastille, ein altes Stadtgefängnis. Befreit wurden dort ganze sieben Gefangene. Trotzdem gilt dieser Tag als Schlüsseldatum. Die Bastille war ein Sinnbild königlicher Willkür. Und erstmals griff das Volk bewaffnet ein." },
+      ],
+    },
+  },
+  tasks: {
+    "f-01-002": { id: "f-01-002", afb: "II", mode: "aspektbasiert", minAspects: 3,
+      question: "Erkläre, warum die Einberufung der Generalstände 1789 in einen offenen Konflikt mündete." },
+  },
+};
+
+const DATA = window.LERNSTOFF || DEMO;
+const el = document.getElementById("app");
+let view = "index", lessonId = null, taskId = null;
+
+/* --------------------------------------------------------------------------- */
+
+function splitSentences(text) {
+  const raw = text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/);
+  const out = [];
+  for (const part of raw) {
+    const prev = out[out.length - 1];
+    // "17." und "5." sind Ordnungszahlen, keine Satzenden. Vierstellige
+    // Jahreszahlen dagegen schon - deshalb nur ein- und zweistellige prüfen.
+    if (prev && /\b\d{1,2}\.$/.test(prev)) out[out.length - 1] = prev + " " + part;
+    else out.push(part);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------------------
+   Vorleser. Bevorzugt vorgerenderte MP3-Dateien.
+   Fallback ist die Sprachsynthese OHNE speechSynthesis.pause() - die ist in
+   Chromium unzuverlässig und feuert teilweise onend, wodurch die Wiedergabe
+   trotz Pause weiterläuft. Stattdessen: abbrechen, Flag setzen, beim
+   Fortsetzen den aktuellen Satz neu beginnen.
+--------------------------------------------------------------------------- */
+const Narrator = {
+  segs: [], sentences: [], queue: [], pos: 0,
+  playing: false, paused: false, cursor: null,
+  audio: null, files: false,
+  voice: null, onchange: () => {},
+
+  init(segments) {
+    this.stop();
+    this.segs = segments;
+    this.files = segments.every(s => !!s.audio);
+    this.sentences = segments.map(s => splitSentences(s.text));
+    this.queue = [];
+    this.sentences.forEach((arr, s) => arr.forEach((t, i) => this.queue.push({ s, i, text: t })));
+    this.pickVoice();
+  },
+  pickVoice() {
+    if (!window.speechSynthesis) return;
+    const pick = () => {
+      const v = speechSynthesis.getVoices().find(x => (x.lang || "").toLowerCase().startsWith("de"));
+      if (v) this.voice = v;
+    };
+    pick();
+    speechSynthesis.onvoiceschanged = pick;
+  },
+  get supported() { return this.files || !!window.speechSynthesis; },
+
+  step() {
+    if (this.paused || !this.playing) return;
+    if (this.pos >= this.queue.length) return this.finish();
+    const item = this.queue[this.pos];
+    this.cursor = { s: item.s, i: item.i };
+    this.onchange();
+    const u = new SpeechSynthesisUtterance(item.text);
+    u.lang = "de-DE";
+    if (this.voice) u.voice = this.voice;
+    u.rate = Progress.settings.rate;
+    u.onend = () => {
+      if (this.paused || !this.playing) return;  // cancel() löst onend mit aus
+      this.pos += 1; this.step();
+    };
+    u.onerror = () => { if (!this.paused) this.finish(); };
+    speechSynthesis.speak(u);
+  },
+
+  playFile(segIdx) {
+    if (this.audio) this.audio.pause();
+    const a = new Audio(this.segs[segIdx].audio);
+    a.playbackRate = Progress.settings.rate;
+    a.onended = () => {
+      if (this.paused || !this.playing) return;
+      if (segIdx + 1 < this.segs.length) this.playFile(segIdx + 1);
+      else this.finish();
+    };
+    this.audio = a;
+    this.cursor = { s: segIdx, i: null };
+    this.onchange();
+    a.play().catch(() => this.finish());
+  },
+
+  playFrom(qi) {
+    this.playing = true; this.paused = false;
+    if (this.files) return this.playFile(this.queue[Math.max(0, qi)] ? this.queue[Math.max(0, qi)].s : 0);
+    speechSynthesis.cancel();
+    this.pos = Math.max(0, qi);
+    setTimeout(() => this.step(), 60);
+    this.onchange();
+  },
+  playSegment(si) {
+    const i = this.queue.findIndex(q => q.s === si);
+    this.playFrom(i === -1 ? 0 : i);
+  },
+  toggle() {
+    if (!this.playing) return this.playFrom(this.pos);
+    if (this.paused) {
+      this.paused = false;
+      if (this.files) this.audio && this.audio.play();
+      else this.step();
+      return this.onchange();
+    }
+    this.paused = true;
+    if (this.files) this.audio && this.audio.pause();
+    else speechSynthesis.cancel();
+    this.onchange();
+  },
+  setRate(r) {
+    Progress.settings.rate = r; Progress.saveSettings();
+    if (this.files) { if (this.audio) this.audio.playbackRate = r; }
+    else if (this.playing && !this.paused) { speechSynthesis.cancel(); setTimeout(() => this.step(), 40); }
+    this.onchange();
+  },
+  finish() {
+    if (lessonId) Progress.markHeard(lessonId);
+    this.stop();
+  },
+  stop() {
+    this.playing = false; this.paused = false; this.pos = 0; this.cursor = null;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (this.audio) { this.audio.pause(); this.audio = null; }
+    this.onchange();
+  },
+};
+Narrator.onchange = () => { if (view === "lesson") paintPlayer(); };
+
+/* --------------------------------------------------------------------------- */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function go(v, id) {
+  Narrator.stop();
+  view = v;
+  if (v === "lesson" || v === "quiz") {
+    if (id) lessonId = id;
+    const les = DATA.lessons[lessonId];
+    taskId = (les.tasks || []).find(t => DATA.tasks[t]) || null;
+    if (v === "lesson") Narrator.init(les.segments);
+  }
+  window.scrollTo(0, 0);
+  render();
+}
+
+function chapterProgress(ch) {
+  const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
+  const tasksDone = Object.keys(Progress.tasks).filter(t => t.startsWith("f-" + ch.id.slice(-2))).length;
+  const total = (ch.counts.lessons || 0) + (ch.counts.tasks || 0);
+  return total ? (done + tasksDone) / total : 0;
+}
+
+/* ------------------------------- Übersicht -------------------------------- */
+
+function renderIndex() {
+  const reviewCount = Object.keys(Progress.review).length;
+  el.innerHTML = `
+  <section class="rise">
+    <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:6px">
+      <div class="eyebrow">Geschichte · 8. Klasse · Gymnasium Bayern</div>
+      <h1 style="font-size:32px;margin:8px 0 6px;line-height:1.1">Wo willst du anfangen?</h1>
+      <p style="margin:0;font-size:14.5px;color:var(--ink-soft)">
+        Jedes Kapitel beginnt mit einem Wissensteil zum Anhören und endet mit Fragen.
+      </p>
+    </div>
+    ${DATA.chapters.map(ch => {
+      const p = chapterProgress(ch);
+      const has = (ch.lessons || []).filter(l => DATA.lessons[l]);
+      return `
+      <div class="chapter ${ch.longitudinal ? "longi" : ""}">
+        <div class="nr">${ch.order}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
+            <h2 style="font-size:19px">${esc(ch.title)}</h2>
+            ${ch.longitudinal ? `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Längsschnitt</span>` : ""}
+          </div>
+          <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${
+            (ch.topics && ch.topics.length) ? ch.topics.map(esc).join(" · ") : esc(ch.note || "")
+          }</p>
+          <div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="mono" style="font-size:11.5px;color:var(--gray)">
+              ${ch.counts.cards} Karten · ${ch.counts.tasks} Aufgaben · ${ch.counts.lessons} Wissenstexte
+            </span>
+            ${has.length
+              ? has.map(l => `<button class="primary" style="padding:5px 12px;font-size:12.5px" data-lesson="${l}">
+                   ${Progress.lessons[l] && Progress.lessons[l].heard ? "↻" : "▶"} ${esc(DATA.lessons[l].title)}
+                 </button>`).join("")
+              : `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Wissenstext fehlt noch</span>`}
+          </div>
+        </div>
+      </div>`;
+    }).join("")}
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      ${reviewCount ? `<span style="font-size:13px;color:var(--ox)">${reviewCount} Wiederholungskarte${reviewCount > 1 ? "n" : ""} offen</span>` : ""}
+      ${!Store.persistent ? `<span style="font-size:12px;color:var(--ochre)">Fortschritt wird nicht dauerhaft gespeichert</span>` : ""}
+      <button class="link" id="reset" style="margin-left:auto">Fortschritt zurücksetzen</button>
+    </div>
+  </section>`;
+
+  el.querySelectorAll("[data-lesson]").forEach(b =>
+    b.onclick = () => go("lesson", b.dataset.lesson));
+  el.querySelector("#reset").onclick = () => {
+    if (confirm("Allen gespeicherten Fortschritt löschen?")) {
+      Store.clear();
+      Progress.tasks = {}; Progress.lessons = {}; Progress.review = {};
+      render();
+    }
+  };
+}
+
+/* ------------------------------- Wissensteil ------------------------------- */
+
+function shell(inner) {
+  const les = DATA.lessons[lessonId];
+  const ch = DATA.chapters.find(c => c.id === les.chapter);
+  return `
+  <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
+  <header style="border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:18px">
+    <div class="eyebrow">${esc(ch ? ch.title : les.chapter || "")}</div>
+    <h1 style="font-size:27px;margin-top:8px;line-height:1.15">${esc(les.title)}</h1>
+  </header>
+  <div style="display:flex;border:1px solid var(--rule);margin-bottom:26px">
+    <button id="tab-lesson" style="flex:1;padding:9px 0;font-size:13px;border-right:1px solid var(--rule);
+      background:${view === "lesson" ? "var(--blue-bg)" : "transparent"};
+      color:${view === "lesson" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "lesson" ? 600 : 400}">1 · Wissensteil</button>
+    <button id="tab-quiz" style="flex:1;padding:9px 0;font-size:13px;
+      background:${view === "quiz" ? "var(--blue-bg)" : "transparent"};
+      color:${view === "quiz" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "quiz" ? 600 : 400}">2 · Fragenteil</button>
+  </div>${inner}`;
+}
+
+function renderLesson() {
+  const les = DATA.lessons[lessonId];
+  el.innerHTML = shell(`
+    <section class="rise">
+      <div class="panel" style="margin-bottom:20px">
+        <div class="eyebrow" style="margin-bottom:8px">Leitfrage</div>
+        <p style="font-family:var(--serif);font-size:17px;margin:0">${esc(les.guiding)}</p>
+      </div>
+      <div class="controls" id="player"></div>
+      <div id="segments">
+        ${les.segments.map((s, i) => `
+          <div class="seg" data-seg="${i}" style="margin-bottom:26px">
+            <button class="head" data-play="${i}">
+              <span class="n">${String(i + 1).padStart(2, "0")}</span>
+              <h2>${esc(s.heading)}</h2>
+            </button>
+            <p>${splitSentences(s.text).map((t, j) =>
+                 `<span class="sent" data-s="${i}" data-i="${j}">${esc(t)} </span>`).join("")}</p>
+          </div>`).join("")}
+      </div>
+      <button class="primary" id="toquiz" style="padding:12px 24px;font-size:14.5px;margin-top:10px">
+        Weiter zu den Fragen →
+      </button>
+    </section>`);
+
+  paintPlayer();
+  el.querySelectorAll("[data-play]").forEach(b =>
+    b.onclick = () => Narrator.playSegment(+b.dataset.play));
+  el.querySelector("#toquiz").onclick = () => go("quiz");
+  wireShell();
+}
+
+function paintPlayer() {
+  const box = document.getElementById("player");
+  if (!box) return;
+  const n = Narrator;
+  box.innerHTML = n.supported ? `
+    <button class="primary ${n.playing && !n.paused ? "pulsing" : ""}" id="pp" style="padding:9px 18px">
+      ${!n.playing ? "▶ Vorlesen" : n.paused ? "▶ Weiter" : "❚❚ Pause"}
+    </button>
+    <button class="ghost" id="stop" ${n.playing ? "" : "disabled"}>Stopp</button>
+    <span style="font-size:12px;color:var(--ink-soft);margin-left:4px">Tempo</span>
+    ${[0.85, 1, 1.15].map(r => `<button class="chip ${Progress.settings.rate === r ? "on" : ""}" data-rate="${r}">
+        ${r === 1 ? "normal" : r < 1 ? "langsam" : "schnell"}</button>`).join("")}
+    <span style="font-size:11px;color:var(--gray);margin-left:auto">
+      ${n.files ? "Studioaufnahme" : n.voice ? "Browserstimme" : "keine deutsche Stimme"}
+    </span>`
+    : `<span style="font-size:13px;color:var(--gray)">Keine Sprachausgabe verfügbar.</span>`;
+
+  const pp = box.querySelector("#pp");
+  if (pp) pp.onclick = () => Narrator.toggle();
+  const st = box.querySelector("#stop");
+  if (st) st.onclick = () => Narrator.stop();
+  box.querySelectorAll("[data-rate]").forEach(b =>
+    b.onclick = () => Narrator.setRate(+b.dataset.rate));
+
+  document.querySelectorAll(".seg").forEach((d, i) =>
+    d.classList.toggle("active", n.cursor && n.cursor.s === i));
+  document.querySelectorAll(".sent").forEach(s => {
+    const on = n.cursor && +s.dataset.s === n.cursor.s &&
+               (n.cursor.i === null || +s.dataset.i === n.cursor.i);
+    s.classList.toggle("on", !!on);
+  });
+}
+
+/* ------------------------------- Fragenteil -------------------------------- */
+
+let quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false };
+let recognition = null;
+
+function renderQuiz() {
+  const task = DATA.tasks[taskId];
+  if (!task) {
+    el.innerHTML = shell(`<p style="color:var(--ink-soft)">Zu diesem Wissensteil ist noch keine Aufgabe hinterlegt.</p>`);
+    return wireShell();
+  }
+  const srOK = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const p = Progress.tasks[taskId];
+
+  el.innerHTML = shell(`
+    <section class="rise">
+      <div class="panel" style="margin-bottom:22px">
+        <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
+          ${p ? ` · bisher bestes Ergebnis ${Math.round(p.best * 100)} %` : ""}</div>
+        <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
+        ${task.mode === "argumentativ" ? `<p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
+          Beide Positionen sind vertretbar. Bewertet werden Argumente und Begründung, nicht dein Ergebnis.</p>` : ""}
+      </div>
+      <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px">
+        Deine Antwort${quizState.fromSpeech ? " · aus Spracherkennung, vor dem Prüfen korrigierbar" : ""}
+      </label>
+      <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
+        placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
+        <button class="primary" id="check" ${quizState.busy ? "disabled" : ""}>
+          ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
+        ${srOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
+            style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}">
+            ${quizState.recording ? "● Aufnahme stoppen" : "Sprechen"}</button>`
+          : `<span style="font-size:12px;color:var(--gray)">Spracheingabe nur in Chrome oder Edge</span>`}
+      </div>
+      ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
+      <div id="result">${quizState.result ? resultHtml(quizState.result) : ""}</div>
+    </section>`);
+
+  const ta = el.querySelector("#answer");
+  ta.oninput = e => { quizState.answer = e.target.value; };
+  el.querySelector("#check").onclick = check;
+  const mic = el.querySelector("#mic");
+  if (mic) mic.onclick = toggleMic;
+  wireResult();
+  wireShell();
+}
+
+function resultHtml(r) {
+  const S = { erfuellt: ["erfüllt", "var(--green)", "var(--green-bg)"],
+              teilweise: ["teilweise", "var(--ochre)", "var(--ochre-bg)"],
+              fehlt: ["fehlt", "var(--gray)", "var(--gray-bg)"] };
+  const les = DATA.lessons[lessonId];
+  const segFor = aid => les.segments.findIndex(s => (s.teaches || []).includes(taskId + ":" + aid));
+  const barCol = r.quote > 0.7 ? "var(--green)" : r.quote > 0.4 ? "var(--ochre)" : "var(--ox)";
+
+  return `<div class="rise" style="margin-top:34px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;
+                border-bottom:1px solid var(--rule);padding-bottom:10px">
+      <h2 style="font-size:19px">Abgleich mit dem Erwartungshorizont</h2>
+      <span class="mono" style="font-size:15px">${r.points} / ${r.max}
+        <span style="color:var(--ink-soft);font-size:12.5px"> · ${Math.round(r.quote * 100)} %</span></span>
+    </div>
+    <div style="height:4px;background:var(--gray-bg);margin:4px 0 22px">
+      <div style="height:100%;width:${r.quote * 100}%;background:${barCol}"></div></div>
+    ${r.rows.map(row => {
+      const [label, fg, bg] = S[row.status] || S.fehlt;
+      const si = row.status !== "erfuellt" ? segFor(row.id) : -1;
+      return `<div class="aspect">
+        <div class="status" style="color:${fg};background:${bg}">${label}</div>
+        <div style="flex:1;min-width:0">
+          <p style="margin:0;font-size:14.5px;color:${row.status === "fehlt" ? "var(--ink-soft)" : "var(--ink)"}">${esc(row.text)}</p>
+          ${row.beleg ? `<p class="beleg" style="border-left:2px solid ${fg}">„${esc(row.beleg)}“</p>` : ""}
+          ${si >= 0 ? `<button class="chip" data-listen="${si}" style="margin-top:8px;border-color:var(--blue);color:var(--blue)">
+             ▶ Abschnitt „${esc(les.segments[si].heading)}“ anhören</button>` : ""}
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--gray)">×${row.weight}</span>
+      </div>`;
+    }).join("")}
+    ${r.tooShort ? `<div class="note" style="background:var(--ochre-bg);border-left:3px solid var(--ochre)">
+      <strong>Zu knapp.</strong> Zu wenige Aspekte vollständig getroffen. In der Prüfung zählt
+      der zusammenhängende Absatz, nicht die Trefferquote.</div>` : ""}
+    ${r.unsicher ? `<div class="note" style="background:var(--gray-bg);border-left:3px solid var(--gray)">
+      Die automatische Zuordnung war unsicher. Vergleiche selbst mit dem Erwartungshorizont.</div>` : ""}
+    ${r.fehlkonzepte && r.fehlkonzepte.length ? `
+      <div style="margin-top:22px">
+        <div class="eyebrow" style="color:var(--ox);margin-bottom:10px">Wiederholungskarte ausgelöst</div>
+        ${r.fehlkonzepte.map(m => `<div style="background:var(--ox-bg);border-left:3px solid var(--ox);padding:13px 15px;margin-bottom:8px">
+          <p style="margin:0;font-size:14px;font-weight:500">${esc(m.text)}</p>
+          <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${esc(m.correction)}</p></div>`).join("")}
+      </div>` : ""}
+    ${r.feedback ? `<div style="margin-top:26px;background:var(--card);border:1px solid var(--rule);
+        border-left:3px solid var(--green);padding:18px 20px">
+      <div class="eyebrow" style="margin-bottom:9px">Nächster Schritt</div>
+      <p style="margin:0;font-family:var(--serif);font-size:16.5px">${esc(r.feedback)}</p></div>` : ""}
+  </div>`;
+}
+
+function wireResult() {
+  el.querySelectorAll("[data-listen]").forEach(b => b.onclick = () => {
+    const si = +b.dataset.listen;
+    go("lesson");
+    setTimeout(() => Narrator.playSegment(si), 100);
+  });
+}
+
+async function check() {
+  if (quizState.answer.trim().length < 10) {
+    quizState.error = "Schreib oder sprich zuerst eine Antwort.";
+    return renderQuiz();
+  }
+  if (recognition) recognition.stop();
+  Narrator.stop();
+  quizState.busy = true; quizState.error = ""; quizState.result = null;
+  renderQuiz();
+  try {
+    const res = await fetch("/api/evaluate", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ taskId, answer: quizState.answer, fromSpeech: quizState.fromSpeech }),
+    });
+    if (!res.ok) throw new Error("Der Server konnte die Antwort nicht bewerten.");
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    quizState.result = r;
+    Progress.saveTask(taskId, r.quote);
+    if (r.fehlkonzepte && r.fehlkonzepte.length) Progress.addReview(r.fehlkonzepte);
+  } catch (e) {
+    quizState.error = e.message + " Läuft der Server? (python lernhilfe.py serve)";
+  }
+  quizState.busy = false;
+  renderQuiz();
+}
+
+function toggleMic() {
+  if (quizState.recording) { recognition && recognition.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new SR();
+  r.lang = "de-DE"; r.continuous = true; r.interimResults = false;
+  r.onresult = e => {
+    let add = "";
+    for (let i = e.resultIndex; i < e.results.length; i++)
+      if (e.results[i].isFinal) add += e.results[i][0].transcript;
+    if (!add) return;
+    quizState.answer = (quizState.answer ? quizState.answer.trim() + " " : "") + add.trim();
+    quizState.fromSpeech = true;
+    const ta = document.getElementById("answer");
+    if (ta) ta.value = quizState.answer;
+  };
+  r.onerror = () => { quizState.recording = false; quizState.error = "Spracherkennung unterbrochen. Mikrofonfreigabe prüfen."; renderQuiz(); };
+  r.onend = () => { quizState.recording = false; renderQuiz(); };
+  recognition = r; r.start();
+  quizState.recording = true;
+  renderQuiz();
+}
+
+/* --------------------------------------------------------------------------- */
+
+function wireShell() {
+  const b = el.querySelector("#back");
+  if (b) b.onclick = () => { quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false }; go("index"); };
+  const tl = el.querySelector("#tab-lesson"), tq = el.querySelector("#tab-quiz");
+  if (tl) tl.onclick = () => go("lesson");
+  if (tq) tq.onclick = () => go("quiz");
+}
+
+function render() {
+  if (view === "index") renderIndex();
+  else if (view === "lesson") renderLesson();
+  else renderQuiz();
+}
+
+render();
+</script>
+</body>
+</html>

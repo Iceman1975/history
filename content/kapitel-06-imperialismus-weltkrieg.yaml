@@ -1,0 +1,564 @@
+# Fragenkatalog - Kapitel 6: Imperialismus und Erster Weltkrieg
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Struktur identisch zu Kapitel 1. Siehe dort für die Feldkonventionen.
+#
+# Hinweis zum Umfang: Dieses Kapitel ist inhaltlich das größte des Jahrgangs.
+# Es setzt Kapitel 5 voraus (Verfassung, Militarismus, Wilhelm II.) -
+# im Scheduler entsprechend nach hinten einplanen.
+
+chapter:
+  id: kap-06
+  title: Imperialismus und Erster Weltkrieg
+  order: 6
+  prerequisites: [kap-05]
+
+topics:
+  - id: kap-06-01
+    title: "Die Aufteilung der Welt: Motive, Rechtfertigungen, Formen"
+  - id: kap-06-02
+    title: "Das Streben nach Weltmacht: Wilhelm II. und die Krisen"
+  - id: kap-06-03
+    title: "Der Weg in die Katastrophe: die Julikrise 1914"
+  - id: kap-06-04
+    title: "Der Erste Weltkrieg: Stellungskrieg, Heimatfront, Ende der Imperien"
+
+# ---------------------------------------------------------------------------
+# AFB I - Faktenkarten
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-06-001
+    topic: kap-06-01
+    afb: I
+    front: "Nenne die vier Motivgruppen des Imperialismus."
+    back: >-
+      Wirtschaftlich: Rohstoffe, Absatzmärkte, Kapitalanlage.
+      Machtpolitisch: Prestige, Flottenstützpunkte, Rivalität mit anderen Mächten.
+      Ideologisch: Sozialdarwinismus, Rassismus, angebliche „Zivilisierungsmission“,
+      Missionsgedanke.
+      Demografisch: Siedlungsraum für Auswanderer.
+    tags: [struktur]
+
+  - id: c-06-002
+    topic: kap-06-01
+    afb: I
+    front: "Was war die Berliner Kongokonferenz 1884/85?"
+    back: >-
+      Eine Konferenz europäischer Mächte in Berlin, auf der Regeln für die
+      Aufteilung Afrikas festgelegt wurden. Afrikanische Herrscher und
+      Bevölkerungen waren nicht beteiligt. Sie beschleunigte den
+      „Wettlauf um Afrika“.
+    tags: [ereignis]
+
+  - id: c-06-003
+    topic: kap-06-01
+    afb: I
+    front: "Nenne die deutschen Kolonien."
+    back: >-
+      In Afrika: Deutsch-Südwestafrika (heute Namibia), Deutsch-Ostafrika
+      (etwa Tansania, Ruanda, Burundi), Kamerun und Togo.
+      Dazu Kiautschou in China und Inselgebiete im Pazifik.
+    tags: [struktur]
+
+  - id: c-06-004
+    topic: kap-06-01
+    afb: I
+    front: "Was geschah 1904 bis 1908 in Deutsch-Südwestafrika?"
+    back: >-
+      Nach einem Aufstand gegen Landraub und Kolonialherrschaft ging die
+      deutsche Kolonialtruppe unter General von Trotha mit einem
+      Vernichtungsbefehl gegen die Herero und später die Nama vor. Zehntausende
+      starben durch Kämpfe, Vertreibung in die Wüste und in Lagern.
+      Es gilt heute als der erste Völkermord des 20. Jahrhunderts;
+      Deutschland hat ihn 2021 offiziell als solchen anerkannt.
+    tags: [ereignis]
+
+  - id: c-06-005
+    topic: kap-06-02
+    afb: I
+    front: "Was war die Flottenpolitik unter Tirpitz?"
+    back: >-
+      Mit den Flottengesetzen ab 1898 baute das Kaiserreich eine große
+      Schlachtflotte auf, um Großbritannien unter Druck zu setzen. Ergebnis war
+      ein teures Wettrüsten zur See, das Großbritannien dauerhaft
+      gegen Deutschland aufbrachte.
+    tags: [begriff]
+
+  - id: c-06-006
+    topic: kap-06-02
+    afb: I
+    front: "Nenne die beiden Bündnisblöcke vor 1914."
+    back: >-
+      Dreibund: Deutschland, Österreich-Ungarn, Italien (ab 1882).
+      Triple Entente: Frankreich, Russland, Großbritannien
+      (aufgebaut 1894, 1904 und 1907).
+      Italien wechselte 1915 die Seite.
+    tags: [struktur]
+
+  - id: c-06-007
+    topic: kap-06-02
+    afb: I
+    front: "Warum galt der Balkan als 'Pulverfass Europas'?"
+    back: >-
+      Das Osmanische Reich zerfiel, junge Nationalstaaten wie Serbien strebten
+      nach Vergrößerung, Österreich-Ungarn fürchtete um seinen Vielvölkerstaat,
+      und Russland unterstützte die slawischen Staaten. Die Balkankriege
+      1912/13 verschärften alles zusätzlich.
+    tags: [zusammenhang]
+
+  - id: c-06-008
+    topic: kap-06-03
+    afb: I
+    front: "Was geschah am 28. Juni 1914?"
+    back: >-
+      In Sarajevo erschoss der bosnisch-serbische Nationalist Gavrilo Princip
+      den österreichischen Thronfolger Franz Ferdinand und dessen Frau.
+      Das war der Anlass, nicht die Ursache des Krieges.
+    tags: [datum]
+
+  - id: c-06-009
+    topic: kap-06-03
+    afb: I
+    front: "Was war der 'Blankoscheck'?"
+    back: >-
+      Die Zusage Deutschlands an Österreich-Ungarn Anfang Juli 1914,
+      bedingungslos zu helfen, wie auch immer man gegen Serbien vorgehe.
+      Sie ermutigte Wien zu einem Ultimatum, das kaum erfüllbar war.
+    tags: [begriff]
+
+  - id: c-06-010
+    topic: kap-06-04
+    afb: I
+    front: "Was war der Schlieffenplan und warum scheiterte er?"
+    back: >-
+      Der deutsche Plan sah vor, Frankreich in wenigen Wochen über das neutrale
+      Belgien zu besiegen und sich dann gegen Russland zu wenden.
+      Er scheiterte an der Marne im September 1914. Der Einmarsch in Belgien
+      brachte zudem Großbritannien in den Krieg.
+    tags: [begriff]
+
+  - id: c-06-011
+    topic: kap-06-04
+    afb: I
+    front: "Was kennzeichnet eine Materialschlacht?"
+    back: >-
+      Monatelange Kämpfe um wenige Kilometer, in denen nicht mehr Taktik,
+      sondern die Menge an Granaten, Maschinengewehren und Nachschub entschied.
+      Beispiele: Verdun und die Somme, beide 1916, mit jeweils
+      Hunderttausenden Opfern.
+    tags: [begriff]
+
+  - id: c-06-012
+    topic: kap-06-04
+    afb: I
+    front: "Was bedeutet 'Heimatfront'?"
+    back: >-
+      Die Vorstellung, dass auch die Zivilbevölkerung Teil der Kriegsanstrengung
+      ist: Rüstungsproduktion, Frauen in Fabriken und Verwaltung,
+      Lebensmittelrationierung. Die britische Seeblockade führte zum
+      „Steckrübenwinter“ 1916/17 mit Hunger und Zehntausenden Toten.
+    tags: [begriff]
+
+  - id: c-06-013
+    topic: kap-06-04
+    afb: I
+    front: "Welche vier Imperien endeten durch den Krieg?"
+    back: >-
+      Das Deutsche Kaiserreich, Österreich-Ungarn, das Russische Reich und
+      das Osmanische Reich. An ihre Stelle traten Republiken und neue
+      Nationalstaaten.
+    tags: [struktur]
+
+# ---------------------------------------------------------------------------
+# Sortier- und Zuordnungsaufgaben
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-06-001
+    topic: kap-06-03
+    afb: I
+    prompt: "Ordne die Julikrise 1914 chronologisch."
+    items:
+      - "Attentat von Sarajevo (28. Juni)"
+      - "Deutsche Beistandszusage an Österreich-Ungarn (5. Juli)"
+      - "Ultimatum an Serbien (23. Juli)"
+      - "Kriegserklärung Österreich-Ungarns an Serbien (28. Juli)"
+      - "Russische Mobilmachung (30. Juli)"
+      - "Deutsche Kriegserklärung an Russland (1. August)"
+      - "Einmarsch in Belgien, Kriegseintritt Großbritanniens (4. August)"
+
+  - id: s-06-002
+    topic: kap-06-04
+    afb: I
+    prompt: "Ordne den Kriegsverlauf chronologisch."
+    items:
+      - "Scheitern des Schlieffenplans an der Marne (September 1914)"
+      - "Erster Giftgaseinsatz bei Ypern (1915)"
+      - "Verdun und Somme (1916)"
+      - "Kriegseintritt der USA (April 1917)"
+      - "Frieden von Brest-Litowsk mit Russland (März 1918)"
+      - "Novemberrevolution in Deutschland (November 1918)"
+      - "Waffenstillstand von Compiègne (11. November 1918)"
+
+matching_tasks:
+  - id: m-06-001
+    topic: kap-06-01
+    afb: II
+    prompt: "Ordne jedem Motiv das passende Beispiel zu."
+    pairs:
+      - left: "Wirtschaftliches Motiv"
+        right: "Kautschuk, Baumwolle und Erze für die eigene Industrie"
+      - left: "Machtpolitisches Motiv"
+        right: "Flottenstützpunkte und Prestige gegenüber den Rivalen"
+      - left: "Ideologisches Motiv"
+        right: "Behauptung einer angeblichen Überlegenheit und „Zivilisierungsmission“"
+      - left: "Demografisches Motiv"
+        right: "Siedlungsgebiete für die wachsende Bevölkerung"
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-06-001
+    topic: kap-06-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, mit welchen Argumenten die europäischen Mächte ihre
+      Kolonialherrschaft rechtfertigten - und was an diesen Argumenten
+      aus heutiger Sicht falsch war.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Behauptet wurde eine „Zivilisierungsmission“: Man bringe Fortschritt,
+          Bildung und Christentum in angeblich rückständige Gebiete.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Sozialdarwinismus übertrug Darwins Gedanken vom „Überleben des
+          Stärkeren“ fälschlich auf Völker und behauptete eine natürliche
+          Rangordnung der „Rassen“.
+      - id: a3
+        weight: 2
+        text: >-
+          Wirtschaftliche Interessen wurden hinter diesen Begründungen
+          verborgen: Rohstoffe, Absatzmärkte, billige Arbeitskräfte.
+      - id: a4
+        weight: 3
+        text: >-
+          Aus heutiger Sicht ist die Vorstellung höher- und minderwertiger
+          Menschengruppen wissenschaftlich haltlos und rassistisch.
+      - id: a5
+        weight: 3
+        text: >-
+          Die Praxis widerlegte die Rechtfertigung selbst: Landraub, Zwangsarbeit,
+          Zerstörung bestehender Ordnungen und Gewalt bis hin zum Völkermord
+          an Herero und Nama.
+    core_statement: >-
+      Die angebliche Zivilisierungsmission diente vor allem dazu,
+      wirtschaftliche und machtpolitische Ziele moralisch zu bemänteln.
+    misconceptions:
+      - id: fk_kolonien_lohnend
+        text: "Die Kolonien brachten den Kolonialmächten großen Gewinn."
+        correction: >-
+          Für Deutschland waren die Kolonien wirtschaftlich weitgehend ein
+          Zuschussgeschäft. Der Hauptantrieb war Prestige und Machtpolitik.
+      - id: fk_afrika_leer
+        text: "Die Europäer kamen in weitgehend herrenlose Gebiete."
+        correction: >-
+          Es gab überall bestehende Staaten, Herrschaften und Wirtschaftssysteme.
+          Diese wurden durch die Kolonialherrschaft gewaltsam überlagert oder zerstört.
+
+  - id: f-06-002
+    topic: kap-06-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum Deutschland zwischen 1890 und 1914 außenpolitisch
+      zunehmend isoliert war.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Nach Bismarcks Entlassung 1890 wurde der Rückversicherungsvertrag mit
+          Russland nicht verlängert - Russland verbündete sich daraufhin mit Frankreich.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Flottenbau ab 1898 forderte Großbritannien direkt heraus und trieb
+          es in ein Wettrüsten, das es als existenzielle Bedrohung empfand.
+      - id: a3
+        weight: 2
+        text: >-
+          Wilhelm II. betrieb eine laute, unberechenbare Politik und beanspruchte
+          offen einen „Platz an der Sonne“ - das weckte Misstrauen.
+      - id: a4
+        weight: 2
+        text: >-
+          Die Marokkokrisen 1905/06 und 1911 sollten die Gegner spalten,
+          schweißten sie aber enger zusammen.
+      - id: a5
+        weight: 3
+        text: >-
+          Am Ende stand die Triple Entente: Frankreich, Russland und Großbritannien
+          waren untereinander verbunden, Deutschland blieb im Wesentlichen
+          nur Österreich-Ungarn.
+    core_statement: >-
+      Das Streben nach Weltgeltung erreichte das Gegenteil des Gewollten:
+      Statt Respekt erzeugte es eine Koalition der Gegner.
+    misconceptions:
+      - id: fk_deutschland_umzingelt
+        text: "Deutschland wurde von außen grundlos eingekreist."
+        correction: >-
+          Die „Einkreisung“ war zu einem großen Teil Ergebnis der eigenen Politik -
+          besonders des Flottenbaus und der Aufkündigung des Vertrags mit Russland.
+
+  - id: f-06-003
+    topic: kap-06-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre den Unterschied zwischen Anlass und Ursachen des Ersten Weltkriegs.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Anlass war das Attentat von Sarajevo am 28. Juni 1914 - das
+          auslösende Einzelereignis.
+      - id: a2
+        weight: 3
+        text: >-
+          Ursachen sind die langfristigen Bedingungen: Bündnissysteme, die aus
+          einem lokalen Konflikt automatisch einen europäischen machten.
+      - id: a3
+        weight: 3
+        text: >-
+          Weitere Ursachen: Wettrüsten zu Lande und zur See, imperialistische
+          Rivalität um Kolonien und Einflusszonen.
+      - id: a4
+        weight: 2
+        text: >-
+          Nationalismus in allen beteiligten Staaten und die Spannungen auf dem
+          Balkan zwischen Serbien, Österreich-Ungarn und Russland.
+      - id: a5
+        weight: 2
+        text: >-
+          Ohne diese Ursachen wäre das Attentat vermutlich ein regionaler
+          Konflikt geblieben - erst sie machten daraus einen Weltkrieg.
+    core_statement: >-
+      Das Attentat war der Funke; das Pulverfass hatten die Bündnisse,
+      das Wettrüsten und der Nationalismus jahrzehntelang gefüllt.
+    misconceptions:
+      - id: fk_attentat_ursache
+        text: "Der Erste Weltkrieg brach aus, weil der Thronfolger ermordet wurde."
+        correction: >-
+          Das war der Anlass. Dass daraus ein Weltkrieg wurde, lag an
+          Bündnissystemen, Wettrüsten und Nationalismus.
+      - id: fk_alle_wollten_krieg
+        text: "Alle Regierungen wollten 1914 bewusst den großen Krieg."
+        correction: >-
+          Die Forschung ist uneins. Verbreitet ist die Einschätzung, dass mehrere
+          Regierungen ein hohes Risiko bewusst in Kauf nahmen, ohne den
+          Weltkrieg genau so zu planen.
+
+  - id: f-06-004
+    topic: kap-06-04
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum der Erste Weltkrieg eine neue Art von Krieg war.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Aus dem geplanten Bewegungskrieg wurde nach dem Scheitern an der Marne
+          ein Stellungskrieg: jahrelang festgefahrene Fronten und Grabensysteme.
+      - id: a2
+        weight: 3
+        text: >-
+          Neue Waffen veränderten das Töten: Maschinengewehre, schwere Artillerie,
+          Giftgas ab 1915, Panzer ab 1916, U-Boote und Flugzeuge.
+      - id: a3
+        weight: 3
+        text: >-
+          Es war ein industrialisierter Krieg: Nicht mehr die Schlachtentscheidung,
+          sondern die Produktionskapazität der Volkswirtschaft entschied.
+      - id: a4
+        weight: 3
+        text: >-
+          Der Krieg erfasste die gesamte Gesellschaft - Heimatfront,
+          Kriegswirtschaft, Frauen in Männerberufen, Rationierung und Hunger
+          durch die Seeblockade.
+      - id: a5
+        weight: 2
+        text: >-
+          Er war global: Kolonialtruppen, Kämpfe in Afrika und Asien,
+          Kriegseintritt der USA 1917.
+      - id: a6
+        weight: 2
+        text: >-
+          Propaganda und Zensur wurden systematisch eingesetzt, um die
+          Bevölkerung bei Kriegslaune zu halten.
+    core_statement: >-
+      Erstmals stand nicht mehr Heer gegen Heer, sondern Gesellschaft gegen
+      Gesellschaft - deshalb spricht man vom „totalen Krieg“.
+    misconceptions:
+      - id: fk_kurzer_krieg
+        text: "Der Krieg verlief ungefähr so, wie die Generäle es geplant hatten."
+        correction: >-
+          Alle Seiten rechneten mit einem kurzen Krieg. Nach wenigen Monaten
+          war die Front erstarrt - vier Jahre Stellungskrieg folgten.
+      - id: fk_alle_begeistert
+        text: "1914 waren alle Deutschen begeistert vom Krieg."
+        correction: >-
+          Der „Augusterlebnis“-Jubel war vor allem ein städtisches, bürgerliches
+          Phänomen. In der Landbevölkerung und Teilen der Arbeiterschaft
+          überwogen Sorge und Ablehnung.
+
+# ---------------------------------------------------------------------------
+# AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)
+# ---------------------------------------------------------------------------
+
+  - id: f-06-005
+    topic: kap-06-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      Historiker streiten bis heute über die Verantwortung für den Ausbruch
+      des Ersten Weltkriegs. Nimm begründet Stellung.
+    required_elements:
+      - id: e_deutsch
+        weight: 3
+        text: >-
+          Argumente für eine besondere deutsche Verantwortung - etwa: Blankoscheck,
+          Flottenbau, Einmarsch ins neutrale Belgien, Drängen auf rasches Handeln.
+      - id: e_andere
+        weight: 3
+        text: >-
+          Argumente für eine geteilte Verantwortung - etwa: österreichisch-ungarisches
+          Ultimatum, russische Mobilmachung, französische Zusagen, allgemeiner
+          Nationalismus und Wettrüsten.
+      - id: e_kontroverse
+        weight: 2
+        text: >-
+          Es wird deutlich, dass es sich um eine bis heute offene
+          Forschungskontroverse handelt und nicht um eine geklärte Tatsache.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes Urteil wird formuliert UND begründet - gleich welches."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg stützt die Argumentation."
+    grading_note: >-
+      Sowohl „besondere deutsche Verantwortung“ als auch „geteilte Verantwortung“
+      sind vollwertige Ergebnisse. Bewertet wird, ob beide Seiten der Kontroverse
+      erkannt und belegt wurden - niemals die gewählte Position.
+
+  - id: f-06-006
+    topic: kap-06-01
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, welche Verantwortung heutige Staaten für ihre Kolonialgeschichte
+      tragen.
+    required_elements:
+      - id: e_verantwortung
+        weight: 3
+        text: >-
+          Argumente für eine fortbestehende Verantwortung - etwa: bis heute
+          wirkende Folgen wie willkürliche Grenzen und wirtschaftliche
+          Abhängigkeiten; geraubte Kulturgüter in europäischen Museen;
+          der Völkermord an Herero und Nama.
+      - id: e_grenzen
+        weight: 3
+        text: >-
+          Argumente für Grenzen dieser Verantwortung - etwa: die Handelnden sind
+          seit über hundert Jahren tot; die Frage, wie weit Nachgeborene für
+          Taten anderer einstehen können; praktische Schwierigkeiten
+          bei Entschädigungen.
+      - id: e_formen
+        weight: 2
+        text: >-
+          Konkrete Formen des Umgangs werden genannt: Anerkennung, Entschuldigung,
+          Rückgabe von Kulturgütern, Aufnahme in Lehrpläne, Entwicklungszusammenarbeit.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes, begründetes Urteil wird formuliert."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg oder Beispiel stützt die Argumentation."
+    grading_note: >-
+      Kein vorgegebenes Ergebnis. Bewertet werden Differenzierung und Begründung.
+      Die historischen Tatsachen selbst - etwa der Völkermord an Herero und Nama -
+      stehen dabei nicht zur Debatte.
+
+# ---------------------------------------------------------------------------
+# Sprechkarten
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-06-001
+    topic: kap-06-03
+    afb: II
+    prompt: >-
+      Erzähle zusammenhängend, wie aus einem Attentat in Sarajevo innerhalb
+      von fünf Wochen ein Weltkrieg wurde.
+    target_seconds: 150
+    skeleton:
+      - "Vorgeschichte: Bündnisblöcke, Wettrüsten, Balkan als Pulverfass"
+      - "28. Juni: Attentat auf Franz Ferdinand"
+      - "Anfang Juli: deutscher Blankoscheck"
+      - "23. Juli: Ultimatum an Serbien"
+      - "28. Juli: Kriegserklärung, dann Kettenreaktion der Bündnisse"
+      - "4. August: Belgien, Kriegseintritt Großbritanniens"
+    evaluation_focus: [vollstaendigkeit, chronologische_ordnung, zusammenhang, fachbegriffe]
+
+  - id: sp-06-002
+    topic: kap-06-04
+    afb: II
+    prompt: >-
+      Erkläre in zwei Minuten, was mit dem Begriff „totaler Krieg“ gemeint ist,
+      und belege ihn mit Beispielen aus dem Ersten Weltkrieg.
+    target_seconds: 120
+    skeleton:
+      - "Definition: gesamte Gesellschaft wird Teil der Kriegführung"
+      - "Front: Stellungskrieg, Materialschlachten, neue Waffen"
+      - "Wirtschaft: Rüstungsproduktion entscheidet"
+      - "Heimatfront: Frauenarbeit, Rationierung, Steckrübenwinter"
+      - "Propaganda und Zensur"
+      - "Folge: vier Imperien zerbrechen"
+    evaluation_focus: [vollstaendigkeit, zusammenhang, fachbegriffe]
+
+speech_recognition_hints:
+  difficult_terms:
+    - Imperialismus
+    - Sozialdarwinismus
+    - Kongokonferenz
+    - Kiautschou
+    - Herero
+    - Nama
+    - Tirpitz
+    - Flottengesetze
+    - Dreibund
+    - Triple Entente
+    - Marokkokrise
+    - Sarajevo
+    - Franz Ferdinand
+    - Gavrilo Princip
+    - Blankoscheck
+    - Schlieffenplan
+    - Marne
+    - Verdun
+    - Somme
+    - Materialschlacht
+    - Steckrübenwinter
+    - Brest-Litowsk
+    - Compiègne

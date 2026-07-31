@@ -1,0 +1,523 @@
+# Fragenkatalog - Kapitel 5: Das Deutsche Kaiserreich
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Struktur identisch zu Kapitel 1. Siehe dort für die Feldkonventionen.
+
+chapter:
+  id: kap-05
+  title: Das Deutsche Kaiserreich
+  order: 5
+
+topics:
+  - id: kap-05-01
+    title: "Die Reichsgründung 1871: Einigungskriege und Proklamation in Versailles"
+  - id: kap-05-02
+    title: "Politik und Gesellschaft: Verfassung, Bismarck, Militarismus"
+  - id: kap-05-03
+    title: "Alltag im Kaiserreich: Lebenswelten, Frauenbewegung, Minderheiten"
+
+# ---------------------------------------------------------------------------
+# AFB I - Faktenkarten
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-05-001
+    topic: kap-05-01
+    afb: I
+    front: "Nenne die drei Einigungskriege mit Jahr und Gegner."
+    back: >-
+      1864 gegen Dänemark (Schleswig und Holstein).
+      1866 gegen Österreich (Entscheidung bei Königgrätz).
+      1870/71 gegen Frankreich (Entscheidung bei Sedan).
+    tags: [datum]
+
+  - id: c-05-002
+    topic: kap-05-01
+    afb: I
+    front: "Was war die Emser Depesche?"
+    back: >-
+      Ein Bericht über ein Gespräch Wilhelms I. mit dem französischen Botschafter,
+      den Bismarck 1870 gekürzt und zugespitzt veröffentlichte. Die Fassung wirkte
+      auf beide Seiten wie eine Beleidigung und trug zur französischen
+      Kriegserklärung bei.
+    tags: [ereignis]
+
+  - id: c-05-003
+    topic: kap-05-01
+    afb: I
+    front: "Wann und wo wurde das Deutsche Reich proklamiert?"
+    back: >-
+      18. Januar 1871 im Spiegelsaal von Schloss Versailles.
+      Wilhelm I., König von Preußen, wurde Deutscher Kaiser.
+      Der Ort - im besiegten Frankreich - belastete das Verhältnis dauerhaft.
+    tags: [datum]
+
+  - id: c-05-004
+    topic: kap-05-01
+    afb: I
+    front: "Was bedeutet 'kleindeutsche Lösung'?"
+    back: >-
+      Die Einigung Deutschlands unter preußischer Führung ohne Österreich.
+      Die Alternative wäre die großdeutsche Lösung mit Österreich gewesen -
+      sie scheiterte 1866 militärisch.
+    tags: [begriff]
+
+  - id: c-05-005
+    topic: kap-05-01
+    afb: I
+    front: "Wie kam Bayern ins Deutsche Reich?"
+    back: >-
+      Durch die Novemberverträge 1870. Bayern behielt Reservatrechte:
+      eigene Post und Eisenbahn, eigene Bier- und Branntweinsteuer sowie im
+      Frieden eine eigene Armee unter königlichem Kommando. Ludwig II.
+      bot Wilhelm I. im „Kaiserbrief“ die Kaiserwürde an - Bismarck hatte
+      dafür Zahlungen zugesagt.
+    longitudinal: [bayern]
+    tags: [ereignis]
+
+  - id: c-05-006
+    topic: kap-05-02
+    afb: I
+    front: "Wer wählte den Reichstag - und welche Macht hatte er?"
+    back: >-
+      Gewählt im allgemeinen, gleichen und geheimen Wahlrecht von Männern
+      ab 25 Jahren. Er beschloss Gesetze und den Haushalt, konnte aber den
+      Reichskanzler weder ernennen noch stürzen - dieser war allein dem
+      Kaiser verantwortlich.
+    tags: [struktur]
+
+  - id: c-05-007
+    topic: kap-05-02
+    afb: I
+    front: "Warum war Preußen im Kaiserreich übermächtig?"
+    back: >-
+      Der preußische König war zugleich Kaiser, der preußische Ministerpräsident
+      meist zugleich Reichskanzler. Im Bundesrat hatte Preußen 17 von 58 Stimmen -
+      genug, um jede Verfassungsänderung zu blockieren.
+    tags: [struktur]
+
+  - id: c-05-008
+    topic: kap-05-02
+    afb: I
+    front: "Was war der Kulturkampf?"
+    back: >-
+      Bismarcks Auseinandersetzung mit der katholischen Kirche und der
+      Zentrumspartei (etwa 1871-1878). Mittel waren unter anderem der
+      Kanzelparagraph, das Jesuitengesetz und die Zivilehe. Der Kampf endete
+      weitgehend erfolglos: Das Zentrum wurde stärker als zuvor.
+    tags: [begriff]
+
+  - id: c-05-009
+    topic: kap-05-02
+    afb: I
+    front: "Was zeigt der 'Hauptmann von Köpenick' (1906) über das Kaiserreich?"
+    back: >-
+      Ein Schuster in gebrauchter Offiziersuniform brachte eine Wachmannschaft
+      und einen Bürgermeister dazu, ihm zu gehorchen. Der Fall wurde zum Symbol
+      dafür, wie sehr die Uniform allein Autorität verlieh - ein Kennzeichen
+      des preußisch-deutschen Militarismus.
+    tags: [beispiel]
+
+  - id: c-05-010
+    topic: kap-05-03
+    afb: I
+    front: "Welche Rechte hatten Frauen im Kaiserreich - und welche nicht?"
+    back: >-
+      Kein Wahlrecht. Bis 1908 in den meisten Staaten kein Zutritt zu politischen
+      Vereinen. Studium erst ab 1900 (Baden) bzw. 1908 (Preußen). Nach dem BGB
+      von 1900 entschied in ehelichen Angelegenheiten der Mann.
+      Das Frauenwahlrecht kam erst 1918/19.
+    tags: [struktur]
+
+  - id: c-05-011
+    topic: kap-05-03
+    afb: I
+    front: "Nenne zwei Richtungen der Frauenbewegung im Kaiserreich."
+    back: >-
+      Bürgerliche Frauenbewegung (Louise Otto-Peters, Allgemeiner Deutscher
+      Frauenverein 1865): Bildung, Beruf, später Wahlrecht.
+      Proletarische Frauenbewegung (Clara Zetkin, mit der SPD verbunden):
+      Arbeiterinnenschutz und soziale Gleichstellung.
+    tags: [personen]
+
+  - id: c-05-012
+    topic: kap-05-03
+    afb: I
+    front: "Wen bezeichnete Bismarck als 'Reichsfeinde'?"
+    back: >-
+      Vor allem Katholiken und Zentrumspartei, Sozialdemokraten sowie
+      nationale Minderheiten - besonders die Polen. Ihnen wurde unterstellt,
+      dem neuen Reich nicht loyal zu sein.
+    tags: [begriff]
+
+# ---------------------------------------------------------------------------
+# Sortier- und Zuordnungsaufgaben
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-05-001
+    topic: kap-05-01
+    afb: I
+    prompt: "Ordne den Weg zur Reichsgründung chronologisch."
+    items:
+      - "Krieg gegen Dänemark (1864)"
+      - "Krieg gegen Österreich, Königgrätz (1866)"
+      - "Gründung des Norddeutschen Bundes (1867)"
+      - "Emser Depesche und Kriegsbeginn gegen Frankreich (1870)"
+      - "Novemberverträge mit den süddeutschen Staaten (1870)"
+      - "Kaiserproklamation in Versailles (18. Januar 1871)"
+
+matching_tasks:
+  - id: m-05-001
+    topic: kap-05-02
+    afb: II
+    prompt: "Ordne jedem Verfassungsorgan seine Rolle zu."
+    pairs:
+      - left: "Kaiser"
+        right: "Zugleich König von Preußen; ernennt und entlässt den Reichskanzler"
+      - left: "Reichskanzler"
+        right: "Nur dem Kaiser verantwortlich, nicht dem Parlament"
+      - left: "Reichstag"
+        right: "Vom Volk gewählt; beschließt Gesetze und Haushalt, stürzt aber keine Regierung"
+      - left: "Bundesrat"
+        right: "Vertretung der Einzelstaaten; Preußen hat dort die Sperrminorität"
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-05-001
+    topic: kap-05-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Reichsgründung von 1871 als „Revolution von oben“
+      bezeichnet wird.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Die Einheit kam nicht durch eine Volksbewegung zustande, sondern durch
+          die Politik Bismarcks und die Entscheidungen der Fürsten.
+      - id: a2
+        weight: 3
+        text: >-
+          Erreicht wurde sie durch Kriege - 1864, 1866 und 1870/71 -,
+          nicht durch Verhandlungen einer gewählten Versammlung.
+      - id: a3
+        weight: 3
+        text: >-
+          Der Gegensatz zu 1848/49 ist entscheidend: Damals scheiterte die
+          Nationalversammlung in der Paulskirche mit dem Versuch, Einheit und
+          Freiheit gemeinsam von unten durchzusetzen.
+      - id: a4
+        weight: 2
+        text: >-
+          Die Kaiserwürde wurde nicht vom Volk, sondern von den Fürsten
+          angetragen - symbolisch durch den Kaiserbrief Ludwigs II.
+      - id: a5
+        weight: 2
+        text: >-
+          Ergebnis war Einheit ohne volle Freiheit: Es gab ein Parlament, aber
+          keine parlamentarisch verantwortliche Regierung.
+    core_statement: >-
+      Das nationale Ziel von 1848 wurde erreicht, aber mit den Mitteln und zu
+      den Bedingungen der alten Mächte - deshalb „von oben“.
+    misconceptions:
+      - id: fk_volkswunsch
+        text: "Das Volk hat sich 1871 für die Einheit entschieden."
+        correction: >-
+          Es gab keine Abstimmung über die Reichsgründung. Entschieden haben
+          Bismarck, die Fürsten und der Kriegsverlauf.
+      - id: fk_paulskirche_erfolg
+        text: "Die Paulskirchenversammlung hat die Einheit vorbereitet und 1871 vollendet."
+        correction: >-
+          Die Revolution von 1848/49 scheiterte. 1871 wurde die Einheit auf einem
+          völlig anderen Weg erreicht - ohne die liberalen Freiheitsrechte,
+          die 1848 im Zentrum standen.
+
+  - id: f-05-002
+    topic: kap-05-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Das Kaiserreich hatte ein allgemeines Wahlrecht für Männer und trotzdem
+      keine Demokratie. Erkläre diesen Widerspruch.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Der Reichskanzler war allein dem Kaiser verantwortlich; der Reichstag
+          konnte ihn nicht stürzen und keine Regierung bilden.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Kaiser war zugleich König von Preußen, ernannte den Kanzler,
+          befehligte das Heer und konnte den Reichstag auflösen.
+      - id: a3
+        weight: 2
+        text: >-
+          Im Bundesrat besaß Preußen mit 17 von 58 Stimmen eine Sperrminorität
+          und konnte jede Verfassungsänderung verhindern.
+      - id: a4
+        weight: 2
+        text: >-
+          In Preußen selbst galt bei Landtagswahlen das Dreiklassenwahlrecht,
+          das die Stimmen nach Steueraufkommen gewichtete.
+      - id: a5
+        weight: 2
+        text: >-
+          Frauen waren vom Wahlrecht vollständig ausgeschlossen, ebenso Männer
+          unter 25 Jahren.
+      - id: a6
+        weight: 2
+        text: >-
+          Oppositionelle wurden verfolgt oder ausgegrenzt - Sozialistengesetz,
+          Kulturkampf, Germanisierungspolitik gegenüber den Polen.
+    core_statement: >-
+      Es gab demokratische Elemente, aber die eigentliche Macht lag beim Kaiser,
+      beim Militär und bei Preußen - das Parlament konnte sie nicht kontrollieren.
+    misconceptions:
+      - id: fk_wahlrecht_gleich_demokratie
+        text: "Wo gewählt wird, herrscht Demokratie."
+        correction: >-
+          Entscheidend ist, ob die Gewählten die Regierung bestimmen und
+          kontrollieren können. Genau das konnte der Reichstag nicht.
+      - id: fk_bismarck_kaiser
+        text: "Bismarck war Kaiser."
+        correction: >-
+          Kaiser waren Wilhelm I., Friedrich III. und Wilhelm II.
+          Bismarck war Reichskanzler, also Regierungschef.
+
+  - id: f-05-003
+    topic: kap-05-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, was mit dem preußisch-deutschen Militarismus gemeint ist und
+      woran man ihn im Alltag erkennen konnte.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Militärische Werte wie Gehorsam, Disziplin und Rangordnung prägten
+          die gesamte Gesellschaft, nicht nur die Armee.
+      - id: a2
+        weight: 3
+        text: >-
+          Die Uniform verlieh gesellschaftliches Ansehen; der Reserveoffizier
+          war ein begehrter Status für Bürgerliche.
+      - id: a3
+        weight: 2
+        text: >-
+          Das Militär unterstand dem Kaiser und nicht der parlamentarischen
+          Kontrolle - der Militärhaushalt war dem Reichstag weitgehend entzogen.
+      - id: a4
+        weight: 2
+        text: >-
+          Der Fall des „Hauptmanns von Köpenick“ 1906 zeigte, dass allein die
+          Uniform genügte, um Gehorsam zu erzeugen.
+      - id: a5
+        weight: 2
+        text: >-
+          Auch Schule und Vereinswesen vermittelten militärische Ordnungsvorstellungen.
+    core_statement: >-
+      Militarismus meint nicht nur eine starke Armee, sondern dass militärisches
+      Denken zum Maßstab des zivilen Lebens wurde.
+    misconceptions:
+      - id: fk_militarismus_krieg
+        text: "Militarismus bedeutet, dass ein Land viele Kriege führt."
+        correction: >-
+          Gemeint ist der Vorrang militärischer Werte und des Militärs in
+          Gesellschaft und Politik - unabhängig davon, ob gerade Krieg ist.
+
+  - id: f-05-004
+    topic: kap-05-03
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum Frauen im Kaiserreich um Bildung und politische Rechte
+      kämpfen mussten und welche Wege sie dabei gingen.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Rechtlich waren Frauen benachteiligt: kein Wahlrecht, bis 1908 meist
+          kein Zutritt zu politischen Vereinen, nach dem BGB von 1900 entschied
+          in der Ehe der Mann.
+      - id: a2
+        weight: 2
+        text: >-
+          Universitäten öffneten sich erst spät - Baden 1900, Preußen 1908.
+      - id: a3
+        weight: 3
+        text: >-
+          Die bürgerliche Frauenbewegung (Louise Otto-Peters, ADF 1865) forderte
+          vor allem Bildung, Berufszugang und später das Wahlrecht.
+      - id: a4
+        weight: 3
+        text: >-
+          Die proletarische Frauenbewegung (Clara Zetkin) verband die Frauenfrage
+          mit der Arbeiterbewegung und forderte Arbeiterinnenschutz.
+      - id: a5
+        weight: 2
+        text: >-
+          Beide Richtungen arbeiteten kaum zusammen, weil sie unterschiedliche
+          Klassen und Ziele vertraten.
+      - id: a6
+        weight: 2
+        text: >-
+          Das Frauenwahlrecht kam erst 1918/19, also nach dem Ende des Kaiserreichs.
+    core_statement: >-
+      Frauen waren nicht nur faktisch, sondern gesetzlich ausgeschlossen -
+      und die Bewegung war entlang der Klassengrenze gespalten.
+    misconceptions:
+      - id: fk_frauenbewegung_einheitlich
+        text: "Die Frauenbewegung war eine einheitliche Bewegung."
+        correction: >-
+          Bürgerliche und proletarische Frauenbewegung verfolgten getrennte
+          Ziele und arbeiteten kaum zusammen.
+      - id: fk_wahlrecht_1900
+        text: "Frauen durften im Kaiserreich schon wählen."
+        correction: >-
+          Das Frauenwahlrecht wurde erst 1918 eingeführt, erstmals angewandt
+          bei der Wahl zur Weimarer Nationalversammlung 1919.
+
+# ---------------------------------------------------------------------------
+# AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)
+# ---------------------------------------------------------------------------
+
+  - id: f-05-005
+    topic: kap-05-01
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, ob die Reichsgründung von 1871 die Ziele der Revolution von
+      1848/49 erfüllt hat.
+    required_elements:
+      - id: e_ziele
+        weight: 3
+        text: >-
+          Die Ziele von 1848/49 werden benannt: nationale Einheit UND
+          bürgerliche Freiheitsrechte, Verfassung, Volkssouveränität.
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für „erfüllt“ - etwa: der Nationalstaat entstand, es gab eine
+          Verfassung, einen Reichstag und ein allgemeines Männerwahlrecht.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument für „nicht erfüllt“ - etwa: keine parlamentarisch verantwortliche
+          Regierung, Vorherrschaft Preußens und des Militärs, Verfolgung von
+          Katholiken, Sozialdemokraten und Minderheiten.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes Urteil wird formuliert UND begründet - gleich welches."
+      - id: e_beleg
+        weight: 2
+        text: >-
+          Mindestens ein konkreter Beleg (Paulskirche, Verfassung 1871,
+          Sozialistengesetz, Dreiklassenwahlrecht).
+    grading_note: >-
+      Auch die differenzierte Antwort „Einheit ja, Freiheit nein“ ist vollwertig.
+      Bewertet werden Vergleich, Belege und Begründung, nie die Schlussfolgerung.
+
+  - id: f-05-006
+    topic: kap-05-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      War das Kaiserreich für die Menschen, die darin lebten, eher eine Zeit
+      des Fortschritts oder der Unfreiheit? Nimm begründet Stellung.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für Fortschritt - etwa: Sozialversicherungen, wirtschaftlicher
+          Aufschwung, Wissenschaft und Technik, wachsende Städte, Bildungschancen,
+          allgemeines Männerwahlrecht.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument für Unfreiheit - etwa: Sozialistengesetz, Kulturkampf,
+          Germanisierungspolitik, Ausschluss der Frauen, Militarismus,
+          machtloses Parlament.
+      - id: e_gruppen
+        weight: 2
+        text: >-
+          Es wird nach Gruppen unterschieden - die Erfahrung eines Fabrikarbeiters,
+          einer Frau, eines polnischsprachigen Bewohners und eines Bürgerlichen
+          war sehr verschieden.
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes, begründetes Urteil wird formuliert."
+      - id: e_beleg
+        weight: 2
+        text: "Mindestens ein konkreter Beleg stützt die Argumentation."
+    grading_note: >-
+      Kein vorgegebenes Ergebnis. Die Antwort „kommt darauf an, für wen“ ist
+      besonders stark, wenn sie mit Beispielen belegt wird.
+
+# ---------------------------------------------------------------------------
+# Sprechkarten
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-05-001
+    topic: kap-05-01
+    afb: II
+    prompt: >-
+      Erzähle zusammenhängend, wie aus vielen deutschen Einzelstaaten
+      innerhalb von sieben Jahren ein Kaiserreich wurde.
+    target_seconds: 150
+    skeleton:
+      - "1864 Dänemark: gemeinsamer Krieg mit Österreich"
+      - "1866 Königgrätz: Österreich ausgeschlossen, kleindeutsche Lösung"
+      - "1867 Norddeutscher Bund"
+      - "1870 Emser Depesche, Krieg gegen Frankreich"
+      - "1870 Novemberverträge, Bayern mit Reservatrechten"
+      - "18. Januar 1871 Versailles"
+    evaluation_focus: [vollstaendigkeit, chronologische_ordnung, zusammenhang, fachbegriffe]
+
+  - id: sp-05-002
+    topic: kap-05-02
+    afb: II
+    longitudinal: [bayern]
+    prompt: >-
+      Erkläre in zwei Minuten, welche Sonderrechte Bayern im Kaiserreich behielt
+      und warum es sie bekam.
+    target_seconds: 120
+    skeleton:
+      - "Ausgangslage: souveränes Königreich, Bündnispflicht seit 1866"
+      - "Novemberverträge 1870"
+      - "Reservatrechte: Post, Eisenbahn, Bier- und Branntweinsteuer, eigene Armee im Frieden"
+      - "Kaiserbrief Ludwigs II."
+      - "Warum: Bismarck brauchte die freiwillige Zustimmung des größten Südstaates"
+    evaluation_focus: [vollstaendigkeit, zusammenhang, fachbegriffe]
+
+speech_recognition_hints:
+  difficult_terms:
+    - Emser Depesche
+    - Königgrätz
+    - Sedan
+    - Norddeutscher Bund
+    - Novemberverträge
+    - Reservatrechte
+    - Kaiserbrief
+    - kleindeutsche Lösung
+    - Bundesrat
+    - Sperrminorität
+    - Kulturkampf
+    - Kanzelparagraph
+    - Zentrumspartei
+    - Dreiklassenwahlrecht
+    - Louise Otto-Peters
+    - Clara Zetkin
+    - Germanisierungspolitik

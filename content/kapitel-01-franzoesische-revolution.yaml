@@ -1,0 +1,552 @@
+# Fragenkatalog - Kapitel 1: Die Französische Revolution und Europa
+# Geschichte 8. Klasse, Gymnasium Bayern
+#
+# Konvention: Strukturschlüssel englisch (sauberes Jackson-/SnakeYAML-Mapping),
+# Fachbegriffe und Inhalte deutsch.
+#
+# afb: I = Reproduktion, II = Reorganisation/Zusammenhang, III = Reflexion/Urteil
+# weight: Gewicht des Aspekts bei der Punktberechnung (1 = Randaspekt, 3 = Kern)
+# Die Punktzahl berechnet der Code, nicht das LLM.
+
+chapter:
+  id: kap-01
+  title: Die Französische Revolution und Europa
+  order: 1
+
+topics:
+  - id: kap-01-01
+    title: "Aufbruch in die Moderne: Die Krise des Ancien Régime"
+  - id: kap-01-02
+    title: "Die Revolution beginnt: Von den Generalständen zum Sturm auf die Bastille"
+  - id: kap-01-03
+    title: "Schreckensherrschaft und Ende: Jakobinerdiktatur und Aufstieg Napoleons"
+  - id: kap-01-04
+    title: "Napoleon ordnet Europa neu: Die deutschen Staaten und das Ende des Alten Reiches"
+
+# ---------------------------------------------------------------------------
+# AFB I - Faktenkarten
+# ---------------------------------------------------------------------------
+
+cards:
+  - id: c-01-001
+    topic: kap-01-01
+    afb: I
+    front: "Was bedeutet 'Ancien Régime'?"
+    back: >-
+      Wörtlich 'alte Ordnung'. Bezeichnung für das politische und
+      gesellschaftliche System Frankreichs vor 1789: absolute Monarchie
+      und Ständegesellschaft mit Privilegien für Adel und Klerus.
+    tags: [begriff]
+
+  - id: c-01-002
+    topic: kap-01-01
+    afb: I
+    front: "Wie war die französische Ständegesellschaft aufgebaut?"
+    back: >-
+      1. Stand: Klerus (rund 0,5 % der Bevölkerung).
+      2. Stand: Adel (rund 1,5 %).
+      3. Stand: alle Übrigen (rund 98 %) - vom Bauern bis zum reichen Kaufmann.
+      Die ersten beiden Stände waren weitgehend von der Steuer befreit.
+    tags: [struktur]
+
+  - id: c-01-003
+    topic: kap-01-01
+    afb: I
+    front: "Nenne drei Denker der Aufklärung und ihre Kernidee."
+    back: >-
+      Montesquieu: Gewaltenteilung in Legislative, Exekutive, Judikative.
+      Rousseau: Volkssouveränität - die Macht geht vom Volk aus.
+      Voltaire: Religionsfreiheit und Kritik an kirchlicher Bevormundung.
+    tags: [personen]
+
+  - id: c-01-004
+    topic: kap-01-02
+    afb: I
+    front: "Wann traten die Generalstände zusammen - und wann davor zuletzt?"
+    back: >-
+      5. Mai 1789 in Versailles. Davor zuletzt 1614, also 175 Jahre zuvor.
+    tags: [datum]
+
+  - id: c-01-005
+    topic: kap-01-02
+    afb: I
+    front: "Was war der Ballhausschwur?"
+    back: >-
+      20. Juni 1789: Die Abgeordneten der neu ausgerufenen Nationalversammlung
+      schwören im Ballhaus von Versailles, nicht auseinanderzugehen, bis
+      Frankreich eine Verfassung hat.
+    tags: [ereignis]
+
+  - id: c-01-006
+    topic: kap-01-02
+    afb: I
+    front: "Was geschah am 4. und am 26. August 1789?"
+    back: >-
+      4. August: Aufhebung der Feudalrechte und Standesprivilegien.
+      26. August: Erklärung der Menschen- und Bürgerrechte
+      (Freiheit, Gleichheit vor dem Gesetz, Eigentum, Volkssouveränität).
+    tags: [datum]
+
+  - id: c-01-007
+    topic: kap-01-03
+    afb: I
+    front: "Nenne die drei Staatsformen Frankreichs 1789-1804 mit Jahreszahl."
+    back: >-
+      Bis 1792: konstitutionelle Monarchie (Verfassung von 1791).
+      Ab 21. September 1792: Republik.
+      Ab 2. Dezember 1804: Kaiserreich unter Napoleon.
+    tags: [struktur]
+
+  - id: c-01-008
+    topic: kap-01-03
+    afb: I
+    front: "Was war der 18. Brumaire?"
+    back: >-
+      9./10. November 1799: Staatsstreich Napoleons gegen das Direktorium.
+      Ende der Revolutionszeit, Beginn seiner Alleinherrschaft.
+    tags: [ereignis]
+
+  - id: c-01-009
+    topic: kap-01-04
+    afb: I
+    front: "Was regelte der Reichsdeputationshauptschluss 1803?"
+    back: >-
+      Neuordnung der deutschen Staaten unter französischem Druck.
+      Säkularisation: geistliche Herrschaften werden weltlichen Staaten zugeschlagen.
+      Mediatisierung: kleine Reichsstände verlieren ihre Selbstständigkeit.
+      Große Mittelstaaten wie Bayern gewinnen erheblich an Gebiet.
+    longitudinal: [bayern]
+    tags: [begriff]
+
+  - id: c-01-010
+    topic: kap-01-04
+    afb: I
+    front: "Wann endete das Heilige Römische Reich - und wodurch?"
+    back: >-
+      6. August 1806: Kaiser Franz II. legt die Reichskrone nieder,
+      nachdem sich 16 Fürsten im Rheinbund unter Napoleons Schutz gestellt hatten.
+    tags: [datum]
+
+  - id: c-01-011
+    topic: kap-01-04
+    afb: I
+    front: "Seit wann ist Bayern Königreich, und wer war der erste König?"
+    back: >-
+      Seit 1. Januar 1806. Erster König: Max I. Joseph.
+      Die Rangerhöhung war Napoleons Gegenleistung für die bayerische Bündnistreue.
+    longitudinal: [bayern]
+    tags: [datum]
+
+# ---------------------------------------------------------------------------
+# Sortier- und Zuordnungsaufgaben
+# ---------------------------------------------------------------------------
+
+sequence_tasks:
+  - id: s-01-001
+    topic: kap-01-02
+    afb: I
+    prompt: "Bringe die Ereignisse des Jahres 1789 in die richtige Reihenfolge."
+    items:
+      - "Zusammentritt der Generalstände (5. Mai)"
+      - "Ausrufung der Nationalversammlung (17. Juni)"
+      - "Ballhausschwur (20. Juni)"
+      - "Sturm auf die Bastille (14. Juli)"
+      - "Aufhebung der Feudalrechte (4. August)"
+      - "Erklärung der Menschen- und Bürgerrechte (26. August)"
+    note: >-
+      Zielt gezielt auf das häufigste Fehlkonzept: Die Bastille war nicht
+      der Anfang, sondern eine Reaktion auf bereits laufende Ereignisse.
+
+  - id: s-01-002
+    topic: kap-01-03
+    afb: I
+    prompt: "Ordne chronologisch: der Weg von der Monarchie zum Kaiserreich."
+    items:
+      - "Flucht nach Varennes (Juni 1791)"
+      - "Sturm auf die Tuilerien, Ende der Monarchie (10. August 1792)"
+      - "Ausrufung der Republik (21. September 1792)"
+      - "Hinrichtung Ludwigs XVI. (21. Januar 1793)"
+      - "Sturz Robespierres (27. Juli 1794)"
+      - "Staatsstreich Napoleons (9. November 1799)"
+      - "Kaiserkrönung Napoleons (2. Dezember 1804)"
+
+matching_tasks:
+  - id: m-01-001
+    topic: kap-01-01
+    afb: II
+    prompt: "Ordne jeder Ursache ihre Folge zu."
+    pairs:
+      - left: "Kriege und aufwendige Hofhaltung"
+        right: "Staatsverschuldung, drohender Staatsbankrott"
+      - left: "Steuerprivilegien für Adel und Klerus"
+        right: "Steuerlast liegt fast ausschließlich beim Dritten Stand"
+      - left: "Missernte 1788"
+        right: "Stark steigende Brotpreise, Hunger in den Städten"
+      - left: "Schriften der Aufklärung"
+        right: "Sprache und Begründung für die Kritik am bestehenden System"
+      - left: "Widerstand der Notabelnversammlung 1787"
+        right: "Scheitern der Steuerreform, Einberufung der Generalstände"
+
+# ---------------------------------------------------------------------------
+# AFB II - Freitext mit Erwartungshorizont
+# ---------------------------------------------------------------------------
+
+free_text_tasks:
+
+  - id: f-01-001
+    topic: kap-01-01
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Krise Frankreichs im Jahr 1789 mehr war
+      als nur eine Finanzkrise.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 2
+        text: >-
+          Der Staat war hoch verschuldet - durch Kriege (besonders die
+          Unterstützung der amerikanischen Unabhängigkeit) und die Hofhaltung.
+      - id: a2
+        weight: 3
+        text: >-
+          Die Steuerlast traf fast ausschließlich den Dritten Stand, während
+          Adel und Klerus als die Wohlhabendsten weitgehend befreit waren.
+      - id: a3
+        weight: 3
+        text: >-
+          Reformversuche scheiterten am Widerstand der privilegierten Stände -
+          die Finanzkrise war also ohne Antasten der Ständeordnung nicht lösbar.
+      - id: a4
+        weight: 2
+        text: >-
+          Die Missernte von 1788 trieb die Brotpreise hoch und verschärfte
+          die Not akut.
+      - id: a5
+        weight: 2
+        text: >-
+          Die Aufklärung lieferte Begriffe und Begründungen, um die bestehende
+          Ordnung grundsätzlich infrage zu stellen (Volkssouveränität, Gleichheit).
+    core_statement: >-
+      Aus der Finanzkrise wurde eine Systemkrise, weil sich das Geldproblem
+      nur durch die Abschaffung der Privilegien lösen ließ.
+    misconceptions:
+      - id: fk_hunger_allein
+        text: "Die Menschen hungerten, deshalb kam die Revolution."
+        correction: >-
+          Hungerkrisen hatte es auch früher gegeben, ohne dass die Staatsordnung
+          zusammenbrach. Entscheidend war das Zusammentreffen von Not,
+          blockierter Reform und neuen politischen Ideen.
+      - id: fk_ludwig_tyrann
+        text: "Ludwig XVI. war ein brutaler Gewaltherrscher."
+        correction: >-
+          Er war eher reformwillig, aber schwach und unentschlossen. Blockiert
+          wurden die Reformen vor allem von Adel und Klerus.
+      - id: fk_ludwig_verwechslung
+        text: "Verwechslung von Ludwig XIV. (Sonnenkönig) und Ludwig XVI."
+        correction: >-
+          Ludwig XIV. starb 1715. Auf dem Thron war 1789 Ludwig XVI., seit 1774.
+
+  - id: f-01-002
+    topic: kap-01-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum die Einberufung der Generalstände 1789 in einen
+      offenen Konflikt mündete.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 1
+        text: >-
+          Anlass der Einberufung war der drohende Staatsbankrott; der König
+          brauchte die Zustimmung zu neuen Steuern.
+      - id: a2
+        weight: 3
+        text: >-
+          Der Dritte Stand vertrat rund 98 Prozent der Bevölkerung, hätte bei
+          Abstimmung nach Ständen aber nur eine von drei Stimmen gehabt.
+      - id: a3
+        weight: 3
+        text: >-
+          Der eigentliche Streitpunkt war das Abstimmungsverfahren:
+          nach Ständen oder nach Köpfen.
+      - id: a4
+        weight: 3
+        text: >-
+          Am 17. Juni erklärte sich der Dritte Stand einseitig zur
+          Nationalversammlung und beanspruchte damit, die ganze Nation zu vertreten.
+      - id: a5
+        weight: 2
+        text: >-
+          Im Ballhausschwur vom 20. Juni verpflichteten sich die Abgeordneten
+          auf eine Verfassung - ein bewusster Bruch mit der alten Ordnung.
+    core_statement: >-
+      Aus einer Steuerberatung wurde ein Verfassungskonflikt, weil der Dritte
+      Stand die Vertretung der Nation für sich beanspruchte.
+    misconceptions:
+      - id: fk_bastille_reihenfolge
+        text: "Der Sturm auf die Bastille löste die Revolution aus."
+        correction: >-
+          Die Bastille fiel am 14. Juli - da hatte sich die Nationalversammlung
+          bereits konstituiert und den Ballhausschwur geleistet.
+      - id: fk_koenig_sofort_abgesetzt
+        text: "Der König wurde 1789 abgesetzt."
+        correction: >-
+          Ludwig XVI. blieb bis August 1792 im Amt, zunächst als konstitutioneller
+          Monarch. Hingerichtet wurde er im Januar 1793.
+      - id: fk_generalstaende_regelmaessig
+        text: "Die Generalstände tagten regelmäßig."
+        correction: >-
+          Sie waren seit 1614 nicht mehr einberufen worden - 175 Jahre lang.
+
+  - id: f-01-003
+    topic: kap-01-02
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Bei der Erstürmung der Bastille wurden nur sieben Gefangene befreit.
+      Erkläre, warum der 14. Juli 1789 trotzdem als Schlüsseldatum gilt.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Die Bastille galt als Sinnbild königlicher Willkür - Menschen konnten
+          dort ohne Gerichtsverfahren auf Befehl des Königs eingesperrt werden.
+      - id: a2
+        weight: 2
+        text: >-
+          Der praktische Anlass war die Suche nach Waffen und Pulver, nachdem
+          der König Truppen bei Paris zusammengezogen hatte.
+      - id: a3
+        weight: 3
+        text: >-
+          Erstmals griff das Pariser Volk bewaffnet ein - die Revolution war
+          nicht länger allein eine Angelegenheit der Abgeordneten in Versailles.
+      - id: a4
+        weight: 2
+        text: >-
+          Der König musste nachgeben und die Truppen abziehen; er verlor die
+          Kontrolle über die Hauptstadt.
+      - id: a5
+        weight: 1
+        text: >-
+          Der 14. Juli ist bis heute französischer Nationalfeiertag.
+    core_statement: >-
+      Die Bedeutung liegt nicht im militärischen Erfolg, sondern in der
+      symbolischen und politischen Wirkung.
+    misconceptions:
+      - id: fk_bastille_gefaengnis_voll
+        text: "In der Bastille saßen Hunderte politische Gefangene."
+        correction: >-
+          Es waren sieben Gefangene, keiner davon aus politischen Gründen
+          prominent. Die Wirkung war symbolisch, nicht zahlenmäßig.
+
+  - id: f-01-004
+    topic: kap-01-04
+    afb: II
+    mode: aspektbasiert
+    longitudinal: [bayern]
+    question: >-
+      Erkläre, warum Bayern zu den Gewinnern der napoleonischen Neuordnung
+      Europas zählte.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Durch Säkularisation und Mediatisierung im Reichsdeputationshauptschluss
+          1803 gewann Bayern erhebliche Gebiete geistlicher Herrschaften und
+          Reichsstädte.
+      - id: a2
+        weight: 3
+        text: >-
+          1806 wurde Bayern zum Königreich erhoben - eine deutliche Rangerhöhung
+          gegenüber dem bisherigen Kurfürstentum.
+      - id: a3
+        weight: 2
+        text: >-
+          Mit dem Ende des Alten Reiches 1806 entfiel die kaiserliche Oberhoheit;
+          Bayern war nun ein souveräner Staat.
+      - id: a4
+        weight: 2
+        text: >-
+          Der Preis war das Bündnis mit Frankreich: Bayern musste Soldaten
+          stellen, unter anderem für den verlustreichen Russlandfeldzug 1812.
+      - id: a5
+        weight: 3
+        text: >-
+          Der rechtzeitige Seitenwechsel im Vertrag von Ried (Oktober 1813)
+          sicherte Bayern seine Gewinne auch nach Napoleons Niederlage.
+      - id: a6
+        weight: 2
+        text: >-
+          Montgelas nutzte die Lage für innere Reformen: einheitliche Verwaltung,
+          Aufhebung der Steuerprivilegien, Schulpflicht, Religionsfreiheit.
+    core_statement: >-
+      Bayern gewann Gebiet, Rang und Souveränität - und sicherte das Erreichte
+      durch geschicktes Taktieren am Ende der napoleonischen Zeit.
+    misconceptions:
+      - id: fk_bayern_immer_gegen_napoleon
+        text: "Bayern kämpfte gegen Napoleon."
+        correction: >-
+          Bayern war bis 1813 Napoleons Verbündeter und verdankte ihm den
+          Königstitel. Erst kurz vor der Völkerschlacht bei Leipzig wechselte
+          es die Seite.
+      - id: fk_saekularisation_kirchenverbot
+        text: "Säkularisation bedeutete, dass die Kirche verboten wurde."
+        correction: >-
+          Säkularisation meint die Überführung kirchlichen Besitzes und
+          kirchlicher Herrschaftsgebiete in weltliche Hand - nicht die
+          Abschaffung der Religion.
+
+# ---------------------------------------------------------------------------
+# AFB III - Urteilsaufgaben
+# Wichtig: Es gibt KEINE vorgegebene richtige Position. Bewertet wird,
+# ob die Argumentation vollständig und belegt ist.
+# ---------------------------------------------------------------------------
+
+  - id: f-01-005
+    topic: kap-01-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      Beurteile, ob die Schreckensherrschaft der Jakobiner eine Fortsetzung
+      oder ein Verrat der Ideale von 1789 war.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Mindestens ein belegtes Argument für 'Fortsetzung' - etwa: die Republik
+          war von innen und außen bedroht (Krieg, Aufstände), die Maßnahmen
+          wurden als Notwehr zur Rettung der Revolution begründet; soziale
+          Maßnahmen wie Höchstpreise sollten die Gleichheit verwirklichen.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Mindestens ein belegtes Argument für 'Verrat' - etwa: Hinrichtungen
+          ohne faires Verfahren widersprachen der Erklärung der Menschen- und
+          Bürgerrechte; die Freiheitsrechte wurden ausgesetzt; am Ende traf
+          der Terror die eigenen Anhänger.
+      - id: e_beleg
+        weight: 2
+        text: >-
+          Mindestens ein konkreter Beleg wird genannt (z. B. Wohlfahrtsausschuss,
+          Guillotine, Robespierre, Aussetzung der Verfassung von 1793,
+          Erklärung der Menschen- und Bürgerrechte).
+      - id: e_urteil
+        weight: 3
+        text: >-
+          Ein eigenes Urteil wird formuliert UND begründet - gleich welches.
+      - id: e_abwaegung
+        weight: 2
+        text: >-
+          Die Gegenposition wird erkennbar berücksichtigt, nicht nur die
+          eigene Seite dargestellt.
+    grading_note: >-
+      Beide Positionen sind vertretbar. Punkte gibt es für Struktur, Belege
+      und Begründung - niemals für eine bestimmte Schlussfolgerung.
+      Eine gut begründete Gegenposition erhält die volle Punktzahl.
+
+  - id: f-01-006
+    topic: kap-01-03
+    afb: III
+    mode: argumentativ
+    question: >-
+      Napoleon wird oft als 'Vollender' und zugleich als 'Totengräber' der
+      Revolution bezeichnet. Nimm dazu begründet Stellung.
+    required_elements:
+      - id: e_pro
+        weight: 3
+        text: >-
+          Argument für 'Vollender' - etwa: der Code civil sicherte Rechtsgleichheit
+          und Eigentum; Ende der Feudalordnung auch in eroberten Gebieten;
+          Aufstieg nach Leistung statt nach Geburt.
+      - id: e_contra
+        weight: 3
+        text: >-
+          Argument für 'Totengräber' - etwa: Alleinherrschaft und Kaiserkrönung
+          1804 widersprachen der Volkssouveränität; Pressezensur und Geheimpolizei;
+          Kriege forderten enorme Opfer.
+      - id: e_beleg
+        weight: 2
+        text: >-
+          Mindestens ein konkreter Beleg (Code civil, 18. Brumaire,
+          Kaiserkrönung 1804, Zensur, Russlandfeldzug).
+      - id: e_urteil
+        weight: 3
+        text: "Ein eigenes, begründetes Urteil wird formuliert."
+    grading_note: >-
+      Kein vorgegebenes Ergebnis. Auch ein differenziertes 'beides zugleich'
+      ist eine vollwertige Antwort, sofern es begründet wird.
+
+# ---------------------------------------------------------------------------
+# Sprechkarten - für den mündlichen Modus (Speech-to-Text)
+# Stichpunktgerüst statt Volltext: trainiert zusammenhängendes Erzählen.
+# ---------------------------------------------------------------------------
+
+speaking_tasks:
+  - id: sp-01-001
+    topic: kap-01-02
+    afb: II
+    prompt: >-
+      Erzähle zusammenhängend, wie aus der Einberufung der Generalstände
+      binnen drei Monaten eine Revolution wurde.
+    target_seconds: 120
+    skeleton:
+      - "Anlass: Staatsbankrott, Einberufung nach 175 Jahren"
+      - "Konflikt: Abstimmung nach Ständen oder nach Köpfen"
+      - "17. Juni: Nationalversammlung"
+      - "20. Juni: Ballhausschwur"
+      - "14. Juli: Sturm auf die Bastille"
+      - "4. und 26. August: Privilegien fallen, Menschenrechte"
+    evaluation_focus:
+      - vollstaendigkeit
+      - chronologische_ordnung
+      - zusammenhang   # Werden Kausalverbindungen hergestellt oder nur Stichworte aneinandergereiht?
+      - fachbegriffe
+
+  - id: sp-01-002
+    topic: kap-01-04
+    afb: II
+    longitudinal: [bayern]
+    prompt: >-
+      Stell dir vor, du erklärst einem Mitschüler in zwei Minuten, wie Bayern
+      zum Königreich wurde.
+    target_seconds: 120
+    skeleton:
+      - "Ausgangslage: Kurfürstentum im Heiligen Römischen Reich"
+      - "Bündnis mit Napoleon"
+      - "1803: Reichsdeputationshauptschluss, Gebietsgewinne"
+      - "1806: Königreich, Rheinbund, Ende des Alten Reiches"
+      - "Montgelas: Reformen im Inneren"
+      - "1813: Seitenwechsel sichert das Erreichte"
+    evaluation_focus:
+      - vollstaendigkeit
+      - zusammenhang
+      - fachbegriffe
+
+# ---------------------------------------------------------------------------
+# Hinweis zur Spracherkennung
+# ---------------------------------------------------------------------------
+
+speech_recognition_hints:
+  # Diese Liste geht in den Bewertungs-Prompt, damit phonetische Verstümmelungen
+  # nicht als inhaltlicher Fehler gewertet werden.
+  difficult_terms:
+    - Ancien Régime
+    - Generalstände
+    - Ballhausschwur
+    - Bastille
+    - Jakobiner
+    - Robespierre
+    - Wohlfahrtsausschuss
+    - Thermidor
+    - Brumaire
+    - Code civil
+    - Reichsdeputationshauptschluss
+    - Säkularisation
+    - Mediatisierung
+    - Montgelas
+    - Rheinbund
