@@ -6,6 +6,88 @@
 lessons:
 
   # -------------------------------------------------------------------------
+  - id: l-02-00
+    topic: kap-02-00
+    title: "Die Befreiungskriege und die Nationalidee"
+    guiding_question: >-
+      Wie brachte Napoleon selbst die Idee zum Entstehen, die am Ende
+      seine Herrschaft in Deutschland beendete?
+    estimated_seconds: 300
+    follow_up_tasks: [f-02-007, q-02-001, q-02-002, m-02-002]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S16-21", label: "Mitschrift S. 16–21"}
+    segments:
+
+      - id: s1
+        heading: "Vorbilder aus Spanien und Tirol"
+        teaches: ["f-02-007:a1"]
+        text: >-
+          Ab 1808 zeigte sich, dass Napoleon nicht unbesiegbar war. In
+          Spanien und Portugal führte die Bevölkerung einen zermürbenden
+          Kleinkrieg gegen die französische Besatzung. Dafür entstand ein
+          neues Wort: Guerilla. In Tirol erhoben sich 1809 Bauern unter der
+          Führung von Andreas Hofer gegen die bayerische und französische
+          Herrschaft. Hofer wurde später als Nationalheld verehrt.
+          Tatsächlich war sein Aufstand vor allem katholisch und konservativ
+          geprägt und richtete sich auch gegen bayerische Reformen. Zum
+          Freiheitshelden wurde er erst durch die Erinnerung späterer
+          Jahrzehnte gemacht. Trotzdem zeigten diese Beispiele etwas
+          Wichtiges. Reguläre Armeen waren nicht die einzige Möglichkeit,
+          Napoleon entgegenzutreten. Auch einfache Menschen konnten
+          Widerstand leisten.
+
+      - id: s2
+        heading: "Der Ruf zu den Waffen"
+        teaches: ["f-02-007:a2"]
+        text: >-
+          Der entscheidende Rückschlag für Napoleon kam 1812 in Russland.
+          Rund sechshunderttausend Soldaten zogen mit ihm nach Moskau.
+          Zurück kamen nur etwa dreißigtausend. Nicht Schlachten vernichteten
+          die Armee, sondern Kälte, Hunger, Krankheit und die Taktik der
+          verbrannten Erde. Napoleons Ruf der Unbesiegbarkeit war zerstört.
+          In Preußen erzwangen Freiwilligenverbände, sogenannte Freikorps,
+          dass der König endlich zum Krieg gegen Napoleon aufrief. Friedrich
+          Wilhelm der Dritte richtete 1813 den Aufruf An mein Volk an die
+          Bevölkerung. Der Kampf gegen Napoleon wurde nun als Heiliger Krieg
+          bezeichnet. Das zeigt, wie religiös aufgeladen der neue
+          Nationalismus war, das Vaterland trat an die Stelle Gottes. Zum
+          ersten Mal kämpften viele Deutsche nicht für ihren Fürsten,
+          sondern für die Idee eines gemeinsamen Vaterlands.
+
+      - id: s3
+        heading: "Die Völkerschlacht bei Leipzig"
+        teaches: []
+        text: >-
+          Gegen Napoleon verbündeten sich nun Russland, Österreich, England
+          und Schweden. Ab Oktober 1813 schloss sich auch Bayern dieser
+          Allianz an und wechselte damit die Seite. Vom sechzehnten bis zum
+          neunzehnten Oktober 1813 kam es bei Leipzig zur größten Schlacht,
+          die Europa bis dahin gesehen hatte, der Völkerschlacht. Sie endete
+          mit einer vernichtenden Niederlage für Napoleon. Am sechsten April
+          1814 musste er abdanken. Erst rund sieben Wochen später, am
+          dreißigsten Mai 1814, wurde der Pariser Frieden geschlossen. Diese
+          beiden Daten werden oft verwechselt, sie bezeichnen aber zwei
+          verschiedene Ereignisse. Mit der Völkerschlacht war die
+          militärische Vorherrschaft Napoleons in Deutschland endgültig
+          gebrochen.
+
+      - id: s4
+        heading: "Ein Versprechen, das nicht gehalten wurde"
+        teaches: ["f-02-007:a3"]
+        text: >-
+          Der Kampf gegen Napoleon war eine Erfahrung, die Spuren
+          hinterließ. Deutsche kämpften erstmals nicht nur für ihren
+          Fürsten, sondern für die Idee eines eigenen, freien Vaterlands.
+          Manche Fürsten hatten während des Krieges Verfassungen und
+          Freiheiten in Aussicht gestellt, um möglichst viele Freiwillige zu
+          gewinnen. Nach dem Sieg über Napoleon änderte sich der Ton.
+          Dieselben Fürsten stellten ihre alte Macht wieder her. Von den
+          versprochenen Verfassungen war plötzlich keine Rede mehr. Für
+          viele, die mitgekämpft hatten, war das eine bittere Erfahrung. Sie
+          hatten für Freiheit und Einheit gekämpft und bekamen am Ende weder
+          das eine noch das andere. Genau aus dieser Enttäuschung entstand
+          der Protest, der wenige Jahre später zum Wartburgfest führte.
+
+  # -------------------------------------------------------------------------
   - id: l-02-01
     topic: kap-02-01
     title: "Die Ordnung der Fürsten"
@@ -99,6 +181,7 @@ lessons:
       fünfzehn Jahren eine politische Massenbewegung?
     estimated_seconds: 250
     follow_up_tasks: [f-02-002, c-02-004, c-02-005, c-02-006, c-02-007]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S16-21", label: "Mitschrift S. 16–21"}
     segments:
 
       - id: s1
@@ -182,7 +265,8 @@ lessons:
       Ein Jahr lang tagte das erste frei gewählte deutsche Parlament -
       und setzte am Ende nichts durch. Warum?
     estimated_seconds: 290
-    follow_up_tasks: [f-02-003, f-02-004, f-02-005, c-02-008, c-02-009, c-02-010, c-02-011]
+    follow_up_tasks: [f-02-003, f-02-004, f-02-005, q-02-003, q-02-004, q-02-005, c-02-008, c-02-009, c-02-010, c-02-011]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S16-21", label: "Mitschrift S. 16–21"}
     segments:
 
       - id: s1
@@ -194,10 +278,13 @@ lessons:
           unerfüllt, dazu kamen Zensur und Verfolgung. Die andere war sozial.
           In den 1840er Jahren litten viele Menschen bittere Not. Man nennt
           diese Massenarmut Pauperismus. Handwerker verloren ihre Existenz an
-          die beginnende Fabrikproduktion. 1846 und 1847 kamen Missernten dazu,
-          besonders bei Kartoffeln. Die Preise für Brot stiegen stark. Es gab
-          Hungerunruhen. Beide Entwicklungen für sich hätten vielleicht nicht
-          gereicht. Zusammen ergaben sie eine Lage, in der ein Funke genügte.
+          die beginnende Fabrikproduktion. Schon 1844 hatten sich schlesische
+          Weber gegen ihre Hungerlöhne aufgelehnt. Der Aufstand wurde militärisch
+          niedergeschlagen, machte die soziale Not aber europaweit bekannt.
+          1846 und 1847 kamen Missernten dazu, besonders bei Kartoffeln. Die
+          Preise für Brot stiegen stark. Es gab Hungerunruhen. Beide
+          Entwicklungen für sich hätten vielleicht nicht gereicht. Zusammen
+          ergaben sie eine Lage, in der ein Funke genügte.
 
       - id: s2
         heading: "Der Funke aus Paris"
@@ -214,6 +301,22 @@ lessons:
           sagten Pressefreiheit, Versammlungsfreiheit und Verfassungen zu.
 
       - id: s3
+        heading: "Das Vorparlament bereitet die Wahl vor"
+        teaches: []
+        text: >-
+          Bevor die Nationalversammlung überhaupt zusammentreten konnte,
+          musste jemand die Wahl dazu organisieren. Dafür traf sich Ende März
+          1848 in Frankfurt das sogenannte Vorparlament. Es tagte vom
+          einunddreißigsten März bis zum dritten April. Das Vorparlament war
+          selbst nicht gewählt. Es setzte sich aus Abgeordneten der
+          Einzelstaaten und angesehenen Bürgern zusammen, eine Art
+          Übergangsgremium. Seine Aufgabe war es, die Regeln für die Wahl
+          einer verfassunggebenden Nationalversammlung festzulegen. Es
+          beschloss, dass grundsätzlich jeder erwachsene, selbstständige Mann
+          wählen durfte. Damit war der Weg frei für die erste freie, wenn
+          auch noch nicht ganz gleiche Wahl auf deutschem Boden.
+
+      - id: s4
         heading: "Die Paulskirche"
         teaches: []
         text: >-
@@ -221,14 +324,17 @@ lessons:
           Nationalversammlung zusammen, das erste frei gewählte gesamtdeutsche
           Parlament. Unter den Abgeordneten waren auffällig viele Beamte,
           Juristen und Professoren, weshalb man sie auch Professorenparlament
-          nannte. Arbeiter und Bauern waren kaum vertreten. Die Versammlung
-          arbeitete gründlich. Im Dezember 1848 verabschiedete sie die
-          Grundrechte des deutschen Volkes. Im März 1849 stand die
-          Reichsverfassung. Aber sie diskutierte auch sehr lange. Und während
-          sie diskutierte, erholten sich die Fürsten vom Schock und
-          bekamen ihre Truppen wieder unter Kontrolle.
+          nannte. Arbeiter und Bauern waren kaum vertreten. Innerhalb der
+          Versammlung bildeten sich rasch politische Richtungen heraus:
+          Konservative, Liberale und Republikaner. Genau daraus entstand das
+          deutsche Parteiensystem. Die Versammlung arbeitete gründlich. Im
+          Dezember 1848 verabschiedete sie die Grundrechte des deutschen
+          Volkes. Im März 1849 stand die Reichsverfassung. Aber sie
+          diskutierte auch sehr lange. Und während sie diskutierte, erholten
+          sich die Fürsten vom Schock und bekamen ihre Truppen wieder unter
+          Kontrolle.
 
-      - id: s4
+      - id: s5
         heading: "Die abgelehnte Krone"
         teaches: ["f-02-004:a2", "f-02-004:a4"]
         text: >-
@@ -242,7 +348,7 @@ lessons:
           Parlaments annehmen, sondern nur von Fürsten. Damit war die
           Verfassung gescheitert. Sie trat nie in Kraft.
 
-      - id: s5
+      - id: s6
         heading: "Ohne Macht, aber nicht ohne Wirkung"
         teaches: ["f-02-004:a1", "f-02-004:a5", "f-02-004:a6", "f-02-005:e_contra"]
         text: >-
@@ -251,9 +357,14 @@ lessons:
           Steuereinnahmen. Sie hatte Argumente, aber keine Machtmittel. Dazu
           kam, dass die Revolutionäre selbst zerstritten waren, und dass das
           Bürgertum vor den sozialen Forderungen der Arbeiter zurückschreckte.
+          Als die Mehrheit der Abgeordneten aufgab, zog eine demokratische
+          Rest-Nationalversammlung weiter nach Stuttgart. Im Juni 1849 trieb
+          württembergisches Militär auch dieses Rumpfparlament auseinander.
           Im Frühjahr 1849 wurde der letzte Widerstand militärisch
-          niedergeschlagen, zuletzt in Rastatt. Trotzdem wäre es falsch, von
-          einem folgenlosen Scheitern zu sprechen. Die Grundrechte der
+          niedergeschlagen, zuletzt in Rastatt. 1851 wurde sogar der alte
+          Deutsche Bund wiederhergestellt, äußerlich als sei nichts gewesen.
+          Trotzdem wäre es falsch, von einem folgenlosen Scheitern zu
+          sprechen. Die Grundrechte der
           Paulskirche wurden zum Vorbild für die Verfassungen von 1919 und
           1949. Zum ersten Mal entstanden politische Parteien und eine
           politische Öffentlichkeit. Und Schwarz-Rot-Gold blieb.

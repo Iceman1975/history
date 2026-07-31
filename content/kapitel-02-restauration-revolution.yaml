@@ -9,6 +9,8 @@ chapter:
   order: 2
 
 topics:
+  - id: kap-02-00
+    title: "Die Befreiungskriege und die Nationalidee"
   - id: kap-02-01
     title: "Der Wiener Kongress: Restauration, Neuordnung, Deutscher Bund"
   - id: kap-02-02
@@ -170,6 +172,95 @@ matching_tasks:
         right: "Deutscher Bund als loser Staatenbund souveräner Fürsten"
       - left: "Volkssouveränität und Mitbestimmung"
         right: "Legitimitätsprinzip - nur angestammte Herrscher sind rechtmäßig"
+
+  - id: m-02-002
+    topic: kap-02-00
+    afb: II
+    prompt: "Ordne jedem Ereignis der Befreiungskriege seine Bedeutung zu."
+    pairs:
+      - left: "Aufstand in Tirol (1809)"
+        right: "Andreas Hofer zeigt, dass auch Bauern gegen Napoleon kämpfen können"
+      - left: "Russlandfeldzug (1812)"
+        right: "Zerstört Napoleons Ruf der Unbesiegbarkeit"
+      - left: "Aufruf 'An mein Volk' (1813)"
+        right: "Ruft die preußische Bevölkerung zum Kampf gegen Napoleon auf"
+      - left: "Völkerschlacht bei Leipzig (1813)"
+        right: "Vernichtende Niederlage, die Napoleons Herrschaft in Deutschland beendet"
+
+# ---------------------------------------------------------------------------
+# AFB I - Multiple-Choice
+# ---------------------------------------------------------------------------
+
+multiple_choice_tasks:
+  - id: q-02-001
+    topic: kap-02-00
+    afb: I
+    question: "Wie wurde der Kampf gegen Napoleon in den Befreiungskriegen genannt?"
+    options:
+      - "Bruderkrieg"
+      - "Heiliger Krieg"
+      - "Kolonialkrieg"
+      - "Kabinettskrieg"
+    correct: 1
+    explanation: >-
+      Der Ausdruck zeigt, wie religiös aufgeladen der neue Nationalismus war -
+      das Vaterland trat an die Stelle Gottes.
+
+  - id: q-02-002
+    topic: kap-02-00
+    afb: II
+    question: "Was zeigte der Aufstand in Tirol unter Andreas Hofer vor allem?"
+    options:
+      - "Dass nur Berufssoldaten Napoleon besiegen konnten"
+      - "Dass auch einfache Menschen bewaffneten Widerstand leisten konnten"
+      - "Dass Tirol auf der Seite Napoleons stand"
+      - "Dass Österreich in den Kriegen neutral blieb"
+    correct: 1
+    explanation: >-
+      Wie schon in Spanien zeigte sich: Reguläre Armeen waren nicht die
+      einzige Möglichkeit, Napoleon entgegenzutreten.
+
+  - id: q-02-003
+    topic: kap-02-03
+    afb: I
+    question: "Wozu diente das Vorparlament im Frühjahr 1848?"
+    options:
+      - "Es wählte den preußischen König zum Kaiser"
+      - "Es bereitete die Wahl zur Nationalversammlung vor"
+      - "Es verabschiedete die Reichsverfassung"
+      - "Es ersetzte die Frankfurter Paulskirche"
+    correct: 1
+    explanation: >-
+      Das Vorparlament war selbst nicht gewählt. Es legte die Regeln für die
+      Wahl zur Nationalversammlung fest, die dann im Mai 1848 zusammentrat.
+
+  - id: q-02-004
+    topic: kap-02-03
+    afb: II
+    question: "Welche drei politischen Richtungen bildeten sich in der Nationalversammlung heraus?"
+    options:
+      - "Konservative, Liberale, Republikaner"
+      - "Konstruktive, Liberale, Sozialisten"
+      - "Monarchisten, Anarchisten, Demokraten"
+      - "Föderalisten, Zentralisten, Republikaner"
+    correct: 0
+    explanation: >-
+      Aus diesen drei Lagern entstand das deutsche Parteiensystem - die
+      Fraktionen trafen sich nach Gesinnung in Frankfurter Gasthäusern.
+
+  - id: q-02-005
+    topic: kap-02-03
+    afb: I
+    question: "Was geschah mit dem demokratischen Rest der Nationalversammlung nach dessen Umzug nach Stuttgart?"
+    options:
+      - "Er wurde im Juni 1849 von Militär auseinandergetrieben"
+      - "Er regierte dort erfolgreich weiter"
+      - "Er vereinigte sich mit dem preußischen Landtag"
+      - "Er rief die Republik aus"
+    correct: 0
+    explanation: >-
+      Das sogenannte Rumpfparlament war der letzte Rest der
+      Nationalversammlung. Württembergisches Militär beendete es im Juni 1849.
 
 # ---------------------------------------------------------------------------
 # AFB II - Freitext mit Erwartungshorizont
@@ -371,6 +462,41 @@ free_text_tasks:
         correction: >-
           Genau das war das Kernproblem: Sie verfügte über keinerlei
           Machtmittel und musste auf die Bereitschaft der Fürsten hoffen.
+
+  - id: f-02-007
+    topic: kap-02-00
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, wie der Kampf gegen Napoleon die Idee einer deutschen
+      Nation entstehen ließ.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 2
+        text: >-
+          Widerstand gegen Napoleon in Spanien und Tirol zeigte, dass auch
+          einfache Menschen, nicht nur reguläre Armeen, gegen ihn kämpfen
+          konnten.
+      - id: a2
+        weight: 3
+        text: >-
+          Nach der Niederlage in Russland 1812 riefen Freikorps und der
+          Aufruf 'An mein Volk' die Deutschen zum Kampf auf - erstmals für
+          das eigene Vaterland, nicht nur für den Fürsten.
+      - id: a3
+        weight: 3
+        text: >-
+          Fürsten hatten Verfassungen versprochen, um Freiwillige zu
+          gewinnen, und stellten nach dem Sieg ihre alte Macht wieder her -
+          daraus entstand die Enttäuschung, die zum Vormärz-Protest führte.
+    misconceptions:
+      - id: fk_befreiungskriege_freiheit
+        text: "Die Befreiungskriege brachten den Deutschen Freiheit."
+        correction: >-
+          Sie brachten die Befreiung von Napoleon, aber keine Freiheit im
+          inneren Sinn. Die versprochenen Verfassungen kamen nach dem Sieg
+          größtenteils nicht.
 
 # ---------------------------------------------------------------------------
 # AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)

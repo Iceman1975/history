@@ -17,6 +17,7 @@ lessons:
       ihre Kolonialherrschaft - und was stimmte daran nicht?
     estimated_seconds: 270
     follow_up_tasks: [f-06-001, f-06-006, c-06-001, c-06-002, c-06-003, c-06-004]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S28-33", label: "Mitschrift S. 28–33"}
     segments:
 
       - id: s1
@@ -103,6 +104,7 @@ lessons:
       Warum stand es 1914 fast allein da?
     estimated_seconds: 250
     follow_up_tasks: [f-06-002, c-06-005, c-06-006, c-06-007]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S34-35", label: "Mitschrift S. 34–35"}
     segments:
 
       - id: s1
@@ -173,6 +175,7 @@ lessons:
       ein Krieg, der die halbe Welt erfasste?
     estimated_seconds: 260
     follow_up_tasks: [f-06-003, f-06-005, c-06-008, c-06-009]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S34-35", label: "Mitschrift S. 34–35"}
     segments:
 
       - id: s1
@@ -257,8 +260,9 @@ lessons:
     guiding_question: >-
       Alle rechneten mit wenigen Wochen. Warum dauerte es vier Jahre -
       und warum spricht man vom totalen Krieg?
-    estimated_seconds: 280
-    follow_up_tasks: [f-06-004, c-06-010, c-06-011, c-06-012, c-06-013]
+    estimated_seconds: 320
+    follow_up_tasks: [f-06-004, c-06-010, c-06-011, c-06-012, c-06-013, q-06-001, q-06-002]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S28-33", label: "Mitschrift S. 28–33"}
     segments:
 
       - id: s1
@@ -307,21 +311,37 @@ lessons:
           vom totalen Krieg.
 
       - id: s4
-        heading: "1917 und 1918"
+        heading: "Amerika tritt ein"
         teaches: ["f-06-004:a5"]
         text: >-
-          Zwei Ereignisse 1917 kippten das Gleichgewicht. Deutschland nahm den
-          uneingeschränkten U-Boot-Krieg wieder auf, woraufhin die Vereinigten
-          Staaten im April in den Krieg eintraten. Und in Russland brachten
-          Revolutionen die Regierung zu Fall. Im März 1918 schied Russland mit
-          dem Frieden von Brest-Litowsk aus. Deutschland warf alle Kräfte in
-          eine letzte Offensive im Westen. Sie scheiterte, und die
-          amerikanischen Truppen wurden immer mehr. Im Herbst 1918 war die
-          militärische Lage aussichtslos. Es kam zur Novemberrevolution, der
-          Kaiser dankte ab, und am 11. November wurde in Compiègne der
-          Waffenstillstand unterzeichnet.
+          Zwei Ereignisse 1917 kippten das Gleichgewicht zugunsten der
+          Entente. Deutschland nahm den uneingeschränkten U-Boot-Krieg wieder
+          auf und versenkte damit auch amerikanische Schiffe. Im Januar 1917
+          kam die Zimmermann-Depesche hinzu, eine deutsche Geheimbotschaft an
+          Mexiko. Sie bot Mexiko im Kriegsfall gegen die Vereinigten Staaten
+          verlorenes Gebiet als Bündnispreis an. Britische Geheimdienste
+          fingen die Nachricht ab und veröffentlichten sie. In den
+          Vereinigten Staaten, die seit der Monroe-Doktrin von 1823 Einmischung
+          aus Europa in Amerika ablehnten, schlug das um in Empörung. Im April
+          1917 traten die Vereinigten Staaten in den Krieg ein.
 
       - id: s5
+        heading: "Russland scheidet aus"
+        teaches: []
+        text: >-
+          Fast gleichzeitig kippte die Lage im Osten. Im März 1917 stürzte die
+          Februarrevolution in Russland den Zaren, eine neue Regierung führte
+          den Krieg aber zunächst weiter. Im November 1917 übernahmen die
+          Bolschewiki unter Lenin in der Oktoberrevolution die Macht und
+          versprachen sofortigen Frieden. Im März 1918 schied Russland mit dem
+          Frieden von Brest-Litowsk endgültig aus dem Krieg aus. Deutschland
+          warf nun alle Kräfte in eine letzte Offensive im Westen. Sie
+          scheiterte, und die amerikanischen Truppen wurden immer mehr. Im
+          Herbst 1918 war die militärische Lage aussichtslos. Es kam zur
+          Novemberrevolution, der Kaiser dankte ab, und am 11. November wurde
+          in Compiègne der Waffenstillstand unterzeichnet.
+
+      - id: s6
         heading: "Was übrig blieb"
         teaches: []
         text: >-

@@ -22,7 +22,10 @@ lessons:
         text: >-
           Bismarck wurde 1862 preußischer Ministerpräsident und verfolgte ein
           klares Ziel: die Einigung Deutschlands unter preußischer Führung.
-          Sein Mittel war nicht die Verhandlung, sondern der Krieg. 1864
+          Gleich zu Beginn erklärte er dem Parlament, die großen Fragen der
+          Zeit würden nicht durch Reden und Mehrheitsbeschlüsse entschieden,
+          sondern durch Blut und Eisen. Sein Mittel war also nicht die
+          Verhandlung, sondern der Krieg. 1864
           kämpften Preußen und Österreich gemeinsam gegen Dänemark um
           Schleswig und Holstein. Zwei Jahre später führte genau die Frage,
           wie diese Gebiete verwaltet werden, zum Krieg zwischen den beiden
@@ -246,3 +249,84 @@ lessons:
           Fabrikarbeiter, eine Lehrerin, ein polnischer Bauer und ein
           Berliner Bankier haben in demselben Staat sehr verschiedene
           Erfahrungen gemacht.
+
+  # -------------------------------------------------------------------------
+  - id: l-05-04
+    topic: kap-05-04
+    title: "Antisemitismus im Kaiserreich"
+    guiding_question: >-
+      Warum wurde ausgerechnet die rechtliche Gleichstellung der Juden
+      zum Auslöser einer neuen Feindschaft?
+    estimated_seconds: 300
+    follow_up_tasks: [f-05-007, q-05-001, q-05-002, q-05-003, m-05-002]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S28-33", label: "Mitschrift S. 28–33"}
+    segments:
+
+      - id: s1
+        heading: "Ein neues Wort für einen alten Hass"
+        teaches: []
+        text: >-
+          1879 prägte der Publizist Wilhelm Marr ein neues Wort:
+          Antisemitismus. Er gründete im selben Jahr die Antisemiten-Liga.
+          Das Wort ist irreführend, und das war Absicht. Semitisch ist
+          eigentlich ein Begriff aus der Sprachwissenschaft. Er bezeichnet
+          eine Sprachfamilie, zu der auch Hebräisch und Arabisch gehören,
+          keine Menschengruppe und schon gar keine Rasse. Wer sich
+          Antisemit nannte, meinte damit trotzdem ausschließlich Juden.
+          Marr wollte mit dem neuen Wort wissenschaftlich und modern
+          klingen. Die alte religiöse Judenfeindschaft sollte wie eine
+          rückständige Vorstellung wirken, seine eigene wie eine
+          zeitgemäße Erkenntnis. Der Begriff selbst war also bereits ein
+          Stück Propaganda.
+
+      - id: s2
+        heading: "Eine Lehre ohne wissenschaftliche Grundlage"
+        teaches: ["f-05-007:a1"]
+        text: >-
+          Kern des neuen Antisemitismus war eine sogenannte Rassenlehre.
+          Sie behauptete, Juden gehörten zu einer minderwertigen Rasse.
+          Dafür gibt es keinerlei wissenschaftliche Grundlage. Es gibt
+          keine biologisch abgrenzbaren Menschenrassen, und jüdisch
+          bezeichnet eine Religion und Kultur, keine Abstammungsgruppe.
+          Vergleiche das mit der älteren, religiösen Judenfeindschaft des
+          Mittelalters. Dort war die Begründung die Religion. Wer sich
+          taufen ließ, dem stand zumindest formal ein Ausweg offen, so
+          erzwungen und grausam dieser Weg auch war. Die neue
+          Rassenideologie nahm selbst diesen Ausweg. Eine angebliche
+          Abstammung lässt sich nicht ändern. Genau das macht diese
+          Spielart der Judenfeindschaft so viel gefährlicher als die
+          ältere.
+
+      - id: s3
+        heading: "Organisierter Hass und Sündenböcke"
+        teaches: []
+        text: >-
+          Anhänger des Antisemitismus organisierten sich in eigenen
+          Parteien und Verbänden. Ihre Forderungen liefen darauf hinaus,
+          Juden unter ein Fremdenrecht zu stellen. Sie sollten kein
+          Wahlrecht mehr haben, keine öffentlichen Ämter, keinen Dienst in
+          Heer und Flotte und bestimmte Berufe nicht mehr ausüben dürfen.
+          Dahinter stand ein Mechanismus, der sich immer wieder
+          beobachten lässt. Nach der sogenannten Gründerkrise ab 1873
+          brachen an der Börse die Kurse ein, viele Menschen verloren ihr
+          Vermögen. Statt die komplizierten wirtschaftlichen Ursachen zu
+          verstehen, suchten viele einen einfachen Schuldigen. Auch die
+          Umbrüche der Industrialisierung wurden auf diese Weise erklärt.
+          Der Jude wurde zum Sündenbock erklärt.
+
+      - id: s4
+        heading: "Gleichstellung als Auslöser"
+        teaches: ["f-05-007:a2", "f-05-007:a3"]
+        text: >-
+          Der entscheidende Punkt wird oft übersehen. 1871 wurden Juden im
+          Deutschen Reich rechtlich vollständig gleichgestellt, man nennt
+          das Emanzipation. Der moderne Antisemitismus setzte nicht
+          einfach alte Ausgrenzung fort. Er war eine Reaktion auf genau
+          diese Gleichstellung, ein Versuch, sie wieder rückgängig zu
+          machen. Bei Wahlen blieben die antisemitischen Parteien im
+          Kaiserreich klein und verschwanden größtenteils wieder. Die
+          eigentliche Gefahr lag woanders. Die Denkmuster hinter ihrer
+          Propaganda, angebliche Rasse, Sündenbock, Trennung von Juden und
+          Deutschen, wurden gesellschaftlich normal, auch an Universitäten
+          und in Zeitungen. Daran konnte der Nationalsozialismus im
+          nächsten Jahrhundert anknüpfen.

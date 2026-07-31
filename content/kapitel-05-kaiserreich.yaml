@@ -15,6 +15,8 @@ topics:
     title: "Politik und Gesellschaft: Verfassung, Bismarck, Militarismus"
   - id: kap-05-03
     title: "Alltag im Kaiserreich: Lebenswelten, Frauenbewegung, Minderheiten"
+  - id: kap-05-04
+    title: "Antisemitismus im Kaiserreich"
 
 # ---------------------------------------------------------------------------
 # AFB I - Faktenkarten
@@ -181,6 +183,69 @@ matching_tasks:
         right: "Vom Volk gewählt; beschließt Gesetze und Haushalt, stürzt aber keine Regierung"
       - left: "Bundesrat"
         right: "Vertretung der Einzelstaaten; Preußen hat dort die Sperrminorität"
+
+  - id: m-05-002
+    topic: kap-05-04
+    afb: II
+    prompt: "Ordne jedem Begriff seine Bedeutung zu."
+    pairs:
+      - left: "Wilhelm Marr"
+        right: "Prägte 1879 den Begriff 'Antisemitismus'"
+      - left: "Gründerkrise (1873)"
+        right: "Wirtschaftscrash, für den 'die Juden' zum Sündenbock erklärt wurden"
+      - left: "Emanzipation (1871)"
+        right: "Rechtliche Gleichstellung der Juden im Deutschen Reich"
+      - left: "'Rassenlehre'"
+        right: "Pseudowissenschaftliche Ideologie ohne wissenschaftliche Grundlage"
+
+# ---------------------------------------------------------------------------
+# AFB I - Multiple-Choice
+# ---------------------------------------------------------------------------
+
+multiple_choice_tasks:
+  - id: q-05-001
+    topic: kap-05-04
+    afb: I
+    question: "Wer prägte 1879 den Begriff 'Antisemitismus'?"
+    options:
+      - "Otto von Bismarck"
+      - "Wilhelm Marr"
+      - "Kaiser Wilhelm II."
+      - "Adolph Kolping"
+    correct: 1
+    explanation: >-
+      Marr gründete 1879 die 'Antisemiten-Liga' und wählte den Begriff bewusst,
+      weil er wissenschaftlich klingen sollte - anders als die ältere religiöse
+      Judenfeindschaft.
+
+  - id: q-05-002
+    topic: kap-05-04
+    afb: II
+    question: "Was unterschied den modernen Antisemitismus grundlegend von der religiösen Judenfeindschaft früherer Jahrhunderte?"
+    options:
+      - "Er richtete sich gegen eine andere Religion"
+      - "Er behauptete eine unveränderliche 'Rasse' statt eines Glaubens"
+      - "Er beschränkte sich auf einzelne Städte"
+      - "Er wurde nie politisch organisiert"
+    correct: 1
+    explanation: >-
+      Religiöse Judenfeindschaft kannte einen erzwungenen Ausweg, die Taufe.
+      Die angebliche 'Rasse' ließ sich nicht ändern - das machte die neue
+      Form gefährlicher.
+
+  - id: q-05-003
+    topic: kap-05-04
+    afb: I
+    question: "Was geschah 1871 mit der Rechtsstellung der Juden im Deutschen Reich?"
+    options:
+      - "Sie wurden entrechtet"
+      - "Sie wurden rechtlich vollständig gleichgestellt"
+      - "Sie erhielten ein Sonderwahlrecht"
+      - "Es änderte sich nichts"
+    correct: 1
+    explanation: >-
+      Diese rechtliche Gleichstellung, die Emanzipation, war der Auslöser für
+      den modernen Antisemitismus - nicht dessen Fortsetzung.
 
 # ---------------------------------------------------------------------------
 # AFB II - Freitext mit Erwartungshorizont
@@ -388,6 +453,52 @@ free_text_tasks:
         correction: >-
           Das Frauenwahlrecht wurde erst 1918 eingeführt, erstmals angewandt
           bei der Wahl zur Weimarer Nationalversammlung 1919.
+
+  - id: f-05-007
+    topic: kap-05-04
+    afb: II
+    mode: aspektbasiert
+    question: >-
+      Erkläre, warum der moderne Antisemitismus im Kaiserreich eine neue
+      und gefährlichere Form der Judenfeindschaft war als die religiöse
+      Judenfeindschaft früherer Jahrhunderte.
+    min_aspects: 3
+    aspects:
+      - id: a1
+        weight: 3
+        text: >-
+          Die sogenannte 'Rassenlehre' behauptete eine biologische
+          Minderwertigkeit der Juden, hat aber keinerlei wissenschaftliche
+          Grundlage.
+      - id: a2
+        weight: 3
+        text: >-
+          Anders als bei religiöser Judenfeindschaft, wo die Taufe einen
+          erzwungenen Ausweg bot, ließ sich eine angebliche 'Abstammung'
+          nicht ändern - es gab keinen Ausweg mehr.
+      - id: a3
+        weight: 3
+        text: >-
+          Der moderne Antisemitismus entstand als Reaktion auf die
+          rechtliche Gleichstellung der Juden 1871, nicht als bloße
+          Fortsetzung alter Ausgrenzung.
+    core_statement: >-
+      Der Antisemitismus tauschte eine religiöse Begründung gegen eine
+      angeblich wissenschaftliche - und nahm den Betroffenen damit jeden
+      Ausweg.
+    misconceptions:
+      - id: fk_antisemitismus_sprachlich
+        text: "Antisemitismus bedeutet wörtlich Feindschaft gegen semitische Sprachen."
+        correction: >-
+          'Semitisch' bezeichnet eine Sprachfamilie, keine Menschengruppe.
+          Der Begriff wurde bewusst gewählt, um wissenschaftlich zu klingen,
+          meinte aber ausschließlich Juden.
+      - id: fk_antisemiten_maechtig
+        text: "Die antisemitischen Parteien gewannen im Kaiserreich die Macht."
+        correction: >-
+          Sie blieben bei Wahlen klein. Gefährlich war nicht ihr Wahlerfolg,
+          sondern dass ihre Denkmuster gesellschaftlich normal wurden - eine
+          Brücke zur Geschichte des 20. Jahrhunderts.
 
 # ---------------------------------------------------------------------------
 # AFB III - Urteilsaufgaben (keine vorgegebene richtige Position)

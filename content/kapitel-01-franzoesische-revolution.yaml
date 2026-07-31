@@ -22,6 +22,8 @@ topics:
     title: "Schreckensherrschaft und Ende: Jakobinerdiktatur und Aufstieg Napoleons"
   - id: kap-01-04
     title: "Napoleon ordnet Europa neu: Die deutschen Staaten und das Ende des Alten Reiches"
+  - id: kap-01-05
+    title: "Napoleon als Herrscher: Vom Konsul zum Kaiser"
 
 # ---------------------------------------------------------------------------
 # AFB I - Faktenkarten
@@ -186,6 +188,69 @@ matching_tasks:
         right: "Sprache und Begründung für die Kritik am bestehenden System"
       - left: "Widerstand der Notabelnversammlung 1787"
         right: "Scheitern der Steuerreform, Einberufung der Generalstände"
+
+  - id: m-01-002
+    topic: kap-01-05
+    afb: II
+    prompt: "Ordne jeder Reform Napoleons ihre Wirkung zu."
+    pairs:
+      - left: "Konkordat (1801)"
+        right: "Katholizismus wird 'Religion der Mehrheit', nicht Staatsreligion - der Staat bezahlt den Klerus"
+      - left: "Finanzreform (1803)"
+        right: "Gründung der Bank von Frankreich, neue Währung Franc"
+      - left: "Code civil (1804)"
+        right: "Gleichheit vor dem Gesetz für Männer, Frauen bleiben rechtlich eingeschränkt"
+      - left: "Kaiserkrönung (1804)"
+        right: "Selbstkrönung als 'Kaiser der Franzosen', Plebiszit statt freier Wahl"
+
+# ---------------------------------------------------------------------------
+# AFB I - Multiple-Choice
+# ---------------------------------------------------------------------------
+
+multiple_choice_tasks:
+  - id: q-01-001
+    topic: kap-01-05
+    afb: I
+    question: "Welchen Titel nahm Napoleon bei seiner Krönung 1804 an?"
+    options:
+      - "König von Frankreich"
+      - "Kaiser der Franzosen"
+      - "Erster Konsul auf Lebenszeit"
+      - "Kaiser von Europa"
+    correct: 1
+    explanation: >-
+      'Kaiser der Franzosen', nicht 'Kaiser von Frankreich'. Der Titel greift
+      bewusst die Volkssouveränität auf: Herrscher über ein Volk, nicht
+      Eigentümer eines Landes.
+
+  - id: q-01-002
+    topic: kap-01-05
+    afb: II
+    question: "Was änderte der Code civil für Frauen in Frankreich?"
+    options:
+      - "Er gab ihnen volle Rechtsfähigkeit"
+      - "Er behandelte sie weiterhin wie Minderjährige"
+      - "Er verbot ihnen die Ehe"
+      - "Er gab ihnen als Ersten in Europa das Wahlrecht"
+    correct: 1
+    explanation: >-
+      Der Code civil sichert Männern zentrale Errungenschaften von 1789 -
+      Frauen blieben rechtlich wie Minderjährige behandelt, etwa bei
+      Verträgen, Beruf und Eigentum.
+
+  - id: q-01-003
+    topic: kap-01-05
+    afb: I
+    question: "Wodurch wurde Napoleon im November 1799 Erster Konsul?"
+    options:
+      - "Durch freie Wahlen"
+      - "Durch den Staatsstreich des 18. Brumaire"
+      - "Durch Krönung des Papstes"
+      - "Durch Erbfolge"
+    correct: 1
+    explanation: >-
+      Der Staatsstreich beendete die Herrschaft des Direktoriums. Die
+      Kaiserkrönung folgte erst später, im Dezember 1804.
 
 # ---------------------------------------------------------------------------
 # AFB II - Freitext mit Erwartungshorizont
@@ -450,7 +515,7 @@ free_text_tasks:
       Eine gut begründete Gegenposition erhält die volle Punktzahl.
 
   - id: f-01-006
-    topic: kap-01-03
+    topic: kap-01-05
     afb: III
     mode: argumentativ
     question: >-

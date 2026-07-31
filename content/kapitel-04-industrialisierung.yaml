@@ -172,6 +172,42 @@ matching_tasks:
         right: "Staatliche Pflichtversicherungen ab 1883"
       - left: "Karl Marx"
         right: "Umsturz der Eigentumsverhältnisse durch die Arbeiterklasse"
+      - left: "Papst Leo XIII."
+        right: "Enzyklika 'Rerum novarum' (1891) - erste päpstliche Stellungnahme zur Arbeiterfrage"
+
+# ---------------------------------------------------------------------------
+# AFB I - Multiple-Choice
+# ---------------------------------------------------------------------------
+
+multiple_choice_tasks:
+  - id: q-04-001
+    topic: kap-04-01
+    afb: I
+    question: "Wer prägte 1776 mit dem Bild der 'unsichtbaren Hand' die Idee des freien Marktes?"
+    options:
+      - "Karl Marx"
+      - "Adam Smith"
+      - "Otto von Bismarck"
+      - "James Watt"
+    correct: 1
+    explanation: >-
+      Adam Smith veröffentlichte 1776 'Der Wohlstand der Nationen' - im
+      selben Jahr wie die amerikanische Unabhängigkeitserklärung.
+
+  - id: q-04-002
+    topic: kap-04-03
+    afb: I
+    question: "Wie hieß die päpstliche Enzyklika von 1891, die sich erstmals amtlich zur Arbeiterfrage äußerte?"
+    options:
+      - "Rerum novarum"
+      - "Humanae vitae"
+      - "Mater et magistra"
+      - "Laudato si"
+    correct: 0
+    explanation: >-
+      Papst Leo XIII. verurteilte darin sowohl die Ausbeutung der Arbeiter
+      als auch den Sozialismus - die Geburtsstunde der katholischen
+      Soziallehre.
 
 # ---------------------------------------------------------------------------
 # AFB II - Freitext mit Erwartungshorizont

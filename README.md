@@ -217,20 +217,21 @@ und teilweise `onend` auslöst.
 
 | Kapitel | Karten | Aufgaben | Lektionen | Abschnitte |
 |---------|-------:|---------:|----------:|-----------:|
-| 0 Die Aufklärung | 0 | 11 | 3 | 12 |
-| 1 Französische Revolution | 11 | 6 | 4 | 20 |
-| 2 Restauration und Revolution | 11 | 6 | 3 | 15 |
+| 0 Die Aufklärung | 0 | 12 | 3 | 12 |
+| 1 Französische Revolution | 11 | 13 | 5 | 25 |
+| 2 Restauration und Revolution | 11 | 15 | 4 | 20 |
 | 3 Längsschnitt Bayern | 5 | 3 | 2 | 10 |
-| 4 Industrialisierung | 11 | 6 | 3 | 14 |
-| 5 Kaiserreich | 12 | 6 | 3 | 14 |
-| 6 Imperialismus und Weltkrieg | 13 | 6 | 4 | 19 |
-| **Summe** | **63** | **44** | **22** | **104** |
+| 4 Industrialisierung | 11 | 10 | 3 | 15 |
+| 5 Kaiserreich | 12 | 13 | 4 | 18 |
+| 6 Imperialismus und Weltkrieg | 13 | 11 | 4 | 20 |
+| **Summe** | **63** | **77** | **25** | **120** |
 
 Kapitel 0 ist das erste Kapitel, das aus einer echten Unterrichtsmitschrift
 entstanden ist (`content/quellen/aufklaerung/`), nicht nur aus dem
 Schulbuch. Die Mitschrift deckt inhaltlich auch die Kapitel 1, 2, 4, 5 und
-6 ab und enthält eine Liste bekannter Übertragungsfehler - beides wartet
-noch darauf, in die entsprechenden Kapitel einzufließen.
+6 ab; ihre Inhalte und die Liste bekannter Übertragungsfehler sind
+inzwischen vollständig eingearbeitet - als zusätzliche Lektionsabschnitte,
+neue Aufgaben und verlinkte Quellenseiten (`web/quellen/`).
 
 Der Stoff ist damit inhaltlich vollständig. Die Schreibregeln für weitere
 Lektionen stehen als Kommentarblock oben in `wissenskapitel-01.yaml`.

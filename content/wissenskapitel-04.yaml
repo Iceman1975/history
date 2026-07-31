@@ -12,8 +12,9 @@ lessons:
     guiding_question: >-
       Die Technik war bekannt. Warum begann die Industrialisierung
       trotzdem in England und nicht in Deutschland?
-    estimated_seconds: 250
-    follow_up_tasks: [f-04-001, c-04-001, c-04-002, c-04-003]
+    estimated_seconds: 280
+    follow_up_tasks: [f-04-001, q-04-001, c-04-001, c-04-002, c-04-003]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S22-27", label: "Mitschrift S. 22–27"}
     segments:
 
       - id: s1
@@ -32,6 +33,26 @@ lessons:
           Fabriken bedeutete das ein großes Angebot an Arbeitskräften.
 
       - id: s2
+        heading: "Eine neue Wirtschaftsidee"
+        teaches: []
+        text: >-
+          Zur Industrialisierung gehörte nicht nur Technik, sondern auch ein
+          neues Denken über Wirtschaft. Der schottische Ökonom Adam Smith
+          veröffentlichte 1776 sein Werk Der Wohlstand der Nationen. Zufällig
+          ist das dasselbe Jahr wie die amerikanische
+          Unabhängigkeitserklärung. Smith vertrat eine einfache, aber
+          folgenreiche These. Wenn jeder Mensch seinen eigenen Vorteil
+          verfolgt, entsteht daraus wie von selbst der Nutzen aller. Er
+          nannte das die unsichtbare Hand des Marktes. Daraus folgte eine
+          politische Forderung. Der Staat sollte sich aus der Wirtschaft
+          heraushalten und nur den Rahmen sichern. Man nennt dieses Prinzip
+          Laissez-faire, auf Deutsch etwa: machen lassen. Diese Idee, der
+          Kapitalismus, lieferte die Rechtfertigung für eine freie
+          Marktwirtschaft ohne staatliche Eingriffe. Genau daraus entstand
+          aber später ein Problem. Ohne staatliche Regeln gab es auch
+          niemanden, der die Arbeiter schützte.
+
+      - id: s3
         heading: "Deutschland: viele Grenzen, wenig Bewegung"
         teaches: ["f-04-001:a1", "f-04-001:a2", "f-04-001:a3"]
         text: >-
@@ -46,7 +67,7 @@ lessons:
           nicht an Erfindungen. Die Technik war bekannt und wurde teilweise
           aus England übernommen. Es fehlten die Rahmenbedingungen.
 
-      - id: s3
+      - id: s4
         heading: "1834: der Zollverein"
         teaches: ["f-04-001:a4", "f-04-001:a5"]
         text: >-
@@ -61,7 +82,7 @@ lessons:
           außen vor, was später bei der Frage großdeutsch oder kleindeutsch
           eine Rolle spielen sollte.
 
-      - id: s4
+      - id: s5
         heading: "Die verspätete Aufholjagd"
         teaches: []
         text: >-
@@ -157,7 +178,8 @@ lessons:
       Warum nahmen Menschen Arbeitsbedingungen hin, die wir heute
       für unerträglich halten - und wer versuchte das zu ändern?
     estimated_seconds: 300
-    follow_up_tasks: [f-04-003, f-04-004, f-04-005, f-04-006, c-04-007, c-04-008, c-04-009, c-04-010, c-04-011]
+    follow_up_tasks: [f-04-003, f-04-004, f-04-005, f-04-006, q-04-002, c-04-007, c-04-008, c-04-009, c-04-010, c-04-011]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S22-27", label: "Mitschrift S. 22–27"}
     segments:
 
       - id: s1
@@ -213,11 +235,14 @@ lessons:
           halfen zuerst. Evangelisch gründete Johann Hinrich Wichern die
           Innere Mission. Katholisch schuf Adolph Kolping Gesellenvereine, die
           jungen Handwerkern Unterkunft und Bildung boten, und Bischof
-          Ketteler forderte gerechte Löhne. Einzelne Unternehmer bauten
-          Werkswohnungen und Betriebskrankenkassen, etwa Krupp in Essen.
-          Beachte dabei aber die Kehrseite: Wer im Werkshaus wohnte, verlor
-          mit der Arbeit auch das Dach über dem Kopf. Der dritte Weg war der
-          Staat, der vierte die Arbeiterbewegung selbst.
+          Ketteler forderte gerechte Löhne. Erst 1891 äußerte sich auch der
+          Papst amtlich zu diesem Thema. Leo der Dreizehnte verurteilte in
+          seiner Enzyklika Rerum novarum die Ausbeutung der Arbeiter, aber
+          ebenso den Sozialismus. Einzelne Unternehmer bauten Werkswohnungen
+          und Betriebskrankenkassen, etwa Krupp in Essen. Beachte dabei aber
+          die Kehrseite: Wer im Werkshaus wohnte, verlor mit der Arbeit auch
+          das Dach über dem Kopf. Der dritte Weg war der Staat, der vierte
+          die Arbeiterbewegung selbst.
 
       - id: s5
         heading: "Marx und die Arbeiterbewegung"

@@ -226,7 +226,7 @@ const DEMO = {
 const DATA = window.LERNSTOFF || DEMO;
 const el = document.getElementById("app");
 let view = "index", lessonId = null;
-let quizItems = [], quizIndex = 0;
+let quizItems = [], quizIndex = 0, quizSummary = [];
 
 function quizItemsFor(les) {
   return (les.tasks || []).map(id => {
@@ -244,6 +244,15 @@ function goToQuizIndex(i) {
   mcState = freshMcState();
   matchState = freshMatchState();
   render();
+}
+
+// Ergebnis je Aufgabe für das Fazit am Ende der Lektion. Ein erneuter
+// Versuch derselben Aufgabe (nur beim Freitext möglich) ersetzt den alten
+// Eintrag, statt ihn zu verdoppeln.
+function recordQuizResult(id, kind, quote) {
+  const i = quizSummary.findIndex(r => r.id === id);
+  const entry = { id, kind, quote };
+  if (i === -1) quizSummary.push(entry); else quizSummary[i] = entry;
 }
 
 /* --------------------------------------------------------------------------- */
@@ -383,6 +392,7 @@ function go(v, id) {
       lessonId = id;
       quizItems = quizItemsFor(DATA.lessons[lessonId]);
       quizIndex = 0;
+      quizSummary = [];
       quizState = freshFreitextState();
       mcState = freshMcState();
       matchState = freshMatchState();
@@ -701,7 +711,7 @@ let recognition = null;
 function nextQuestionHtml() {
   return hasNextQuizItem()
     ? `<button class="primary" id="next-question" style="margin-top:20px">Weiter zur nächsten Frage →</button>`
-    : `<p style="margin-top:20px;font-size:13.5px;color:var(--ink-soft)">Das war die letzte Frage zu dieser Lektion.</p>`;
+    : `<button class="primary" id="next-question" style="margin-top:20px">Zusammenfassung ansehen →</button>`;
 }
 
 function renderQuiz() {
@@ -827,6 +837,7 @@ async function check(taskId) {
     });
     if (r.error) throw new Error(r.error);
     quizState.result = r;
+    recordQuizResult(taskId, "freitext", r.quote);
     // Der Server hat den Versuch bereits gespeichert (siehe /api/evaluate) -
     // hier nur den lokalen Stand nachziehen, damit Kapitelbalken und
     // Dashboard sofort stimmen.
@@ -897,6 +908,7 @@ async function checkMc(taskId) {
   try {
     const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: mcState.selected }) });
     mcState.result = r;
+    recordQuizResult(taskId, "mc", r.correct ? 1 : 0);
     await loadProgress().catch(() => {});
   } catch (e) {
     mcState.error = e.message;
@@ -942,6 +954,7 @@ async function checkMatching(taskId) {
   try {
     const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: matchState.answer }) });
     matchState.result = r;
+    recordQuizResult(taskId, "matching", r.total ? r.correctCount / r.total : 0);
     await loadProgress().catch(() => {});
   } catch (e) {
     matchState.error = e.message;
@@ -978,7 +991,46 @@ function wireCurrentQuiz(item) {
     if (chk) chk.onclick = () => checkMatching(item.id);
   }
   const next = el.querySelector("#next-question");
-  if (next) next.onclick = () => goToQuizIndex(quizIndex + 1);
+  if (next) next.onclick = () => hasNextQuizItem() ? goToQuizIndex(quizIndex + 1) : go("summary");
+}
+
+/* ---------------------------------- Fazit ----------------------------------- */
+
+function quizResultLabel(kind) {
+  return kind === "freitext" ? "Freitext" : kind === "mc" ? "Multiple-Choice" : "Zuordnung";
+}
+
+function renderSummary() {
+  const les = DATA.lessons[lessonId];
+  const items = quizSummary;
+  const avg = items.length ? items.reduce((s, i) => s + i.quote, 0) / items.length : 0;
+  const verdict = !items.length
+    ? "Keine Aufgabe wurde geprüft."
+    : avg >= 0.8 ? "Stark - diese Lektion sitzt."
+    : avg >= 0.5 ? "Teilweise sicher. Schau dir die Lücken unten noch einmal an."
+    : "Diese Lektion solltest du dir noch einmal anhören, bevor du weitermachst.";
+
+  el.innerHTML = `
+  <section class="rise">
+    <div class="eyebrow">${esc(les.title)}</div>
+    <h1 style="font-size:28px;margin:8px 0 22px">Fazit dieser Übung</h1>
+    <div class="panel" style="margin-bottom:24px">
+      <div class="eyebrow" style="margin-bottom:8px">Gesamtergebnis</div>
+      <p style="font-family:var(--serif);font-size:26px;margin:0">${Math.round(avg * 100)} %</p>
+      <p style="margin:10px 0 0;font-size:14.5px;color:var(--ink-soft)">${esc(verdict)}</p>
+    </div>
+    ${items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px;
+        padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px">
+      <span>${quizResultLabel(it.kind)} · <span class="mono">${esc(it.id)}</span></span>
+      <span class="mono" style="flex:0 0 auto">${Math.round(it.quote * 100)} %</span>
+    </div>`).join("")}
+    <button class="primary" id="toIndex" style="margin-top:28px;padding:12px 24px">← Zurück zur Übersicht</button>
+  </section>`;
+
+  el.querySelector("#toIndex").onclick = () => {
+    lessonId = null; quizItems = []; quizIndex = 0; quizSummary = [];
+    go("index");
+  };
 }
 
 /* --------------------------------------------------------------------------- */
@@ -987,7 +1039,7 @@ function wireShell() {
   const b = el.querySelector("#back");
   if (b) b.onclick = () => {
     quizState = freshFreitextState(); mcState = freshMcState(); matchState = freshMatchState();
-    lessonId = null; quizItems = []; quizIndex = 0;
+    lessonId = null; quizItems = []; quizIndex = 0; quizSummary = [];
     go("index");
   };
   const tl = el.querySelector("#tab-lesson"), tq = el.querySelector("#tab-quiz");
@@ -1001,6 +1053,7 @@ function render() {
   else if (view === "lesson") renderLesson();
   else if (view === "quiz") renderQuiz();
   else if (view === "dashboard") renderDashboard();
+  else if (view === "summary") renderSummary();
 }
 
 async function boot() {
