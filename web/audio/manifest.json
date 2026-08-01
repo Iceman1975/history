@@ -1,0 +1,842 @@
+{
+  "l-00-01/s1": {
+    "file": "audio/l-00-01/s1.mp3",
+    "hash": "af26dd9983a79d7b",
+    "chars": 829,
+    "bytes": 1074199,
+    "heading": "Eine Frage in einer Fußnote"
+  },
+  "l-00-01/s2": {
+    "file": "audio/l-00-01/s2.mp3",
+    "hash": "3c2cdb5c0e34954f",
+    "chars": 804,
+    "bytes": 851008,
+    "heading": "Das Licht der Vernunft"
+  },
+  "l-00-01/s3": {
+    "file": "audio/l-00-01/s3.mp3",
+    "hash": "a0d508c176d75b97",
+    "chars": 836,
+    "bytes": 897820,
+    "heading": "Drei Gegner"
+  },
+  "l-00-01/s4": {
+    "file": "audio/l-00-01/s4.mp3",
+    "hash": "510e7d1123c9e9e2",
+    "chars": 811,
+    "bytes": 909941,
+    "heading": "Beobachten, nachdenken, prüfen"
+  },
+  "l-00-02/s1": {
+    "file": "audio/l-00-02/s1.mp3",
+    "hash": "fcfccd7bf2ad4b1b",
+    "chars": 833,
+    "bytes": 933764,
+    "heading": "Eine Bewegung der gebildeten Minderheit"
+  },
+  "l-00-02/s2": {
+    "file": "audio/l-00-02/s2.mp3",
+    "hash": "5223ba136e8519e5",
+    "chars": 849,
+    "bytes": 907015,
+    "heading": "Lesegesellschaften und Kaffeehäuser"
+  },
+  "l-00-02/s3": {
+    "file": "audio/l-00-02/s3.mp3",
+    "hash": "e56d8d8d4744b750",
+    "chars": 832,
+    "bytes": 937108,
+    "heading": "Lernen durch eigene Beobachtung"
+  },
+  "l-00-02/s4": {
+    "file": "audio/l-00-02/s4.mp3",
+    "hash": "af21ccc6953fb6fb",
+    "chars": 935,
+    "bytes": 986427,
+    "heading": "Bereit für neue Baupläne"
+  },
+  "l-00-03/s1": {
+    "file": "audio/l-00-03/s1.mp3",
+    "hash": "1b399f2a3948f095",
+    "chars": 813,
+    "bytes": 914956,
+    "heading": "Locke: Ein Vertrag mit Bedingungen"
+  },
+  "l-00-03/s2": {
+    "file": "audio/l-00-03/s2.mp3",
+    "hash": "b3ffee592b52ba63",
+    "chars": 823,
+    "bytes": 944631,
+    "heading": "Montesquieu: Macht muss Macht begrenzen"
+  },
+  "l-00-03/s3": {
+    "file": "audio/l-00-03/s3.mp3",
+    "hash": "08dfdeecc1f29015",
+    "chars": 829,
+    "bytes": 1021954,
+    "heading": "Rousseau: Die Herrschaft des Volkes"
+  },
+  "l-00-03/s4": {
+    "file": "audio/l-00-03/s4.mp3",
+    "hash": "42124b2cbe77db46",
+    "chars": 795,
+    "bytes": 898656,
+    "heading": "Von der Theorie zur Wirklichkeit"
+  },
+  "l-01-01/s1": {
+    "file": "audio/l-01-01/s1.mp3",
+    "hash": "f4846fb9bf0476cd",
+    "chars": 738,
+    "bytes": 900746,
+    "heading": "Drei Stände, zwei Privilegien"
+  },
+  "l-01-01/s2": {
+    "file": "audio/l-01-01/s2.mp3",
+    "hash": "f86bd2fd769227d6",
+    "chars": 716,
+    "bytes": 886117,
+    "heading": "Der Staat ist pleite"
+  },
+  "l-01-01/s3": {
+    "file": "audio/l-01-01/s3.mp3",
+    "hash": "36a8df43f0abbafa",
+    "chars": 705,
+    "bytes": 794584,
+    "heading": "Warum die Reform scheiterte"
+  },
+  "l-01-01/s4": {
+    "file": "audio/l-01-01/s4.mp3",
+    "hash": "c73a8586908d9803",
+    "chars": 719,
+    "bytes": 845157,
+    "heading": "Neue Gedanken über Herrschaft"
+  },
+  "l-01-01/s5": {
+    "file": "audio/l-01-01/s5.mp3",
+    "hash": "209efe53d0744f3a",
+    "chars": 651,
+    "bytes": 846829,
+    "heading": "Der Winter, der alles zuspitzte"
+  },
+  "l-01-02/s1": {
+    "file": "audio/l-01-02/s1.mp3",
+    "hash": "0e82387c65f6d0de",
+    "chars": 651,
+    "bytes": 736070,
+    "heading": "Eine Versammlung nach 175 Jahren"
+  },
+  "l-01-02/s2": {
+    "file": "audio/l-01-02/s2.mp3",
+    "hash": "3db485786f795ccd",
+    "chars": 709,
+    "bytes": 758222,
+    "heading": "Der Streit um die Stimmen"
+  },
+  "l-01-02/s3": {
+    "file": "audio/l-01-02/s3.mp3",
+    "hash": "9b07f5635eb322d2",
+    "chars": 647,
+    "bytes": 743175,
+    "heading": "Der 17. und der 20. Juni"
+  },
+  "l-01-02/s4": {
+    "file": "audio/l-01-02/s4.mp3",
+    "hash": "13205751a7ce3a7c",
+    "chars": 742,
+    "bytes": 896984,
+    "heading": "Der 14. Juli"
+  },
+  "l-01-02/s5": {
+    "file": "audio/l-01-02/s5.mp3",
+    "hash": "c875ae091f148ca7",
+    "chars": 674,
+    "bytes": 765745,
+    "heading": "Der Sommer der Entscheidungen"
+  },
+  "l-01-03/s1": {
+    "file": "audio/l-01-03/s1.mp3",
+    "hash": "5eadf9a3c25a4334",
+    "chars": 622,
+    "bytes": 689676,
+    "heading": "Der König verliert das Vertrauen"
+  },
+  "l-01-03/s2": {
+    "file": "audio/l-01-03/s2.mp3",
+    "hash": "38f2d3702e867f85",
+    "chars": 625,
+    "bytes": 796256,
+    "heading": "Krieg und Ende der Monarchie"
+  },
+  "l-01-03/s3": {
+    "file": "audio/l-01-03/s3.mp3",
+    "hash": "efdbf0bb5261ad8b",
+    "chars": 621,
+    "bytes": 758222,
+    "heading": "Die Schreckensherrschaft"
+  },
+  "l-01-03/s4": {
+    "file": "audio/l-01-03/s4.mp3",
+    "hash": "eb061cb6e9453d9b",
+    "chars": 660,
+    "bytes": 738159,
+    "heading": "Fortsetzung oder Verrat?"
+  },
+  "l-01-03/s5": {
+    "file": "audio/l-01-03/s5.mp3",
+    "hash": "fc4f4c52af88e7f7",
+    "chars": 561,
+    "bytes": 669196,
+    "heading": "Robespierres Sturz und Napoleons Aufstieg"
+  },
+  "l-01-04/s1": {
+    "file": "audio/l-01-04/s1.mp3",
+    "hash": "107af916c77dc322",
+    "chars": 710,
+    "bytes": 753206,
+    "heading": "Ein Flickenteppich wird neu geordnet"
+  },
+  "l-01-04/s2": {
+    "file": "audio/l-01-04/s2.mp3",
+    "hash": "920bb2b74af010a9",
+    "chars": 692,
+    "bytes": 825931,
+    "heading": "Bayern gewinnt"
+  },
+  "l-01-04/s3": {
+    "file": "audio/l-01-04/s3.mp3",
+    "hash": "122daebd44f0e3f0",
+    "chars": 690,
+    "bytes": 751534,
+    "heading": "Montgelas baut einen Staat"
+  },
+  "l-01-04/s4": {
+    "file": "audio/l-01-04/s4.mp3",
+    "hash": "15a186ae1db3b215",
+    "chars": 666,
+    "bytes": 780373,
+    "heading": "Der rechtzeitige Seitenwechsel"
+  },
+  "l-01-04/s5": {
+    "file": "audio/l-01-04/s5.mp3",
+    "hash": "d5bdc812faa27e28",
+    "chars": 550,
+    "bytes": 645373,
+    "heading": "Was blieb"
+  },
+  "l-01-05/s1": {
+    "file": "audio/l-01-05/s1.mp3",
+    "hash": "d3ecbfd4414fc908",
+    "chars": 787,
+    "bytes": 868145,
+    "heading": "Ordnung von oben"
+  },
+  "l-01-05/s2": {
+    "file": "audio/l-01-05/s2.mp3",
+    "hash": "a37c6fb992e4ccd3",
+    "chars": 782,
+    "bytes": 904507,
+    "heading": "Aussöhnung mit der Kirche"
+  },
+  "l-01-05/s3": {
+    "file": "audio/l-01-05/s3.mp3",
+    "hash": "9c9ceccd2fa425dc",
+    "chars": 827,
+    "bytes": 1029477,
+    "heading": "Der Kaiser, der sich selbst krönte"
+  },
+  "l-01-05/s4": {
+    "file": "audio/l-01-05/s4.mp3",
+    "hash": "1c647fc05c869d30",
+    "chars": 814,
+    "bytes": 935854,
+    "heading": "Das Gesetzbuch, das blieb"
+  },
+  "l-01-05/s5": {
+    "file": "audio/l-01-05/s5.mp3",
+    "hash": "eee14813820aab04",
+    "chars": 842,
+    "bytes": 1016938,
+    "heading": "Vollender oder Totengräber?"
+  },
+  "l-02-00/s1": {
+    "file": "audio/l-02-00/s1.mp3",
+    "hash": "4ea4ebc4ff503cf8",
+    "chars": 764,
+    "bytes": 901582,
+    "heading": "Vorbilder aus Spanien und Tirol"
+  },
+  "l-02-00/s2": {
+    "file": "audio/l-02-00/s2.mp3",
+    "hash": "271bbd2947a7bb50",
+    "chars": 815,
+    "bytes": 1018192,
+    "heading": "Der Ruf zu den Waffen"
+  },
+  "l-02-00/s3": {
+    "file": "audio/l-02-00/s3.mp3",
+    "hash": "e47996701b635321",
+    "chars": 711,
+    "bytes": 819244,
+    "heading": "Die Völkerschlacht bei Leipzig"
+  },
+  "l-02-00/s4": {
+    "file": "audio/l-02-00/s4.mp3",
+    "hash": "3dd46923f3224de0",
+    "chars": 750,
+    "bytes": 836380,
+    "heading": "Ein Versprechen, das nicht gehalten wurde"
+  },
+  "l-02-01/s1": {
+    "file": "audio/l-02-01/s1.mp3",
+    "hash": "e2d484acf270368f",
+    "chars": 588,
+    "bytes": 663763,
+    "heading": "Wer ordnet Europa neu?"
+  },
+  "l-02-01/s2": {
+    "file": "audio/l-02-01/s2.mp3",
+    "hash": "aabcead05a9367d0",
+    "chars": 630,
+    "bytes": 726457,
+    "heading": "Drei Prinzipien"
+  },
+  "l-02-01/s3": {
+    "file": "audio/l-02-01/s3.mp3",
+    "hash": "5f429b63305ebb2f",
+    "chars": 592,
+    "bytes": 654986,
+    "heading": "Der Deutsche Bund"
+  },
+  "l-02-01/s4": {
+    "file": "audio/l-02-01/s4.mp3",
+    "hash": "89aba9637224496a",
+    "chars": 652,
+    "bytes": 634924,
+    "heading": "Die große Enttäuschung"
+  },
+  "l-02-01/s5": {
+    "file": "audio/l-02-01/s5.mp3",
+    "hash": "43535ec59e76f042",
+    "chars": 597,
+    "bytes": 639521,
+    "heading": "Bayern geht voran"
+  },
+  "l-02-02/s1": {
+    "file": "audio/l-02-02/s1.mp3",
+    "hash": "99fbdfd66616caca",
+    "chars": 650,
+    "bytes": 729382,
+    "heading": "Das Wartburgfest"
+  },
+  "l-02-02/s2": {
+    "file": "audio/l-02-02/s2.mp3",
+    "hash": "9e46c5855f37ef16",
+    "chars": 630,
+    "bytes": 789568,
+    "heading": "Ein Mord und seine Folgen"
+  },
+  "l-02-02/s3": {
+    "file": "audio/l-02-02/s3.mp3",
+    "hash": "403ee4a5fb739a15",
+    "chars": 586,
+    "bytes": 695946,
+    "heading": "Leben unter Aufsicht"
+  },
+  "l-02-02/s4": {
+    "file": "audio/l-02-02/s4.mp3",
+    "hash": "8ee7b090b3802a76",
+    "chars": 606,
+    "bytes": 756550,
+    "heading": "Hambach 1832"
+  },
+  "l-02-02/s5": {
+    "file": "audio/l-02-02/s5.mp3",
+    "hash": "bcffeea8e2cfab40",
+    "chars": 554,
+    "bytes": 646208,
+    "heading": "Was sich verändert hatte"
+  },
+  "l-02-03/s1": {
+    "file": "audio/l-02-03/s1.mp3",
+    "hash": "6b650fe26c700393",
+    "chars": 787,
+    "bytes": 959678,
+    "heading": "Warum ausgerechnet 1848"
+  },
+  "l-02-03/s2": {
+    "file": "audio/l-02-03/s2.mp3",
+    "hash": "cea7fb2fd9eea2df",
+    "chars": 604,
+    "bytes": 732308,
+    "heading": "Der Funke aus Paris"
+  },
+  "l-02-03/s3": {
+    "file": "audio/l-02-03/s3.mp3",
+    "hash": "9db330ee4da5cb60",
+    "chars": 684,
+    "bytes": 730636,
+    "heading": "Das Vorparlament bereitet die Wahl vor"
+  },
+  "l-02-03/s4": {
+    "file": "audio/l-02-03/s4.mp3",
+    "hash": "6a296951a71f3530",
+    "chars": 775,
+    "bytes": 899492,
+    "heading": "Die Paulskirche"
+  },
+  "l-02-03/s5": {
+    "file": "audio/l-02-03/s5.mp3",
+    "hash": "696ab03a1c2725d2",
+    "chars": 585,
+    "bytes": 686751,
+    "heading": "Die abgelehnte Krone"
+  },
+  "l-02-03/s6": {
+    "file": "audio/l-02-03/s6.mp3",
+    "hash": "3e78a4fa30cfedfd",
+    "chars": 976,
+    "bytes": 1146088,
+    "heading": "Ohne Macht, aber nicht ohne Wirkung"
+  },
+  "l-03-01/s1": {
+    "file": "audio/l-03-01/s1.mp3",
+    "hash": "2af4f278734af7af",
+    "chars": 633,
+    "bytes": 726457,
+    "heading": "Was 1803 dazukam"
+  },
+  "l-03-01/s2": {
+    "file": "audio/l-03-01/s2.mp3",
+    "hash": "bcf48592e8ad5e24",
+    "chars": 559,
+    "bytes": 634088,
+    "heading": "Ein Land, das keines war"
+  },
+  "l-03-01/s3": {
+    "file": "audio/l-03-01/s3.mp3",
+    "hash": "420774658d95fdd1",
+    "chars": 651,
+    "bytes": 799182,
+    "heading": "Die Werkzeuge des Ministers Montgelas"
+  },
+  "l-03-01/s4": {
+    "file": "audio/l-03-01/s4.mp3",
+    "hash": "9c78cb65c6fa7efa",
+    "chars": 590,
+    "bytes": 646208,
+    "heading": "Religionsfreiheit aus Notwendigkeit"
+  },
+  "l-03-01/s5": {
+    "file": "audio/l-03-01/s5.mp3",
+    "hash": "65813b657d97f200",
+    "chars": 572,
+    "bytes": 666688,
+    "heading": "Die Verfassung von 1818"
+  },
+  "l-03-02/s1": {
+    "file": "audio/l-03-02/s1.mp3",
+    "hash": "5217acac60a7516f",
+    "chars": 594,
+    "bytes": 708484,
+    "heading": "1806 und 1813: das richtige Timing"
+  },
+  "l-03-02/s2": {
+    "file": "audio/l-03-02/s2.mp3",
+    "hash": "8c523c9bffda11ed",
+    "chars": 621,
+    "bytes": 754460,
+    "heading": "Ludwig der Erste baut ein Selbstbild"
+  },
+  "l-03-02/s3": {
+    "file": "audio/l-03-02/s3.mp3",
+    "hash": "7b86d5d0244f04ad",
+    "chars": 537,
+    "bytes": 595635,
+    "heading": "Vom Hoffest zum Volksfest"
+  },
+  "l-03-02/s4": {
+    "file": "audio/l-03-02/s4.mp3",
+    "hash": "6e25a800414812c9",
+    "chars": 622,
+    "bytes": 741921,
+    "heading": "1871: dabei sein, aber auf eigene Rechnung"
+  },
+  "l-03-02/s5": {
+    "file": "audio/l-03-02/s5.mp3",
+    "hash": "f365891a6481836b",
+    "chars": 629,
+    "bytes": 769924,
+    "heading": "Gewachsen oder gemacht?"
+  },
+  "l-04-01/s1": {
+    "file": "audio/l-04-01/s1.mp3",
+    "hash": "34d54633f1d96415",
+    "chars": 646,
+    "bytes": 754460,
+    "heading": "Fünf Startvorteile"
+  },
+  "l-04-01/s2": {
+    "file": "audio/l-04-01/s2.mp3",
+    "hash": "e1359e24897aa7df",
+    "chars": 902,
+    "bytes": 1050375,
+    "heading": "Eine neue Wirtschaftsidee"
+  },
+  "l-04-01/s3": {
+    "file": "audio/l-04-01/s3.mp3",
+    "hash": "d590672160edaea6",
+    "chars": 663,
+    "bytes": 754460,
+    "heading": "Deutschland: viele Grenzen, wenig Bewegung"
+  },
+  "l-04-01/s4": {
+    "file": "audio/l-04-01/s4.mp3",
+    "hash": "0da433a498c99fc0",
+    "chars": 623,
+    "bytes": 749862,
+    "heading": "1834: der Zollverein"
+  },
+  "l-04-01/s5": {
+    "file": "audio/l-04-01/s5.mp3",
+    "hash": "00ac27e2fe8859fe",
+    "chars": 607,
+    "bytes": 710574,
+    "heading": "Die verspätete Aufholjagd"
+  },
+  "l-04-02/s1": {
+    "file": "audio/l-04-02/s1.mp3",
+    "hash": "a98ab18ac9bf7346",
+    "chars": 602,
+    "bytes": 699707,
+    "heading": "Die Dampfmaschine befreit den Standort"
+  },
+  "l-04-02/s2": {
+    "file": "audio/l-04-02/s2.mp3",
+    "hash": "aa0d02f0f07567a9",
+    "chars": 599,
+    "bytes": 716008,
+    "heading": "Der Kreislauf aus Kohle und Eisen"
+  },
+  "l-04-02/s3": {
+    "file": "audio/l-04-02/s3.mp3",
+    "hash": "6aaaf5c93215b53f",
+    "chars": 613,
+    "bytes": 752370,
+    "heading": "Die Bahn als eigener Kunde"
+  },
+  "l-04-02/s4": {
+    "file": "audio/l-04-02/s4.mp3",
+    "hash": "e49a5c3801ba0426",
+    "chars": 685,
+    "bytes": 897820,
+    "heading": "Nürnberg-Fürth und was folgte"
+  },
+  "l-04-03/s1": {
+    "file": "audio/l-04-03/s1.mp3",
+    "hash": "89aac5be55daae9b",
+    "chars": 634,
+    "bytes": 738159,
+    "heading": "Ein Tag in der Fabrik"
+  },
+  "l-04-03/s2": {
+    "file": "audio/l-04-03/s2.mp3",
+    "hash": "4f2d99fc53681635",
+    "chars": 587,
+    "bytes": 626564,
+    "heading": "Warum das hingenommen wurde"
+  },
+  "l-04-03/s3": {
+    "file": "audio/l-04-03/s3.mp3",
+    "hash": "148f542626addc4e",
+    "chars": 632,
+    "bytes": 733562,
+    "heading": "Wohnen ohne Wohnung"
+  },
+  "l-04-03/s4": {
+    "file": "audio/l-04-03/s4.mp3",
+    "hash": "99687dd71bd2b3a1",
+    "chars": 748,
+    "bytes": 926241,
+    "heading": "Vier Antworten"
+  },
+  "l-04-03/s5": {
+    "file": "audio/l-04-03/s5.mp3",
+    "hash": "e8f849cf7c085f1b",
+    "chars": 648,
+    "bytes": 813810,
+    "heading": "Marx und die Arbeiterbewegung"
+  },
+  "l-04-03/s6": {
+    "file": "audio/l-04-03/s6.mp3",
+    "hash": "4da465a0d47a96a0",
+    "chars": 718,
+    "bytes": 937944,
+    "heading": "Bismarcks Zuckerbrot und Peitsche"
+  },
+  "l-05-01/s1": {
+    "file": "audio/l-05-01/s1.mp3",
+    "hash": "f089643f0b8b3c06",
+    "chars": 807,
+    "bytes": 1007743,
+    "heading": "Drei Kriege in sieben Jahren"
+  },
+  "l-05-01/s2": {
+    "file": "audio/l-05-01/s2.mp3",
+    "hash": "5e3e0af1971f1f6e",
+    "chars": 659,
+    "bytes": 751534,
+    "heading": "Die Emser Depesche"
+  },
+  "l-05-01/s3": {
+    "file": "audio/l-05-01/s3.mp3",
+    "hash": "a863badf24e4197a",
+    "chars": 603,
+    "bytes": 662927,
+    "heading": "Bayern verhandelt"
+  },
+  "l-05-01/s4": {
+    "file": "audio/l-05-01/s4.mp3",
+    "hash": "1f3c7ea997427d27",
+    "chars": 613,
+    "bytes": 738159,
+    "heading": "Versailles, 18. Januar 1871"
+  },
+  "l-05-01/s5": {
+    "file": "audio/l-05-01/s5.mp3",
+    "hash": "707ace75e29af359",
+    "chars": 626,
+    "bytes": 830946,
+    "heading": "Revolution von oben"
+  },
+  "l-05-02/s1": {
+    "file": "audio/l-05-02/s1.mp3",
+    "hash": "3bbbd910a93f0db6",
+    "chars": 590,
+    "bytes": 708484,
+    "heading": "Was modern aussah"
+  },
+  "l-05-02/s2": {
+    "file": "audio/l-05-02/s2.mp3",
+    "hash": "a89afe630e624ae1",
+    "chars": 553,
+    "bytes": 614026,
+    "heading": "Wo die Macht wirklich lag"
+  },
+  "l-05-02/s3": {
+    "file": "audio/l-05-02/s3.mp3",
+    "hash": "3aaab06f0baa86ec",
+    "chars": 620,
+    "bytes": 660837,
+    "heading": "Preußen im Hintergrund"
+  },
+  "l-05-02/s4": {
+    "file": "audio/l-05-02/s4.mp3",
+    "hash": "ac0791e21701c5b1",
+    "chars": 603,
+    "bytes": 729800,
+    "heading": "Reichsfeinde"
+  },
+  "l-05-02/s5": {
+    "file": "audio/l-05-02/s5.mp3",
+    "hash": "5a255b13adbf65f2",
+    "chars": 691,
+    "bytes": 806705,
+    "heading": "Die Uniform als Ausweis"
+  },
+  "l-05-03/s1": {
+    "file": "audio/l-05-03/s1.mp3",
+    "hash": "76706e0dfec5cf96",
+    "chars": 555,
+    "bytes": 690512,
+    "heading": "Eine Gesellschaft im Umbruch"
+  },
+  "l-05-03/s2": {
+    "file": "audio/l-05-03/s2.mp3",
+    "hash": "dddbd0214bee1a9b",
+    "chars": 593,
+    "bytes": 723949,
+    "heading": "Frauen: rechtlich ausgeschlossen"
+  },
+  "l-05-03/s3": {
+    "file": "audio/l-05-03/s3.mp3",
+    "hash": "7212637aa5dde553",
+    "chars": 622,
+    "bytes": 757386,
+    "heading": "Zwei Frauenbewegungen"
+  },
+  "l-05-03/s4": {
+    "file": "audio/l-05-03/s4.mp3",
+    "hash": "4f81bd307690c4ca",
+    "chars": 648,
+    "bytes": 768671,
+    "heading": "Minderheiten"
+  },
+  "l-05-04/s1": {
+    "file": "audio/l-05-04/s1.mp3",
+    "hash": "4e43d7fca63d4828",
+    "chars": 684,
+    "bytes": 846829,
+    "heading": "Ein neues Wort für einen alten Hass"
+  },
+  "l-05-04/s2": {
+    "file": "audio/l-05-04/s2.mp3",
+    "hash": "e56f6da318bf7c64",
+    "chars": 727,
+    "bytes": 880266,
+    "heading": "Eine Lehre ohne wissenschaftliche Grundlage"
+  },
+  "l-05-04/s3": {
+    "file": "audio/l-05-04/s3.mp3",
+    "hash": "dcf2389764099f8d",
+    "chars": 713,
+    "bytes": 802107,
+    "heading": "Organisierter Hass und Sündenböcke"
+  },
+  "l-05-04/s4": {
+    "file": "audio/l-05-04/s4.mp3",
+    "hash": "7676934ef8693325",
+    "chars": 708,
+    "bytes": 787897,
+    "heading": "Gleichstellung als Auslöser"
+  },
+  "l-06-01/s1": {
+    "file": "audio/l-06-01/s1.mp3",
+    "hash": "6fab600469483b9e",
+    "chars": 587,
+    "bytes": 696364,
+    "heading": "Der Wettlauf"
+  },
+  "l-06-01/s2": {
+    "file": "audio/l-06-01/s2.mp3",
+    "hash": "55ee7973b42552ae",
+    "chars": 590,
+    "bytes": 678809,
+    "heading": "Vier Motive"
+  },
+  "l-06-01/s3": {
+    "file": "audio/l-06-01/s3.mp3",
+    "hash": "f4f21748a4feda59",
+    "chars": 606,
+    "bytes": 685497,
+    "heading": "Die Rechtfertigung und ihr Kern"
+  },
+  "l-06-01/s4": {
+    "file": "audio/l-06-01/s4.mp3",
+    "hash": "fd7306ff2b48b5e7",
+    "chars": 613,
+    "bytes": 746519,
+    "heading": "Herero und Nama"
+  },
+  "l-06-01/s5": {
+    "file": "audio/l-06-01/s5.mp3",
+    "hash": "21447e599bb70b19",
+    "chars": 653,
+    "bytes": 726457,
+    "heading": "Was heute daraus folgt"
+  },
+  "l-06-02/s1": {
+    "file": "audio/l-06-02/s1.mp3",
+    "hash": "8df7a7eb203445da",
+    "chars": 579,
+    "bytes": 688422,
+    "heading": "Bismarcks Bündnissystem"
+  },
+  "l-06-02/s2": {
+    "file": "audio/l-06-02/s2.mp3",
+    "hash": "6f5658f214a2c5bf",
+    "chars": 555,
+    "bytes": 655822,
+    "heading": "Der neue Kurs"
+  },
+  "l-06-02/s3": {
+    "file": "audio/l-06-02/s3.mp3",
+    "hash": "4b3e75e95fc354af",
+    "chars": 635,
+    "bytes": 750698,
+    "heading": "Der Flottenbau"
+  },
+  "l-06-02/s4": {
+    "file": "audio/l-06-02/s4.mp3",
+    "hash": "1ce2af375d0d51e1",
+    "chars": 658,
+    "bytes": 772432,
+    "heading": "Krisen, die zusammenschweißen"
+  },
+  "l-06-03/s1": {
+    "file": "audio/l-06-03/s1.mp3",
+    "hash": "d6c52bab1dbdf2a6",
+    "chars": 620,
+    "bytes": 726875,
+    "heading": "Anlass und Ursache"
+  },
+  "l-06-03/s2": {
+    "file": "audio/l-06-03/s2.mp3",
+    "hash": "3f3bdc75cf037129",
+    "chars": 624,
+    "bytes": 695110,
+    "heading": "Das Pulverfass Balkan"
+  },
+  "l-06-03/s3": {
+    "file": "audio/l-06-03/s3.mp3",
+    "hash": "3afe5af7fe6976cb",
+    "chars": 626,
+    "bytes": 786643,
+    "heading": "Der Juli 1914"
+  },
+  "l-06-03/s4": {
+    "file": "audio/l-06-03/s4.mp3",
+    "hash": "47db98e4ea2f81e0",
+    "chars": 603,
+    "bytes": 610264,
+    "heading": "Belgien und Großbritannien"
+  },
+  "l-06-03/s5": {
+    "file": "audio/l-06-03/s5.mp3",
+    "hash": "0e84be71e5efb13b",
+    "chars": 592,
+    "bytes": 660001,
+    "heading": "Die Schuldfrage"
+  },
+  "l-06-04/s1": {
+    "file": "audio/l-06-04/s1.mp3",
+    "hash": "7cd3c2b17d88f229",
+    "chars": 623,
+    "bytes": 771596,
+    "heading": "Der Plan scheitert"
+  },
+  "l-06-04/s2": {
+    "file": "audio/l-06-04/s2.mp3",
+    "hash": "f3f45f5d84058a46",
+    "chars": 604,
+    "bytes": 701797,
+    "heading": "Materialschlachten"
+  },
+  "l-06-04/s3": {
+    "file": "audio/l-06-04/s3.mp3",
+    "hash": "ca523f04010d1c2a",
+    "chars": 597,
+    "bytes": 686333,
+    "heading": "Die Heimatfront"
+  },
+  "l-06-04/s4": {
+    "file": "audio/l-06-04/s4.mp3",
+    "hash": "045c7b49f52c319c",
+    "chars": 643,
+    "bytes": 800017,
+    "heading": "Amerika tritt ein"
+  },
+  "l-06-04/s5": {
+    "file": "audio/l-06-04/s5.mp3",
+    "hash": "1ac17f1ae88d25df",
+    "chars": 705,
+    "bytes": 866055,
+    "heading": "Russland scheidet aus"
+  },
+  "l-06-04/s6": {
+    "file": "audio/l-06-04/s6.mp3",
+    "hash": "1f08ffc852077c76",
+    "chars": 543,
+    "bytes": 668360,
+    "heading": "Was übrig blieb"
+  }
+}
