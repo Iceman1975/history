@@ -3,6 +3,7 @@ window.LERNSTOFF = {
  "chapters": [
   {
    "id": "kap-00",
+   "code": "00",
    "order": 0,
    "title": "Die Aufklärung",
    "longitudinal": false,
@@ -15,16 +16,28 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 0,
     "tasks": 11,
-    "lessons": 3
+    "lessons": 3,
+    "maxPoints": 35
    },
    "lessons": [
     "l-00-01",
     "l-00-02",
     "l-00-03"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S01-03.html",
+     "label": "Mitschrift S. 1–3"
+    },
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S04-09.html",
+     "label": "Mitschrift S. 4–9"
+    }
    ]
   },
   {
    "id": "kap-01",
+   "code": "01",
    "order": 1,
    "title": "Die Französische Revolution und Europa",
    "longitudinal": false,
@@ -39,7 +52,8 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 11,
     "tasks": 11,
-    "lessons": 5
+    "lessons": 5,
+    "maxPoints": 86
    },
    "lessons": [
     "l-01-01",
@@ -47,10 +61,17 @@ window.LERNSTOFF = {
     "l-01-03",
     "l-01-04",
     "l-01-05"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S10-15.html",
+     "label": "Mitschrift S. 10–15"
+    }
    ]
   },
   {
    "id": "kap-02",
+   "code": "02",
    "order": 2,
    "title": "Einigkeit und Recht und Freiheit? - Restauration und Revolution",
    "longitudinal": false,
@@ -64,17 +85,25 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 11,
     "tasks": 14,
-    "lessons": 4
+    "lessons": 4,
+    "maxPoints": 99
    },
    "lessons": [
     "l-02-00",
     "l-02-01",
     "l-02-02",
     "l-02-03"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S16-21.html",
+     "label": "Mitschrift S. 16–21"
+    }
    ]
   },
   {
    "id": "laengsschnitt-bayern",
+   "code": "03",
    "order": 3,
    "title": "Bayern - Identität, Staatsgebiet und kulturelles Erbe",
    "longitudinal": true,
@@ -83,15 +112,18 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 5,
     "tasks": 3,
-    "lessons": 2
+    "lessons": 2,
+    "maxPoints": 41
    },
    "lessons": [
     "l-03-01",
     "l-03-02"
-   ]
+   ],
+   "sources": []
   },
   {
    "id": "kap-04",
+   "code": "04",
    "order": 4,
    "title": "Industrialisierung und Soziale Frage",
    "longitudinal": false,
@@ -104,16 +136,24 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 11,
     "tasks": 9,
-    "lessons": 3
+    "lessons": 3,
+    "maxPoints": 83
    },
    "lessons": [
     "l-04-01",
     "l-04-02",
     "l-04-03"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S22-27.html",
+     "label": "Mitschrift S. 22–27"
+    }
    ]
   },
   {
    "id": "kap-05",
+   "code": "05",
    "order": 5,
    "title": "Das Deutsche Kaiserreich",
    "longitudinal": false,
@@ -127,17 +167,25 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 12,
     "tasks": 12,
-    "lessons": 4
+    "lessons": 4,
+    "maxPoints": 101
    },
    "lessons": [
     "l-05-01",
     "l-05-02",
     "l-05-03",
     "l-05-04"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S28-33.html",
+     "label": "Mitschrift S. 28–33"
+    }
    ]
   },
   {
    "id": "kap-06",
+   "code": "06",
    "order": 6,
    "title": "Imperialismus und Erster Weltkrieg",
    "longitudinal": false,
@@ -151,13 +199,24 @@ window.LERNSTOFF = {
    "counts": {
     "cards": 13,
     "tasks": 9,
-    "lessons": 4
+    "lessons": 4,
+    "maxPoints": 88
    },
    "lessons": [
     "l-06-01",
     "l-06-02",
     "l-06-03",
     "l-06-04"
+   ],
+   "sources": [
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S28-33.html",
+     "label": "Mitschrift S. 28–33"
+    },
+    {
+     "href": "quellen/aufklaerung/mitschrift-aufklaerung-S34-35.html",
+     "label": "Mitschrift S. 34–35"
+    }
    ]
   }
  ],

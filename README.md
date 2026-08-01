@@ -115,6 +115,17 @@ gelöschte Browserdaten kosten damit keinen Fortschritt mehr.
 Fortschritt je Kapitel, offene Wiederholungskarten, durchschnittliche
 Trefferquote und die letzten Versuche.
 
+Jede Aufgabe bringt Punkte: Multiple-Choice 1 Punkt, Zuordnung 1 Punkt je
+Paar, Freitext die Summe der Aspektgewichte aus dem Erwartungshorizont.
+`lernhilfe.py web` berechnet daraus je Kapitel die insgesamt erreichbare
+Punktzahl (`counts.maxPoints`); der Server liefert zu jeder Aufgabe das
+beste bisher erzielte Ergebnis. Aus erreichten zu erreichbaren Punkten
+ergibt sich eine Note (Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab
+67 % Note 3, ab 50 % Note 4, ab 30 % Note 5, darunter Note 6 — eine grobe
+Orientierung, keine echte Schulnote). Punktestand und Note stehen sowohl
+auf der Startseite als auch im Lernstand-Dashboard, jeweils zusammen mit
+den passenden Mitschrift-Seiten des Kapitels.
+
 ## Docker
 
 ```bash
@@ -263,6 +274,5 @@ demotiviert aufhört.
 - Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen
   in den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
   Zuordnung (`matching_tasks`) und Multiple-Choice sind es inzwischen.
-- Nur Kapitel 0 (Aufklärung) ist bisher aus der Unterrichtsmitschrift
-  entstanden. Die Kapitel 1, 2, 4, 5 und 6 warten noch auf den Abgleich mit
-  den Korrekturhinweisen aus `content/quellen/aufklaerung/00-README.md`.
+- Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) fließen
+  deshalb auch nicht in `counts.maxPoints` und die Note ein.

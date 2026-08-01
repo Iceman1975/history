@@ -589,28 +589,29 @@ def render_quellen() -> int:
 # content.js - nur was der Browser sehen darf
 # ---------------------------------------------------------------------------
 
+def _task_max_points(t):
+    """Maximal erreichbare Punkte einer Freitextaufgabe - dieselbe Rechnung
+    wie in evaluate(), aber ohne LLM-Aufruf, damit sie sich beim Aufbau von
+    content.js schon für unbeantwortete Aufgaben angeben lässt."""
+    aspects = t.get("aspects") or t.get("required_elements") or []
+    return sum(a.get("weight", 1) for a in aspects)
+
+
+def _resolve_source(source, lesson_id=None):
+    if not source:
+        return None
+    src_path = QUELLEN_DIR / f"{source['file']}.md"
+    if not src_path.exists():
+        if lesson_id:
+            print(f"Warnung: Quelle fehlt für {lesson_id}: {src_path}")
+        return None
+    return {"href": f"quellen/{source['file']}.html", "label": source["label"]}
+
+
 def cmd_web(_args):
     chapters, lessons, tasks, quiz = load_all()
     mpath = AUDIO_DIR / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
-
-    out_chapters = []
-    for cid, ch in sorted(chapters.items(), key=lambda kv: kv[1]["order"]):
-        ch_lessons = [l for l in lessons.values() if l["_chapter"] == cid]
-        ch_lessons.sort(key=lambda l: l["id"])
-        out_chapters.append({
-            "id": cid,
-            "order": ch["order"],
-            "title": ch["title"],
-            "longitudinal": ch["longitudinal"],
-            "note": ch["note"],
-            "topics": ch["topics"],
-            "counts": {"cards": len(ch["cards"]),
-                       "tasks": sum(1 for t in tasks.values() if t["_chapter"] == cid)
-                                + sum(1 for q in quiz.values() if q["_chapter"] == cid),
-                       "lessons": len(ch_lessons)},
-            "lessons": [l["id"] for l in ch_lessons],
-        })
 
     # WICHTIG: nur Frage und Metadaten, keine Aspekte und keine Musterlösungen.
     out_tasks = {tid: {"id": tid, "afb": t.get("afb"), "mode": t.get("mode"),
@@ -639,21 +640,12 @@ def cmd_web(_args):
 
     out_lessons = {}
     for lid, l in lessons.items():
-        source = l.get("source")
-        if source:
-            src_path = QUELLEN_DIR / f"{source['file']}.md"
-            if not src_path.exists():
-                print(f"Warnung: Quelle fehlt für {lid}: {src_path}")
-                source = None
-            else:
-                source = {"href": f"quellen/{source['file']}.html", "label": source["label"]}
-
         out_lessons[lid] = {
             "id": lid,
             "title": l.get("title", ""),
             "guiding": flat_text(l.get("guiding_question", "")),
             "chapter": l["_chapter"] or "",
-            "source": source,
+            "source": _resolve_source(l.get("source"), lid),
             # Nur Aufgaben ausliefern, die es wirklich gibt - egal welchen Typs.
             "tasks": [t for t in l.get("follow_up_tasks", []) if t in tasks or t in quiz_ids],
             "segments": [{
@@ -664,6 +656,45 @@ def cmd_web(_args):
                 "audio": manifest.get(f"{lid}/{s['id']}", {}).get("file"),
             } for s in l["segments"]],
         }
+
+    # Punkte pro Kapitel und Quellenverweise erst jetzt bauen, weil beides
+    # von den bereits aufgelösten Lektionen (out_lessons) abhängt.
+    out_chapters = []
+    for cid, ch in sorted(chapters.items(), key=lambda kv: kv[1]["order"]):
+        ch_lessons = [l for l in lessons.values() if l["_chapter"] == cid]
+        ch_lessons.sort(key=lambda l: l["id"])
+
+        max_points = (sum(_task_max_points(t) for t in tasks.values() if t["_chapter"] == cid)
+                      + sum(1 for q in quiz.values() if q["_chapter"] == cid and q["kind"] == "mc")
+                      + sum(len(q["pairs"]) for q in quiz.values()
+                            if q["_chapter"] == cid and q["kind"] == "matching"))
+
+        sources, seen_href = [], set()
+        for l in ch_lessons:
+            src = out_lessons[l["id"]]["source"]
+            if src and src["href"] not in seen_href:
+                seen_href.add(src["href"])
+                sources.append(src)
+
+        out_chapters.append({
+            "id": cid,
+            # Zweistelliger Code, wie er in Aufgaben-IDs steckt (f-01-002, q-06-001, ...).
+            # NICHT aus cid ableiten: der Längsschnitt heißt "laengsschnitt-bayern",
+            # nicht "kap-03" - seine Aufgaben tragen trotzdem den Code "03".
+            "code": f"{ch['order']:02d}",
+            "order": ch["order"],
+            "title": ch["title"],
+            "longitudinal": ch["longitudinal"],
+            "note": ch["note"],
+            "topics": ch["topics"],
+            "counts": {"cards": len(ch["cards"]),
+                       "tasks": sum(1 for t in tasks.values() if t["_chapter"] == cid)
+                                + sum(1 for q in quiz.values() if q["_chapter"] == cid),
+                       "lessons": len(ch_lessons),
+                       "maxPoints": max_points},
+            "lessons": [l["id"] for l in ch_lessons],
+            "sources": sources,
+        })
 
     payload = {"chapters": out_chapters, "lessons": out_lessons, "tasks": out_tasks,
                "mc": out_mc, "matching": out_matching}

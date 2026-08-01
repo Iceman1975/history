@@ -128,7 +128,7 @@ const Progress = {
   // tasks/lessons/review kommen vom Server (siehe loadProgress). Die
   // localStorage-Werte dienen nur als Anzeige, solange der erste
   // /api/progress-Aufruf noch nicht zurück ist oder offline fehlschlägt.
-  tasks: Store.get("tasks", {}),      // taskId -> {best, attempts, last}
+  tasks: Store.get("tasks", {}),      // taskId -> {best, bestPoints, maxPoints, attempts, last}
   lessons: Store.get("lessons", {}),  // lessonId -> {heard, at}
   review: Store.get("review", {}),    // fehlkonzeptId -> {id, text, correction, at}
   history: [],                        // letzte Versuche, neueste zuerst
@@ -180,24 +180,24 @@ async function loadProgress() {
 
 const DEMO = {
   chapters: [
-    { id: "kap-01", order: 1, title: "Die Französische Revolution und Europa",
+    { id: "kap-01", code: "01", order: 1, title: "Die Französische Revolution und Europa",
       topics: ["Krise des Ancien Régime", "Generalstände bis Bastille", "Schreckensherrschaft und Napoleon", "Neuordnung Europas"],
-      counts: { cards: 11, tasks: 6, lessons: 1 }, lessons: ["l-01-02"] },
-    { id: "kap-02", order: 2, title: "Restauration und Revolution",
+      counts: { cards: 11, tasks: 6, lessons: 1, maxPoints: 0 }, lessons: ["l-01-02"], sources: [] },
+    { id: "kap-02", code: "02", order: 2, title: "Restauration und Revolution",
       topics: ["Wiener Kongress", "Vormärz und Protest", "Revolution 1848/49"],
-      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-03", order: 3, title: "Längsschnitt Bayern", longitudinal: true,
+      counts: { cards: 11, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-03", code: "03", order: 3, title: "Längsschnitt Bayern", longitudinal: true,
       topics: ["Staatsgebiet und Reformen", "Kulturelle Identität"],
-      counts: { cards: 5, tasks: 3, lessons: 0 }, lessons: [] },
-    { id: "kap-04", order: 4, title: "Industrialisierung und Soziale Frage",
+      counts: { cards: 5, tasks: 3, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-04", code: "04", order: 4, title: "Industrialisierung und Soziale Frage",
       topics: ["England als Vorreiter", "Wandel der Arbeitswelt", "Die Soziale Frage"],
-      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-05", order: 5, title: "Das Deutsche Kaiserreich",
+      counts: { cards: 11, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-05", code: "05", order: 5, title: "Das Deutsche Kaiserreich",
       topics: ["Reichsgründung 1871", "Politik und Militarismus", "Alltag und Minderheiten"],
-      counts: { cards: 12, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-06", order: 6, title: "Imperialismus und Erster Weltkrieg",
+      counts: { cards: 12, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-06", code: "06", order: 6, title: "Imperialismus und Erster Weltkrieg",
       topics: ["Aufteilung der Welt", "Weltmachtstreben", "Julikrise 1914", "Der Krieg"],
-      counts: { cards: 13, tasks: 6, lessons: 0 }, lessons: [] },
+      counts: { cards: 13, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
   ],
   lessons: {
     "l-01-02": {
@@ -406,13 +406,34 @@ function go(v, id) {
 
 function chapterProgress(ch) {
   const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
-  // Aufgaben-IDs folgen dem Muster <typ>-<kapitel>-<nr>, z.B. f-01-001, q-01-001,
-  // m-01-001. Nur auf "f-" zu prüfen würde Multiple-Choice und Zuordnung
-  // unterschlagen, seit es die auch gibt.
-  const code = ch.id.slice(-2);
-  const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === code).length;
+  const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === ch.code).length;
   const total = (ch.counts.lessons || 0) + (ch.counts.tasks || 0);
   return total ? (done + tasksDone) / total : 0;
+}
+
+// Punktestand eines Kapitels: Summe der besten Ergebnisse je Aufgabe
+// gegen die im Kapitel insgesamt erreichbare Punktzahl (counts.maxPoints,
+// von lernhilfe.py aus Aspektgewichten bzw. Aufgabenzahl berechnet).
+function chapterPoints(ch) {
+  let earned = 0, attempted = false;
+  for (const [tid, p] of Object.entries(Progress.tasks)) {
+    if (tid.split("-")[1] !== ch.code) continue;
+    earned += p.bestPoints || 0;
+    attempted = true;
+  }
+  const max = ch.counts.maxPoints || 0;
+  return { earned, max, quote: max ? earned / max : 0, attempted };
+}
+
+// Notenschlüssel, wie er für Proben in der Sekundarstufe üblich ist.
+// Nur eine Orientierungshilfe, keine tatsächliche Schulnote.
+function gradeFor(quote) {
+  if (quote >= 0.92) return 1;
+  if (quote >= 0.81) return 2;
+  if (quote >= 0.67) return 3;
+  if (quote >= 0.50) return 4;
+  if (quote >= 0.30) return 5;
+  return 6;
 }
 
 /* --------------------------------- Anmeldung -------------------------------- */
@@ -502,6 +523,8 @@ function renderIndex() {
     </div>
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
+      const pts = chapterPoints(ch);
+      const grade = pts.attempted ? gradeFor(pts.quote) : null;
       const has = (ch.lessons || []).filter(l => DATA.lessons[l]);
       return `
       <div class="chapter ${ch.longitudinal ? "longi" : ""}">
@@ -510,6 +533,8 @@ function renderIndex() {
           <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
             <h2 style="font-size:19px">${esc(ch.title)}</h2>
             ${ch.longitudinal ? `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Längsschnitt</span>` : ""}
+            ${grade ? `<span class="mono" style="font-size:12px;color:${grade <= 2 ? "var(--green)" : grade <= 4 ? "var(--ochre)" : "var(--ox)"}">
+                Note ${grade} · ${Math.round(pts.earned * 10) / 10}/${pts.max} Punkte</span>` : ""}
           </div>
           <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${
             (ch.topics && ch.topics.length) ? ch.topics.map(esc).join(" · ") : esc(ch.note || "")
@@ -525,6 +550,10 @@ function renderIndex() {
                  </button>`).join("")
               : `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Wissenstext fehlt noch</span>`}
           </div>
+          ${(ch.sources || []).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+            ${ch.sources.map(s => `<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"
+                style="text-decoration:none">📄 ${esc(s.label)}</a>`).join("")}
+          </div>` : ""}
         </div>
       </div>`;
     }).join("")}
@@ -559,6 +588,12 @@ function renderDashboard() {
   const reviewCards = Object.values(Progress.review);
   const history = (Progress.history || []).slice(0, 12);
 
+  const chapterScores = DATA.chapters.map(ch => ({ ch, pts: chapterPoints(ch) }));
+  const totalEarned = chapterScores.reduce((s, c) => s + c.pts.earned, 0);
+  const totalMax = chapterScores.reduce((s, c) => s + c.pts.max, 0);
+  const anyAttempt = chapterScores.some(c => c.pts.attempted);
+  const overallQuote = totalMax ? totalEarned / totalMax : 0;
+
   el.innerHTML = `
   <section class="rise">
     <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
@@ -568,19 +603,30 @@ function renderDashboard() {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:32px">
       ${statTile("Wissenstexte gehört", `${heardCount} / ${totalLessons}`)}
       ${statTile("Aufgaben bearbeitet", `${attempted} / ${totalTasks}`)}
-      ${statTile("Ø Trefferquote", attempted ? `${Math.round(avgQuote * 100)} %` : "—")}
+      ${statTile("Punkte gesamt", `${Math.round(totalEarned * 10) / 10} / ${totalMax}`)}
+      ${statTile("Note gesamt", anyAttempt ? `${gradeFor(overallQuote)}` : "—")}
       ${statTile("Wiederholungskarten offen", `${reviewCards.length}`)}
     </div>
 
     <h2 style="font-size:17px;margin-bottom:12px">Fortschritt je Kapitel</h2>
-    ${DATA.chapters.map(ch => {
+    ${chapterScores.map(({ ch, pts }) => {
       const p = chapterProgress(ch);
+      const grade = pts.attempted ? gradeFor(pts.quote) : null;
       return `<div style="padding:10px 0;border-bottom:1px solid var(--rule)">
         <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px">
           <span>${esc(ch.title)}</span>
           <span class="mono" style="color:var(--ink-soft);flex:0 0 auto">${Math.round(p * 100)} %</span>
         </div>
         <div class="bar" style="max-width:none"><i style="width:${Math.round(p * 100)}%"></i></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12.5px;color:var(--ink-soft)">
+          <span class="mono">${Math.round(pts.earned * 10) / 10} / ${pts.max} Punkte</span>
+          ${grade ? `<span class="mono" style="color:${grade <= 2 ? "var(--green)" : grade <= 4 ? "var(--ochre)" : "var(--ox)"}">Note ${grade}</span>`
+                  : `<span>noch keine Aufgabe bearbeitet</span>`}
+        </div>
+        ${(ch.sources || []).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+          ${ch.sources.map(s => `<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"
+              style="text-decoration:none">📄 ${esc(s.label)}</a>`).join("")}
+        </div>` : ""}
       </div>`;
     }).join("")}
 
