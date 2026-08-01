@@ -157,10 +157,28 @@ den passenden Mitschrift-Seiten des Kapitels.
 docker compose up --build
 ```
 
-Audio wird bewusst **nicht** im Image gerendert — das kostet Geld und gehört
-einmalig auf den Entwicklungsrechner. `web/audio` wird als Volume eingehängt.
-`data/` ebenso, sonst verliert der Container bei jedem Neustart alle Konten
-und den gespeicherten Lernstand.
+Audio wird bewusst **nicht im Image gerendert** — das kostet Geld und gehört
+einmalig auf den Entwicklungsrechner, aufgerufen wird dabei nur die
+ElevenLabs-API. Die fertigen MP3-Dateien liegen als normale Dateien im
+Repository und werden beim Bauen mitkopiert; `web/audio` lässt sich beim
+Start trotzdem als Volume einhängen, um sie ohne Neubau zu aktualisieren.
+`data/` immer als Volume einhängen, sonst verliert der Container bei jedem
+Neustart alle Konten und den gespeicherten Lernstand.
+
+**CI:** `.github/workflows/docker-image.yml` baut bei jedem Push auf `main`
+automatisch ein Image für `linux/amd64` und `linux/arm64` und veröffentlicht
+es nach `ghcr.io/iceman1975/history` (Tags `latest` und die volle Commit-SHA).
+Kein zusätzliches Secret nötig — der Workflow nutzt den von GitHub Actions
+automatisch bereitgestellten `GITHUB_TOKEN` mit Paketschreibrechten. Fertiges
+Image ziehen:
+
+```bash
+docker pull ghcr.io/iceman1975/history:latest
+```
+
+Das Paket ist standardmäßig privat, solange das Repository es ist. Es unter
+GitHub → Packages → history → Package settings sichtbar/öffentlich zu
+machen, ist ein bewusster, separater Schritt.
 
 ---
 
