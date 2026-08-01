@@ -239,11 +239,24 @@ function quizItemsFor(les) {
 function currentQuizItem() { return quizItems[quizIndex] || null; }
 function hasNextQuizItem() { return quizIndex < quizItems.length - 1; }
 function goToQuizIndex(i) {
+  stopMicCapture();
   quizIndex = i;
   quizState = freshFreitextState();
   mcState = freshMcState();
   matchState = freshMatchState();
   render();
+}
+
+// Sowohl SpeechRecognition als auch ein offener MediaRecorder-Mikrofonstream
+// müssen beim Verlassen der Frage beendet werden - sonst bleibt auf dem
+// Handy die Aufnahmeanzeige aktiv, obwohl niemand mehr zuhört.
+function stopMicCapture() {
+  if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    recorderAborted = true;
+    try { mediaRecorder.stop(); } catch (e) {}
+  }
+  mediaRecorder = null;
 }
 
 // Ergebnis je Aufgabe für das Fazit am Ende der Lektion. Ein erneuter
@@ -386,6 +399,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 function go(v, id) {
   Narrator.stop();
+  stopMicCapture();
   view = v;
   if (v === "lesson" || v === "quiz") {
     if (id && id !== lessonId) {
@@ -745,7 +759,10 @@ function paintPlayer() {
 
 /* ------------------------------- Fragenteil -------------------------------- */
 
-function freshFreitextState() { return { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false }; }
+function freshFreitextState() {
+  return { answer: "", fromSpeech: false, busy: false, result: null, error: "",
+           recording: false, transcribing: false };
+}
 function freshMcState() { return { selected: null, busy: false, result: null, error: "" }; }
 function freshMatchState() { return { answer: {}, busy: false, result: null, error: "" }; }
 
@@ -753,6 +770,18 @@ let quizState = freshFreitextState();
 let mcState = freshMcState();
 let matchState = freshMatchState();
 let recognition = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let recorderAborted = false;
+
+// window.SpeechRecognition (Chrome, Edge, Android-Browser) diktiert live und
+// kostenlos im Browser. Safari/iOS implementiert dieses Web-API bis heute
+// nicht - dort bleibt nur: Audio aufnehmen (MediaRecorder, seit iOS 14.3
+// unterstützt) und zur Texterkennung an den Server schicken.
+function speechInputSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition
+    || (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder));
+}
 
 function nextQuestionHtml() {
   return hasNextQuizItem()
@@ -781,8 +810,10 @@ function renderQuiz() {
 
 function renderFreitext(taskId) {
   const task = DATA.tasks[taskId];
-  const srOK = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micOK = speechInputSupported();
   const p = Progress.tasks[taskId];
+  const micLabel = quizState.recording ? "● Aufnahme stoppen"
+    : quizState.transcribing ? "Wird erkannt …" : "Sprechen";
   return `
     <div class="panel" style="margin-bottom:22px">
       <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
@@ -797,12 +828,12 @@ function renderFreitext(taskId) {
     <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
       placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
-      <button class="primary" id="check" ${quizState.busy ? "disabled" : ""}>
+      <button class="primary" id="check" ${quizState.busy || quizState.transcribing ? "disabled" : ""}>
         ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
-      ${srOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
-          style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}">
-          ${quizState.recording ? "● Aufnahme stoppen" : "Sprechen"}</button>`
-        : `<span style="font-size:12px;color:var(--gray)">Spracheingabe nur in Chrome oder Edge</span>`}
+      ${micOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
+          style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}"
+          ${quizState.transcribing ? "disabled" : ""}>${micLabel}</button>`
+        : `<span style="font-size:12px;color:var(--gray)">Spracheingabe wird von diesem Browser nicht unterstützt</span>`}
     </div>
     ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
     <div id="result">${quizState.result ? resultHtml(quizState.result, taskId) : ""}</div>
@@ -872,7 +903,7 @@ async function check(taskId) {
     quizState.error = "Schreib oder sprich zuerst eine Antwort.";
     return renderQuiz();
   }
-  if (recognition) recognition.stop();
+  stopMicCapture();
   Narrator.stop();
   quizState.busy = true; quizState.error = ""; quizState.result = null;
   renderQuiz();
@@ -896,8 +927,17 @@ async function check(taskId) {
 }
 
 function toggleMic() {
-  if (quizState.recording) { recognition && recognition.stop(); return; }
+  if (quizState.recording) {
+    if (recognition) recognition.stop();
+    if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) return startNativeRecognition(SR);
+  if (navigator.mediaDevices && window.MediaRecorder) return startRecordedUpload();
+}
+
+function startNativeRecognition(SR) {
   const r = new SR();
   r.lang = "de-DE"; r.continuous = true; r.interimResults = false;
   r.onresult = e => {
@@ -914,6 +954,76 @@ function toggleMic() {
   r.onend = () => { quizState.recording = false; renderQuiz(); };
   recognition = r; r.start();
   quizState.recording = true;
+  renderQuiz();
+}
+
+// Fallback für Browser ohne window.SpeechRecognition - vor allem Safari/iOS.
+// Nimmt Audio über MediaRecorder auf und schickt sie zur Texterkennung an
+// /api/speech-to-text (siehe lernhilfe.py, nutzt ElevenLabs Scribe).
+async function startRecordedUpload() {
+  quizState.error = "";
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    quizState.error = "Mikrofonzugriff wurde nicht erlaubt.";
+    return renderQuiz();
+  }
+  const mimeType = ["audio/mp4", "audio/webm", "audio/ogg"]
+    .find(t => window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  recordedChunks = [];
+  try {
+    mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+  } catch (e) {
+    stream.getTracks().forEach(t => t.stop());
+    quizState.error = "Aufnahme wird von diesem Browser nicht unterstützt.";
+    return renderQuiz();
+  }
+  mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = e => {
+    // e.target statt der äußeren Variable "mediaRecorder" verwenden: die
+    // kann zu diesem Zeitpunkt schon null sein, wenn stopMicCapture() beim
+    // Verlassen der Frage dazwischenfunkt (siehe dort).
+    stream.getTracks().forEach(t => t.stop());
+    quizState.recording = false;
+    if (recorderAborted) { recorderAborted = false; return; }
+    uploadRecording(new Blob(recordedChunks, { type: e.target.mimeType || mimeType || "audio/webm" }));
+  };
+  mediaRecorder.start();
+  quizState.recording = true;
+  renderQuiz();
+}
+
+async function uploadRecording(blob) {
+  if (!blob.size) {
+    quizState.error = "Keine Aufnahme erkannt. Bitte noch einmal versuchen.";
+    return renderQuiz();
+  }
+  quizState.transcribing = true;
+  renderQuiz();
+  try {
+    const res = await fetch("/api/speech-to-text", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": blob.type || "application/octet-stream" },
+      body: blob,
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* leerer Body */ }
+    if (!res.ok) throw new Error((data && data.error) || `Serverfehler (${res.status})`);
+    const text = ((data && data.text) || "").trim();
+    if (!text) {
+      quizState.error = "Es wurde kein Text erkannt. Bitte noch einmal versuchen.";
+    } else {
+      quizState.answer = (quizState.answer ? quizState.answer.trim() + " " : "") + text;
+      quizState.fromSpeech = true;
+      const ta = document.getElementById("answer");
+      if (ta) ta.value = quizState.answer;
+    }
+  } catch (e) {
+    quizState.error = e.message;
+  }
+  quizState.transcribing = false;
   renderQuiz();
 }
 

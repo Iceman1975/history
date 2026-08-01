@@ -97,6 +97,31 @@ Reichsdeputationshauptschluss, Ancien Régime, Kiautschou, Gavrilo Princip.
 Bei Bedarf lässt sich in ElevenLabs ein Aussprachewörterbuch hinterlegen und
 über `pronunciation_dictionary_locators` einbinden.
 
+## Spracheingabe bei Freitextaufgaben
+
+Der "Sprechen"-Knopf bei Freitextaufgaben nutzt, wo verfügbar,
+`window.SpeechRecognition` - live, kostenlos, direkt im Browser (Chrome,
+Edge, die meisten Android-Browser). **Safari unter iOS und macOS
+implementiert dieses Web-API bis heute nicht.** Ohne Fallback bliebe dort
+nur Tippen.
+
+Deshalb nimmt das Frontend dort stattdessen über `MediaRecorder` (von iOS
+Safari seit Version 14.3 unterstützt) eine Audiodatei auf und schickt sie
+an `POST /api/speech-to-text`. Der Server transkribiert sie über
+ElevenLabs Scribe (`ELEVENLABS_API_KEY` - dieselbe Variable wie für die
+Sprachausgabe) und schickt nur den erkannten Text zurück; die Aufnahme
+selbst wird nicht gespeichert. Fehlt der Schlüssel, meldet der Endpunkt
+das klar zurück, statt den Server abstürzen zu lassen - `need()` (das bei
+CLI-Befehlen wie `audio` per `sys.exit()` abbricht) wird im Request-Handler
+bewusst nicht verwendet.
+
+Welcher Weg greift, entscheidet `speechInputSupported()` beim Rendern der
+Aufgabe: `window.SpeechRecognition` zuerst, sonst `getUserMedia` +
+`MediaRecorder`, sonst gar keine Spracheingabe (Mikrofonzugriff verweigert
+oder Browser ohne beides). Verlässt man die Frage mitten in einer
+Aufnahme, bricht `stopMicCapture()` sie sauber ab - kein hängender
+Mikrofonzugriff, keine verspätete Transkription in der falschen Frage.
+
 ## Konten und Lernstand
 
 `python lernhilfe.py serve` verlangt jetzt eine Anmeldung. Beim ersten

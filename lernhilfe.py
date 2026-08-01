@@ -8,7 +8,9 @@ lernhilfe.py - Werkzeug für Audio, Inhalt und lokalen Server.
   python lernhilfe.py serve                  Statisch ausliefern + Bewertungs-Endpunkt
 
 Umgebungsvariablen:
-  ELEVENLABS_API_KEY   für "audio"
+  ELEVENLABS_API_KEY   für "audio"; ermöglicht bei "serve" zusätzlich die
+                       Spracherkennung für Browser ohne window.SpeechRecognition
+                       (Safari/iOS) über /api/speech-to-text
   ELEVENLABS_VOICE_ID  Stimme (siehe "voices")
   ANTHROPIC_API_KEY    für "serve"
 
@@ -901,6 +903,7 @@ def cmd_serve(args):
                 "/api/progress/lesson": self._lesson_heard,
                 "/api/evaluate": self._evaluate,
                 "/api/quiz/check": self._quiz_check,
+                "/api/speech-to-text": self._speech_to_text,
             }
             handler = routes.get(self.path)
             if not handler:
@@ -993,6 +996,43 @@ def cmd_serve(args):
                 store.add_review_cards(uid, out["fehlkonzepte"])
             self._json(200, out)
 
+        def _speech_to_text(self):
+            # Fallback für Browser ohne window.SpeechRecognition - vor allem
+            # Safari/iOS, das dieses Web-API bis heute nicht implementiert.
+            # Das Frontend nimmt dort stattdessen über MediaRecorder eine
+            # Audiodatei auf und schickt sie hierher. NICHT need() verwenden:
+            # das würde bei fehlendem Schlüssel den ganzen Server per
+            # sys.exit() beenden statt nur diese eine Anfrage zu beantworten.
+            uid = self._current_user()
+            if not uid:
+                return self._json(401, {"error": "nicht angemeldet"})
+            key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+            if not key:
+                return self._json(503, {
+                    "error": "Spracherkennung ist auf diesem Server nicht eingerichtet "
+                             "(ELEVENLABS_API_KEY fehlt). Antwort bitte eintippen."})
+            length = int(self.headers.get("Content-Length", 0))
+            if not length:
+                return self._json(400, {"error": "Keine Aufnahme empfangen."})
+            if length > 15 * 1024 * 1024:
+                return self._json(413, {"error": "Aufnahme zu lang."})
+            audio = self.rfile.read(length)
+            content_type = (self.headers.get("Content-Type") or "audio/webm").split(";")[0].strip()
+            ext = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg",
+                   "audio/wav": "wav", "audio/mpeg": "mp3"}.get(content_type, "webm")
+            try:
+                r = requests.post(
+                    f"{EL}/speech-to-text",
+                    headers={"xi-api-key": key},
+                    data={"model_id": "scribe_v1"},
+                    files={"file": (f"antwort.{ext}", audio, content_type)},
+                    timeout=60,
+                )
+                r.raise_for_status()
+            except requests.RequestException as e:
+                return self._json(502, {"error": f"Spracherkennung fehlgeschlagen: {e}"})
+            self._json(200, {"text": r.json().get("text", "").strip()})
+
     with socketserver.ThreadingTCPServer(("", args.port), Handler) as srv:
         srv.allow_reuse_address = True
         print(f"http://localhost:{args.port}   (Strg+C beendet)")
@@ -1015,7 +1055,7 @@ def cmd_check(_args):
         print("                .env.example kopieren und in .env umbenennen.")
 
     print("\nUmgebungsvariablen:")
-    for name, why in [("ELEVENLABS_API_KEY", "für audio"),
+    for name, why in [("ELEVENLABS_API_KEY", "für audio + Spracherkennung ohne Chrome/Edge"),
                       ("ELEVENLABS_VOICE_ID", "für audio"),
                       ("ELEVENLABS_MODEL", "optional"),
                       ("ANTHROPIC_API_KEY", "für serve"),
