@@ -178,13 +178,25 @@ class DB:
 
     def progress_for(self, user_id, history_limit=25):
         with self._connect() as conn:
-            tasks = {
-                row["task_id"]: {"best": row["best"], "attempts": row["attempts"], "last": row["last"]}
-                for row in conn.execute(
-                    "SELECT task_id, MAX(quote) AS best, COUNT(*) AS attempts, MAX(created_at) AS last "
-                    "FROM task_results WHERE user_id = ? GROUP BY task_id", (user_id,)
-                )
-            }
+            # Punkte/Höchstpunktzahl kommen aus demselben Versuch wie die beste
+            # Trefferquote, nicht unabhängig per MAX() - sonst könnten Punkte
+            # und Quote aus verschiedenen Versuchen stammen, wenn sich die
+            # Höchstpunktzahl einer Aufgabe zwischen Versuchen ändert.
+            tasks = {}
+            for row in conn.execute(
+                "SELECT task_id, points, max_points, quote, created_at FROM task_results "
+                "WHERE user_id = ? ORDER BY created_at", (user_id,)
+            ):
+                cur = tasks.get(row["task_id"])
+                attempts = (cur["attempts"] + 1) if cur else 1
+                if not cur or row["quote"] >= cur["best"]:
+                    best, best_points, max_points = row["quote"], row["points"], row["max_points"]
+                else:
+                    best, best_points, max_points = cur["best"], cur["bestPoints"], cur["maxPoints"]
+                tasks[row["task_id"]] = {
+                    "best": best, "bestPoints": best_points, "maxPoints": max_points,
+                    "attempts": attempts, "last": row["created_at"],
+                }
             lessons = {
                 row["lesson_id"]: {"heard": True, "at": row["heard_at"]}
                 for row in conn.execute(

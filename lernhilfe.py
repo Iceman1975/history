@@ -8,7 +8,9 @@ lernhilfe.py - Werkzeug für Audio, Inhalt und lokalen Server.
   python lernhilfe.py serve                  Statisch ausliefern + Bewertungs-Endpunkt
 
 Umgebungsvariablen:
-  ELEVENLABS_API_KEY   für "audio"
+  ELEVENLABS_API_KEY   für "audio"; ermöglicht bei "serve" zusätzlich die
+                       Spracherkennung für Browser ohne window.SpeechRecognition
+                       (Safari/iOS) über /api/speech-to-text
   ELEVENLABS_VOICE_ID  Stimme (siehe "voices")
   ANTHROPIC_API_KEY    für "serve"
 
@@ -20,7 +22,7 @@ Sonst liest ein Schüler die Musterantwort in den Entwicklertools nach.
 erst mit der Bewertungsantwort zurück.
 """
 
-import argparse, hashlib, http.cookies, http.server, json, os, socketserver, sys, time
+import argparse, hashlib, html, http.cookies, http.server, json, os, random, re, socketserver, sys, time
 from pathlib import Path
 
 import requests
@@ -46,6 +48,8 @@ BASE = Path(__file__).resolve().parent
 CONTENT_DIR = BASE / "content"    # hier liegen die YAML-Dateien
 WEB_DIR = BASE / "web"            # hier liegt index.html
 AUDIO_DIR = WEB_DIR / "audio"
+QUELLEN_DIR = CONTENT_DIR / "quellen"   # Rohtext der Mitschriften, als Markdown
+QUELLEN_OUT = WEB_DIR / "quellen"       # daraus erzeugte, statische Lesefassung
 
 
 def load_env():
@@ -103,7 +107,7 @@ def load_all():
     ID-Präfix. Sonst bricht der Längsschnitt, dessen Einheit
     "laengsschnitt-bayern" heißt und nicht "kap-03".
     """
-    chapters, lessons, tasks = {}, {}, {}
+    chapters, lessons, tasks, quiz = {}, {}, {}, {}
 
     for path in sorted(CONTENT_DIR.glob("*.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -128,6 +132,19 @@ def load_all():
             t["_chapter"] = cid
             tasks[t["id"]] = t
 
+        # Multiple-Choice und Zuordnung sind automatisch auswertbar - kein
+        # LLM noetig. Trotzdem gilt dasselbe Prinzip wie beim Freitext: die
+        # Loesung bleibt serverseitig (siehe cmd_web und _matching_layout).
+        for q in data.get("multiple_choice_tasks", []):
+            quiz[q["id"]] = {"kind": "mc", "_chapter": cid, "topic": q.get("topic"),
+                              "afb": q.get("afb"), "question": q["question"],
+                              "options": q["options"], "correct": q["correct"],
+                              "explanation": q.get("explanation", "")}
+
+        for m in data.get("matching_tasks", []):
+            quiz[m["id"]] = {"kind": "matching", "_chapter": cid, "topic": m.get("topic"),
+                              "afb": m.get("afb"), "prompt": m["prompt"], "pairs": m["pairs"]}
+
         for les in data.get("lessons", []):
             # Wissenskapitel liegen in eigenen Dateien ohne chapter-Kopf.
             # Dann aus dem topic ableiten: "kap-01-02" -> "kap-01".
@@ -139,7 +156,30 @@ def load_all():
     if missing:
         print(f"Warnung: Aufgaben ohne Kapitelzuordnung: {', '.join(missing)}")
 
-    return chapters, lessons, tasks
+    return chapters, lessons, tasks, quiz
+
+
+def _matching_layout(task_id, pairs):
+    """
+    Weist jedem Paar eine linke und eine rechte Kennung zu.
+
+    Die rechte Kennung ist per Zufall - aber ueber den Aufgabennamen
+    reproduzierbar - von der linken entkoppelt. Sonst stuende die Loesung
+    einfach in den Kennungen selbst ("l3" passt zu "r3"), sobald sich
+    jemand content.js im Browser ansieht. Reproduzierbar heisst: derselbe
+    Aufruf liefert bei "web" und bei "serve" immer dasselbe Ergebnis, ohne
+    dass beide Seiten sich zusaetzlich abstimmen muessen.
+    """
+    n = len(pairs)
+    perm = list(range(n))
+    random.Random(task_id).shuffle(perm)
+    left_ids = [f"l{i}" for i in range(n)]
+    right_ids = [f"r{perm[i]}" for i in range(n)]
+    correct = dict(zip(left_ids, right_ids))
+    left_items = [{"id": left_ids[i], "text": pairs[i]["left"]} for i in range(n)]
+    right_items = [{"id": right_ids[i], "text": pairs[i]["right"]} for i in range(n)]
+    random.Random(task_id + ":order").shuffle(right_items)  # nur die Anzeigereihenfolge
+    return left_items, right_items, correct
 
 
 def flat_text(s: str) -> str:
@@ -309,7 +349,7 @@ def synth(text: str, prev: str | None, nxt: str | None, attempts: int = 4) -> by
 
 
 def cmd_audio(args):
-    _, lessons, _ = load_all()
+    _, lessons, _, _ = load_all()
     if not lessons:
         sys.exit("Keine lessons gefunden. Liegen die Wissenskapitel in content/ ?")
 
@@ -382,30 +422,223 @@ def cmd_audio(args):
 
 
 # ---------------------------------------------------------------------------
+# Quellen - die Mitschrift bleibt als Rohtext einsehbar, nicht nur als
+# umgeschriebener Hörtext. Ein eigener, abhängigkeitsfreier Markdown-
+# Renderer statt eines pip-Pakets: das Projekt hat bewusst wenige
+# Abhängigkeiten, und der verwendete Markdown-Umfang ist überschaubar
+# (Überschriften, Zitate, Tabellen, Listen, wenige Inline-Stile).
+# ---------------------------------------------------------------------------
+
+_BLOCK_START = re.compile(r"^(#{1,4}\s|>|\||[-*]\s+|\d+\.\s+|-{3,}\s*$|```)")
+
+
+def _md_inline(text: str) -> str:
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
+    text = re.sub(r"`([^`]+?)`", r"<code>\1</code>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", text)
+    return text
+
+
+def _md_table(lines: list) -> str:
+    def cells(line):
+        line = line.strip().strip("|")
+        return [c.strip() for c in line.split("|")]
+
+    header = cells(lines[0])
+    body = lines[2:] if len(lines) > 1 and re.match(r"^[\s:|-]+$", lines[1]) else lines[1:]
+    thead = "<tr>" + "".join(f"<th>{_md_inline(h)}</th>" for h in header) + "</tr>"
+    tbody = "".join(
+        "<tr>" + "".join(f"<td>{_md_inline(c)}</td>" for c in cells(row)) + "</tr>"
+        for row in body)
+    return f"<table><thead>{thead}</thead><tbody>{tbody}</tbody></table>"
+
+
+def _md_block(lines: list) -> str:
+    """Wandelt eine Zeilenliste in HTML um. Rekursiv, damit Tabellen und
+    Listen auch INNERHALB eines Zitatblocks funktionieren (die Ergänzungen
+    in der Mitschrift sind genau das - Zitatblock mit Tabelle drin)."""
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        if re.match(r"^#{1,4}\s", stripped):
+            level = min(len(stripped) - len(stripped.lstrip("#")), 4)
+            out.append(f"<h{level}>{_md_inline(stripped.lstrip('#').strip())}</h{level}>")
+            i += 1
+            continue
+
+        if re.match(r"^-{3,}\s*$", stripped):
+            out.append("<hr>")
+            i += 1
+            continue
+
+        if stripped.startswith("```"):
+            code, i = [], i + 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i += 1  # schließende ``` überspringen
+            out.append(f"<pre><code>{html.escape(chr(10).join(code))}</code></pre>")
+            continue
+
+        if stripped.startswith(">"):
+            block = []
+            while i < n and lines[i].strip().startswith(">"):
+                block.append(re.sub(r"^\s*>\s?", "", lines[i]))
+                i += 1
+            out.append(f"<blockquote>{_md_block(block)}</blockquote>")
+            continue
+
+        if stripped.startswith("|"):
+            table_lines = []
+            while i < n and lines[i].strip().startswith("|"):
+                table_lines.append(lines[i].strip())
+                i += 1
+            out.append(_md_table(table_lines))
+            continue
+
+        if re.match(r"^[-*]\s+", stripped):
+            items = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                items.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{_md_inline(it)}</li>" for it in items) + "</ul>")
+            continue
+
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{_md_inline(it)}</li>" for it in items) + "</ol>")
+            continue
+
+        para = []
+        while i < n and lines[i].strip() and not _BLOCK_START.match(lines[i].strip()):
+            para.append(lines[i].strip())
+            i += 1
+        out.append(f"<p>{_md_inline(' '.join(para))}</p>")
+
+    return "\n".join(out)
+
+
+def markdown_to_html(text: str) -> str:
+    return _md_block(text.replace("\r\n", "\n").split("\n"))
+
+
+QUELLEN_TEMPLATE = """<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Quelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Archivo:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{{--paper:#F2F1EC;--card:#FBFAF7;--ink:#1C2333;--ink-soft:#5A6072;--rule:#D9D7CE;--blue:#2D4A7C}}
+body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;
+     font-size:16px;line-height:1.65}}
+main{{max-width:720px;margin:0 auto;padding:32px 20px 80px}}
+a.back{{color:var(--ink-soft);font-size:13px;text-decoration:underline}}
+h1,h2,h3,h4{{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.25;margin:28px 0 10px}}
+h1{{font-size:26px;margin-top:20px}} h2{{font-size:21px}} h3{{font-size:17px}} h4{{font-size:15px}}
+p{{margin:0 0 14px}}
+blockquote{{margin:16px 0;padding:6px 18px;border-left:3px solid var(--blue);
+           background:var(--card);color:var(--ink-soft)}}
+table{{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}}
+th,td{{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}}
+th{{background:var(--card)}}
+code{{font-family:"Courier Prime",monospace;background:var(--card);padding:1px 5px}}
+pre{{background:var(--card);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto;margin:16px 0}}
+pre code{{background:none;padding:0}}
+hr{{border:0;border-top:1px solid var(--rule);margin:28px 0}}
+</style>
+</head>
+<body><main>
+<a class="back" href="{back}">← zurück zur Anwendung</a>
+{body}
+</main></body>
+</html>
+"""
+
+
+def render_quellen() -> int:
+    """Erzeugt aus content/quellen/**/*.md statische Lesefassungen unter
+    web/quellen/. Wird von cmd_web mit aufgerufen, damit ein einziger
+    Befehl content.js UND die Quellenseiten aktuell hält."""
+    if not QUELLEN_DIR.exists():
+        return 0
+    count = 0
+    for path in sorted(QUELLEN_DIR.rglob("*.md")):
+        body = markdown_to_html(path.read_text(encoding="utf-8"))
+        target = (QUELLEN_OUT / path.relative_to(QUELLEN_DIR)).with_suffix(".html")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        depth = len(target.relative_to(WEB_DIR).parts) - 1  # Verzeichnisse zwischen web/ und der Datei
+        back = "../" * depth + "index.html"
+        target.write_text(QUELLEN_TEMPLATE.format(title=path.stem, body=body, back=back),
+                          encoding="utf-8")
+        count += 1
+    return count
+
+
+# ---------------------------------------------------------------------------
 # content.js - nur was der Browser sehen darf
 # ---------------------------------------------------------------------------
 
+def _task_max_points(t):
+    """Maximal erreichbare Punkte einer Freitextaufgabe - dieselbe Rechnung
+    wie in evaluate(), aber ohne LLM-Aufruf, damit sie sich beim Aufbau von
+    content.js schon für unbeantwortete Aufgaben angeben lässt."""
+    aspects = t.get("aspects") or t.get("required_elements") or []
+    return sum(a.get("weight", 1) for a in aspects)
+
+
+def _resolve_source(source, lesson_id=None):
+    if not source:
+        return None
+    src_path = QUELLEN_DIR / f"{source['file']}.md"
+    if not src_path.exists():
+        if lesson_id:
+            print(f"Warnung: Quelle fehlt für {lesson_id}: {src_path}")
+        return None
+    return {"href": f"quellen/{source['file']}.html", "label": source["label"]}
+
+
 def cmd_web(_args):
-    chapters, lessons, tasks = load_all()
+    chapters, lessons, tasks, quiz = load_all()
     mpath = AUDIO_DIR / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
 
-    out_chapters = []
-    for cid, ch in sorted(chapters.items(), key=lambda kv: kv[1]["order"]):
-        ch_lessons = [l for l in lessons.values() if l["_chapter"] == cid]
-        ch_lessons.sort(key=lambda l: l["id"])
-        out_chapters.append({
-            "id": cid,
-            "order": ch["order"],
-            "title": ch["title"],
-            "longitudinal": ch["longitudinal"],
-            "note": ch["note"],
-            "topics": ch["topics"],
-            "counts": {"cards": len(ch["cards"]),
-                       "tasks": sum(1 for t in tasks.values() if t["_chapter"] == cid),
-                       "lessons": len(ch_lessons)},
-            "lessons": [l["id"] for l in ch_lessons],
-        })
+    # WICHTIG: nur Frage und Metadaten, keine Aspekte und keine Musterlösungen.
+    out_tasks = {tid: {"id": tid, "afb": t.get("afb"), "mode": t.get("mode"),
+                       "question": flat_text(t.get("question", "")),
+                       "minAspects": t.get("min_aspects", 3)}
+                 for tid, t in tasks.items()}
+
+    # Multiple-Choice: Frage und Optionen ja, "correct" und "explanation" nein -
+    # sonst steht die Lösung im Klartext in content.js.
+    out_mc = {qid: {"id": qid, "afb": q.get("afb"), "question": flat_text(q["question"]),
+                    "options": [flat_text(o) for o in q["options"]]}
+              for qid, q in quiz.items() if q["kind"] == "mc"}
+
+    # Zuordnung: linke und rechte Seite ja, welches Paar zusammengehört nein -
+    # siehe _matching_layout für die Begründung der Kennungen.
+    out_matching = {}
+    for qid, q in quiz.items():
+        if q["kind"] != "matching":
+            continue
+        left, right, _ = _matching_layout(qid, q["pairs"])
+        out_matching[qid] = {"id": qid, "afb": q.get("afb"), "prompt": flat_text(q["prompt"]),
+                             "left": [{"id": i["id"], "text": flat_text(i["text"])} for i in left],
+                             "right": [{"id": i["id"], "text": flat_text(i["text"])} for i in right]}
+
+    quiz_ids = set(out_mc) | set(out_matching)
 
     out_lessons = {}
     for lid, l in lessons.items():
@@ -414,8 +647,9 @@ def cmd_web(_args):
             "title": l.get("title", ""),
             "guiding": flat_text(l.get("guiding_question", "")),
             "chapter": l["_chapter"] or "",
-            # Nur Aufgaben ausliefern, die es wirklich gibt.
-            "tasks": [t for t in l.get("follow_up_tasks", []) if t in tasks],
+            "source": _resolve_source(l.get("source"), lid),
+            # Nur Aufgaben ausliefern, die es wirklich gibt - egal welchen Typs.
+            "tasks": [t for t in l.get("follow_up_tasks", []) if t in tasks or t in quiz_ids],
             "segments": [{
                 "id": s["id"],
                 "heading": s.get("heading", ""),
@@ -425,13 +659,47 @@ def cmd_web(_args):
             } for s in l["segments"]],
         }
 
-    # WICHTIG: nur Frage und Metadaten, keine Aspekte und keine Musterlösungen.
-    out_tasks = {tid: {"id": tid, "afb": t.get("afb"), "mode": t.get("mode"),
-                       "question": flat_text(t.get("question", "")),
-                       "minAspects": t.get("min_aspects", 3)}
-                 for tid, t in tasks.items()}
+    # Punkte pro Kapitel und Quellenverweise erst jetzt bauen, weil beides
+    # von den bereits aufgelösten Lektionen (out_lessons) abhängt.
+    out_chapters = []
+    for cid, ch in sorted(chapters.items(), key=lambda kv: kv[1]["order"]):
+        ch_lessons = [l for l in lessons.values() if l["_chapter"] == cid]
+        ch_lessons.sort(key=lambda l: l["id"])
 
-    payload = {"chapters": out_chapters, "lessons": out_lessons, "tasks": out_tasks}
+        max_points = (sum(_task_max_points(t) for t in tasks.values() if t["_chapter"] == cid)
+                      + sum(1 for q in quiz.values() if q["_chapter"] == cid and q["kind"] == "mc")
+                      + sum(len(q["pairs"]) for q in quiz.values()
+                            if q["_chapter"] == cid and q["kind"] == "matching"))
+
+        sources, seen_href = [], set()
+        for l in ch_lessons:
+            src = out_lessons[l["id"]]["source"]
+            if src and src["href"] not in seen_href:
+                seen_href.add(src["href"])
+                sources.append(src)
+
+        out_chapters.append({
+            "id": cid,
+            # Zweistelliger Code, wie er in Aufgaben-IDs steckt (f-01-002, q-06-001, ...).
+            # NICHT aus cid ableiten: der Längsschnitt heißt "laengsschnitt-bayern",
+            # nicht "kap-03" - seine Aufgaben tragen trotzdem den Code "03".
+            "code": f"{ch['order']:02d}",
+            "order": ch["order"],
+            "title": ch["title"],
+            "longitudinal": ch["longitudinal"],
+            "note": ch["note"],
+            "topics": ch["topics"],
+            "counts": {"cards": len(ch["cards"]),
+                       "tasks": sum(1 for t in tasks.values() if t["_chapter"] == cid)
+                                + sum(1 for q in quiz.values() if q["_chapter"] == cid),
+                       "lessons": len(ch_lessons),
+                       "maxPoints": max_points},
+            "lessons": [l["id"] for l in ch_lessons],
+            "sources": sources,
+        })
+
+    payload = {"chapters": out_chapters, "lessons": out_lessons, "tasks": out_tasks,
+               "mc": out_mc, "matching": out_matching}
     WEB_DIR.mkdir(exist_ok=True)
     (WEB_DIR / "content.js").write_text(
         "// erzeugt von lernhilfe.py - nicht von Hand bearbeiten\n"
@@ -440,8 +708,11 @@ def cmd_web(_args):
     total = sum(len(l["segments"]) for l in out_lessons.values())
     with_audio = sum(1 for l in out_lessons.values()
                      for sg in l["segments"] if sg["audio"])
+    quellen_count = render_quellen()
     print(f"web/content.js geschrieben: {len(out_chapters)} Kapitel, "
-          f"{len(out_lessons)} Wissenstexte, {len(out_tasks)} Aufgaben.")
+          f"{len(out_lessons)} Wissenstexte, {len(out_tasks)} Freitextaufgaben, "
+          f"{len(out_mc)} Multiple-Choice, {len(out_matching)} Zuordnungsaufgaben.")
+    print(f"Quellen gerendert: {quellen_count} Mitschrift-Seiten -> web/quellen/")
     print(f"Audio verknüpft: {with_audio} von {total} Abschnitten.")
     if with_audio == 0:
         print("  Kein Audio gefunden -> das Frontend nimmt die Browserstimme.")
@@ -558,7 +829,7 @@ SESSION_COOKIE = "session"
 
 
 def cmd_serve(args):
-    _, _, tasks = load_all()
+    _, _, tasks, quiz = load_all()
     root = WEB_DIR.resolve()
     data_dir = BASE / "data"
     data_dir.mkdir(exist_ok=True)
@@ -631,6 +902,8 @@ def cmd_serve(args):
                 "/api/logout": self._logout,
                 "/api/progress/lesson": self._lesson_heard,
                 "/api/evaluate": self._evaluate,
+                "/api/quiz/check": self._quiz_check,
+                "/api/speech-to-text": self._speech_to_text,
             }
             handler = routes.get(self.path)
             if not handler:
@@ -681,6 +954,36 @@ def cmd_serve(args):
             store.mark_lesson_heard(uid, lesson_id)
             self._json(200, {"ok": True})
 
+        def _quiz_check(self):
+            uid = self._current_user()
+            if not uid:
+                return self._json(401, {"error": "nicht angemeldet"})
+            body = self._body()
+            qid = body.get("taskId")
+            q = quiz.get(qid)
+            if not q:
+                return self._json(404, {"error": "Aufgabe nicht gefunden"})
+
+            if q["kind"] == "mc":
+                chosen = body.get("answer")
+                correct = isinstance(chosen, int) and chosen == q["correct"]
+                quote = 1.0 if correct else 0.0
+                store.record_task_result(uid, qid, quote, 1, quote)
+                return self._json(200, {"kind": "mc", "correct": correct,
+                                        "correctIndex": q["correct"],
+                                        "explanation": q.get("explanation", "")})
+
+            # matching
+            _, _, correct_map = _matching_layout(qid, q["pairs"])
+            answer = body.get("answer") or {}
+            n = len(correct_map)
+            results = {lid: (answer.get(lid) == rid) for lid, rid in correct_map.items()}
+            hits = sum(results.values())
+            quote = (hits / n) if n else 0.0
+            store.record_task_result(uid, qid, hits, n, quote)
+            self._json(200, {"kind": "matching", "results": results,
+                             "correctCount": hits, "total": n})
+
         def _evaluate(self):
             uid = self._current_user()
             if not uid:
@@ -692,6 +995,43 @@ def cmd_serve(args):
             if out.get("fehlkonzepte"):
                 store.add_review_cards(uid, out["fehlkonzepte"])
             self._json(200, out)
+
+        def _speech_to_text(self):
+            # Fallback für Browser ohne window.SpeechRecognition - vor allem
+            # Safari/iOS, das dieses Web-API bis heute nicht implementiert.
+            # Das Frontend nimmt dort stattdessen über MediaRecorder eine
+            # Audiodatei auf und schickt sie hierher. NICHT need() verwenden:
+            # das würde bei fehlendem Schlüssel den ganzen Server per
+            # sys.exit() beenden statt nur diese eine Anfrage zu beantworten.
+            uid = self._current_user()
+            if not uid:
+                return self._json(401, {"error": "nicht angemeldet"})
+            key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+            if not key:
+                return self._json(503, {
+                    "error": "Spracherkennung ist auf diesem Server nicht eingerichtet "
+                             "(ELEVENLABS_API_KEY fehlt). Antwort bitte eintippen."})
+            length = int(self.headers.get("Content-Length", 0))
+            if not length:
+                return self._json(400, {"error": "Keine Aufnahme empfangen."})
+            if length > 15 * 1024 * 1024:
+                return self._json(413, {"error": "Aufnahme zu lang."})
+            audio = self.rfile.read(length)
+            content_type = (self.headers.get("Content-Type") or "audio/webm").split(";")[0].strip()
+            ext = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg",
+                   "audio/wav": "wav", "audio/mpeg": "mp3"}.get(content_type, "webm")
+            try:
+                r = requests.post(
+                    f"{EL}/speech-to-text",
+                    headers={"xi-api-key": key},
+                    data={"model_id": "scribe_v1"},
+                    files={"file": (f"antwort.{ext}", audio, content_type)},
+                    timeout=60,
+                )
+                r.raise_for_status()
+            except requests.RequestException as e:
+                return self._json(502, {"error": f"Spracherkennung fehlgeschlagen: {e}"})
+            self._json(200, {"text": r.json().get("text", "").strip()})
 
     with socketserver.ThreadingTCPServer(("", args.port), Handler) as srv:
         srv.allow_reuse_address = True
@@ -715,7 +1055,7 @@ def cmd_check(_args):
         print("                .env.example kopieren und in .env umbenennen.")
 
     print("\nUmgebungsvariablen:")
-    for name, why in [("ELEVENLABS_API_KEY", "für audio"),
+    for name, why in [("ELEVENLABS_API_KEY", "für audio + Spracherkennung ohne Chrome/Edge"),
                       ("ELEVENLABS_VOICE_ID", "für audio"),
                       ("ELEVENLABS_MODEL", "optional"),
                       ("ANTHROPIC_API_KEY", "für serve"),
@@ -731,9 +1071,12 @@ def cmd_check(_args):
     if not CONTENT_DIR.exists():
         print("  Ordner fehlt.")
         return
-    chapters, lessons, tasks = load_all()
+    chapters, lessons, tasks, quiz = load_all()
+    mc_count = sum(1 for q in quiz.values() if q["kind"] == "mc")
+    matching_count = sum(1 for q in quiz.values() if q["kind"] == "matching")
     print(f"  {len(list(CONTENT_DIR.glob('*.yaml')))} YAML-Dateien")
-    print(f"  {len(chapters)} Kapitel, {len(lessons)} Wissenstexte, {len(tasks)} Freitextaufgaben")
+    print(f"  {len(chapters)} Kapitel, {len(lessons)} Wissenstexte, {len(tasks)} Freitextaufgaben, "
+          f"{mc_count} Multiple-Choice, {matching_count} Zuordnungsaufgaben")
 
     # teaches-Verweise prüfen. Ein Tippfehler hier schaltet still den
     # Knopf "Abschnitt anhören" ab - das fällt sonst niemandem auf.

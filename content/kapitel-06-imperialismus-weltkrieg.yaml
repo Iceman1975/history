@@ -216,6 +216,39 @@ matching_tasks:
       - left: "Demografisches Motiv"
         right: "Siedlungsgebiete für die wachsende Bevölkerung"
 
+multiple_choice_tasks:
+  - id: q-06-001
+    topic: kap-06-04
+    afb: II
+    question: "Was war die Zimmermann-Depesche, und welche Wirkung hatte sie?"
+    options:
+      - "Ein deutsches Angebot an Mexiko, im Kriegsfall gegen die USA verlorenes Gebiet zurückzugeben - abgefangen von den Briten, sie empörte die amerikanische Öffentlichkeit."
+      - "Eine amerikanische Warnung an Deutschland, den U-Boot-Krieg einzustellen."
+      - "Ein britisches Ultimatum an Deutschland zur Räumung Belgiens."
+      - "Eine deutsche Note an Russland mit dem Angebot eines Separatfriedens."
+    correct: 0
+    explanation: >-
+      Die im Januar 1917 abgefangene und veröffentlichte Depesche bot Mexiko
+      im Bündnisfall gegen die USA verlorenes Gebiet an. Sie trug entscheidend
+      dazu bei, dass die USA im April 1917 in den Krieg eintraten.
+
+  - id: q-06-002
+    topic: kap-06-04
+    afb: I
+    question: "Was unterschied die Februarrevolution von der Oktoberrevolution 1917 in Russland?"
+    options:
+      - "Beide Male übernahmen die Bolschewiki gemeinsam die Macht."
+      - "Die Februarrevolution stürzte den Zaren, die Oktoberrevolution brachte die Bolschewiki unter Lenin an die Macht, die sofort Frieden versprachen."
+      - "Die Februarrevolution beendete den Krieg, die Oktoberrevolution begann ihn erst."
+      - "Die Oktoberrevolution fand vor der Februarrevolution statt."
+    correct: 1
+    explanation: >-
+      Im März 1917 (nach dem alten russischen Kalender: Februar) stürzte die
+      Februarrevolution den Zaren, eine Übergangsregierung führte den Krieg
+      zunächst weiter. Im November 1917 (Oktober im alten Kalender)
+      übernahmen die Bolschewiki unter Lenin die Macht und schlossen 1918
+      den Frieden von Brest-Litowsk.
+
 # ---------------------------------------------------------------------------
 # AFB II - Freitext mit Erwartungshorizont
 # ---------------------------------------------------------------------------
@@ -562,3 +595,7 @@ speech_recognition_hints:
     - Steckrübenwinter
     - Brest-Litowsk
     - Compiègne
+    - Zimmermann-Depesche
+    - Monroe-Doktrin
+    - Februarrevolution
+    - Oktoberrevolution

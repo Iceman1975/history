@@ -369,3 +369,105 @@ lessons:
           gleich sind, ließ sich nicht mehr aus den Köpfen entfernen. Genau
           darum wurde in den folgenden Jahrzehnten gestritten. Damit beginnt das
           nächste Kapitel.
+
+  # -------------------------------------------------------------------------
+  - id: l-01-05
+    topic: kap-01-05
+    title: "Napoleon als Herrscher: Vom Konsul zum Kaiser"
+    guiding_question: >-
+      Wie konnte ein Mann die Errungenschaften von 1789 bewahren und
+      gleichzeitig jede Mitbestimmung abschaffen?
+    estimated_seconds: 320
+    follow_up_tasks: [f-01-006, q-01-001, q-01-002, q-01-003, m-01-002]
+    source: {file: "aufklaerung/mitschrift-aufklaerung-S10-15", label: "Mitschrift S. 10–15"}
+    segments:
+
+      - id: s1
+        heading: "Ordnung von oben"
+        teaches: []
+        text: >-
+          Nach seiner Machtübernahme ordnete Napoleon Frankreich neu. Im Jahr
+          1800 reformierte er die Verwaltung. Er stellte an die Spitze jedes
+          Departements einen Präfekten. Diese Präfekten wurden von Paris aus
+          ernannt, nicht gewählt. Es gab keine freien Wahlen mehr. Stattdessen
+          herrschten strenge militärische Befehlsketten von oben nach unten.
+          Auch die Staatsfinanzen ordnete Napoleon neu. 1803 gründete er die
+          Bank von Frankreich. Sie durfte als einzige Institution Geldscheine
+          ausgeben. Im selben Jahr führte er eine neue Währung ein, den Franc.
+          Diese Reform löste ein Problem, an dem die alte Monarchie
+          gescheitert war. Frankreich war 1789 aus einer Staatsfinanzkrise
+          heraus in die Revolution gerutscht. Napoleon schaffte stabile
+          Finanzen, aber um den Preis jeder demokratischen Mitsprache.
+
+      - id: s2
+        heading: "Aussöhnung mit der Kirche"
+        teaches: []
+        text: >-
+          1801 schloss Napoleon mit dem Papst ein Abkommen, das Konkordat. Es
+          beendete den jahrelangen Streit zwischen Revolution und
+          katholischer Kirche. Wichtig ist die genaue Formulierung. Der
+          Katholizismus wurde nicht wieder zur Staatsreligion erklärt. Er
+          galt nur als die Religion der Mehrheit der Franzosen. Der Staat
+          übernahm die Bezahlung der Priester und Pfarrer. Im Gegenzug
+          leistete der Klerus einen Treueid auf die Republik. Die während der
+          Revolution verkauften Kirchengüter blieben verkauft. Die neuen
+          Besitzer mussten also keine Rückgabe fürchten. Damit gewann
+          Napoleon viele frühere Gegner der Revolution für sein Regime. Für
+          ihn war Religion vor allem ein Mittel zur Ordnung. Die Kirche
+          kehrte zurück, aber als eine Art Angestellte des Staates, nicht als
+          eigenständige Macht.
+
+      - id: s3
+        heading: "Der Kaiser, der sich selbst krönte"
+        teaches: ["f-01-006:e_contra"]
+        text: >-
+          Am 2. Dezember 1804 krönte sich Napoleon in Notre-Dame selbst zum
+          Kaiser. Der Papst war anwesend und salbte ihn, krönte ihn aber
+          nicht. Das war eine bewusste Botschaft. Die Macht sollte nicht von
+          der Kirche kommen, sondern allein von Napoleon selbst. Sein Titel
+          lautete Kaiser der Franzosen, nicht Kaiser von Frankreich. Auch das
+          war Absicht. Ein Herrscher über ein Volk klingt nach
+          Volkssouveränität, ein Herrscher über ein Land klingt nach Besitz.
+          Vor der Krönung ließ Napoleon über seinen neuen Titel abstimmen.
+          Über neunundneunzig Prozent stimmten mit Ja. Trotzdem gab es keine
+          echte Opposition, keine Pressefreiheit und keine freien Wahlen.
+          Napoleon nutzte also die Formen der Volksabstimmung, um eine
+          Alleinherrschaft zu begründen. Man kann das Regime deshalb als eine
+          Diktatur mit demokratischer Verkleidung beschreiben.
+
+      - id: s4
+        heading: "Das Gesetzbuch, das blieb"
+        teaches: ["f-01-006:e_pro"]
+        text: >-
+          1804 trat Napoleons wichtigstes Werk in Kraft, der Code civil.
+          Dieses Gesetzbuch sicherte zentrale Errungenschaften der Revolution
+          dauerhaft ab. Alle Männer waren vor dem Gesetz gleich, ganz gleich,
+          in welchen Stand sie geboren wurden. Eigentum war geschützt.
+          Aufstieg nach Leistung war möglich, nicht nur nach Geburt. Für
+          Frauen sah das Gesetzbuch anders aus. Sie wurden weiterhin wie
+          Minderjährige behandelt, etwa bei Verträgen oder im Beruf. Der Code
+          civil führte außerdem die Zivilehe ein, die Ehe wurde also Sache
+          des Staates, nicht mehr nur der Kirche. Das Gesetzbuch wirkte weit
+          über Frankreich hinaus. Es beeinflusste spätere Gesetzbücher in
+          vielen Ländern, darunter das deutsche Bürgerliche Gesetzbuch.
+          Napoleon soll selbst gesagt haben, seine Schlachten werde man
+          vergessen, dieses Gesetzbuch aber nicht.
+
+      - id: s5
+        heading: "Vollender oder Totengräber?"
+        teaches: ["f-01-006:e_beleg"]
+        text: >-
+          Am Ende dieser Lektion stellt sich eine Streitfrage, die bis heute
+          diskutiert wird. War Napoleon der Vollender der Revolution von
+          1789, oder war er ihr Totengräber? Für den Vollender spricht der
+          Code civil. Er sicherte Rechtsgleichheit, Eigentum und den
+          Aufstieg nach Leistung dauerhaft ab, auch in eroberten Gebieten.
+          Für den Totengräber spricht die Kaiserkrönung von 1804. Sie
+          widersprach der Volkssouveränität, für die 1789 gekämpft worden
+          war. Dazu kamen Pressezensur, eine Geheimpolizei und Kriege mit
+          enormen Opfern, etwa der Russlandfeldzug 1812. Der Staatsstreich
+          vom 18. Brumaire 1799 zeigt schon früh, wie Napoleon an die Macht
+          kam: nicht durch Wahlen, sondern durch einen gezielten Umsturz.
+          Beide Sichtweisen lassen sich mit Belegen stützen. Genau das wirst
+          du im Fragenteil selbst tun: ein eigenes, begründetes Urteil
+          formulieren.

@@ -4,8 +4,10 @@ Vorbereitung auf eine Nachprüfung. Jede Einheit besteht aus einem
 **Wissensteil zum Anhören** und einem anschließenden **Fragenteil**, dessen
 Freitextantworten gegen einen hinterlegten Erwartungshorizont geprüft werden.
 
-Der Stoff reicht von der Französischen Revolution bis zum Ersten Weltkrieg
-und ist auf weitere Jahrgangsstufen erweiterbar.
+Der Stoff reicht von der Aufklärung bis zum Ersten Weltkrieg und ist auf
+weitere Jahrgangsstufen erweiterbar. Neben Freitextaufgaben gibt es
+Multiple-Choice und Zuordnungsaufgaben, die der Server ohne Sprachmodell
+sofort auswertet.
 
 ---
 
@@ -95,6 +97,31 @@ Reichsdeputationshauptschluss, Ancien Régime, Kiautschou, Gavrilo Princip.
 Bei Bedarf lässt sich in ElevenLabs ein Aussprachewörterbuch hinterlegen und
 über `pronunciation_dictionary_locators` einbinden.
 
+## Spracheingabe bei Freitextaufgaben
+
+Der "Sprechen"-Knopf bei Freitextaufgaben nutzt, wo verfügbar,
+`window.SpeechRecognition` - live, kostenlos, direkt im Browser (Chrome,
+Edge, die meisten Android-Browser). **Safari unter iOS und macOS
+implementiert dieses Web-API bis heute nicht.** Ohne Fallback bliebe dort
+nur Tippen.
+
+Deshalb nimmt das Frontend dort stattdessen über `MediaRecorder` (von iOS
+Safari seit Version 14.3 unterstützt) eine Audiodatei auf und schickt sie
+an `POST /api/speech-to-text`. Der Server transkribiert sie über
+ElevenLabs Scribe (`ELEVENLABS_API_KEY` - dieselbe Variable wie für die
+Sprachausgabe) und schickt nur den erkannten Text zurück; die Aufnahme
+selbst wird nicht gespeichert. Fehlt der Schlüssel, meldet der Endpunkt
+das klar zurück, statt den Server abstürzen zu lassen - `need()` (das bei
+CLI-Befehlen wie `audio` per `sys.exit()` abbricht) wird im Request-Handler
+bewusst nicht verwendet.
+
+Welcher Weg greift, entscheidet `speechInputSupported()` beim Rendern der
+Aufgabe: `window.SpeechRecognition` zuerst, sonst `getUserMedia` +
+`MediaRecorder`, sonst gar keine Spracheingabe (Mikrofonzugriff verweigert
+oder Browser ohne beides). Verlässt man die Frage mitten in einer
+Aufnahme, bricht `stopMicCapture()` sie sauber ab - kein hängender
+Mikrofonzugriff, keine verspätete Transkription in der falschen Frage.
+
 ## Konten und Lernstand
 
 `python lernhilfe.py serve` verlangt jetzt eine Anmeldung. Beim ersten
@@ -113,16 +140,68 @@ gelöschte Browserdaten kosten damit keinen Fortschritt mehr.
 Fortschritt je Kapitel, offene Wiederholungskarten, durchschnittliche
 Trefferquote und die letzten Versuche.
 
+Jede Aufgabe bringt Punkte: Multiple-Choice 1 Punkt, Zuordnung 1 Punkt je
+Paar, Freitext die Summe der Aspektgewichte aus dem Erwartungshorizont.
+`lernhilfe.py web` berechnet daraus je Kapitel die insgesamt erreichbare
+Punktzahl (`counts.maxPoints`); der Server liefert zu jeder Aufgabe das
+beste bisher erzielte Ergebnis. Aus erreichten zu erreichbaren Punkten
+ergibt sich eine Note (Notenschlüssel: ab 92 % Note 1, ab 81 % Note 2, ab
+67 % Note 3, ab 50 % Note 4, ab 30 % Note 5, darunter Note 6 — eine grobe
+Orientierung, keine echte Schulnote). Punktestand und Note stehen sowohl
+auf der Startseite als auch im Lernstand-Dashboard, jeweils zusammen mit
+den passenden Mitschrift-Seiten des Kapitels.
+
 ## Docker
 
 ```bash
 docker compose up --build
 ```
 
-Audio wird bewusst **nicht** im Image gerendert — das kostet Geld und gehört
-einmalig auf den Entwicklungsrechner. `web/audio` wird als Volume eingehängt.
-`data/` ebenso, sonst verliert der Container bei jedem Neustart alle Konten
-und den gespeicherten Lernstand.
+Audio wird bewusst **nicht im Image gerendert** — das kostet Geld und gehört
+einmalig auf den Entwicklungsrechner, aufgerufen wird dabei nur die
+ElevenLabs-API. Die fertigen MP3-Dateien liegen als normale Dateien im
+Repository und werden beim Bauen mitkopiert; `web/audio` lässt sich beim
+Start trotzdem als Volume einhängen, um sie ohne Neubau zu aktualisieren.
+`data/` immer als Volume einhängen, sonst verliert der Container bei jedem
+Neustart alle Konten und den gespeicherten Lernstand.
+
+**CI:** `.github/workflows/docker-image.yml` baut bei jedem Push auf `main`
+automatisch ein Image für `linux/amd64` und `linux/arm64` und veröffentlicht
+es nach `ghcr.io/iceman1975/history` (Tags `latest` und die volle Commit-SHA).
+Kein zusätzliches Secret nötig — der Workflow nutzt den von GitHub Actions
+automatisch bereitgestellten `GITHUB_TOKEN` mit Paketschreibrechten. Fertiges
+Image ziehen:
+
+```bash
+docker pull ghcr.io/iceman1975/history:latest
+```
+
+Das Paket ist standardmäßig privat, solange das Repository es ist. Es unter
+GitHub → Packages → history → Package settings sichtbar/öffentlich zu
+machen, ist ein bewusster, separater Schritt.
+
+### Produktivbetrieb mit eigener Domain und TLS-Zertifikat
+
+`compose.yaml` ist für die lokale Entwicklung gedacht: Es baut das Image
+selbst und liefert nur über `http://localhost:8000`, ohne Zertifikat.
+
+Für einen Server mit eigener Domain liegt `compose.prod.yaml` bei. Es zieht
+das von der CI veröffentlichte Image (statt selbst zu bauen) und stellt
+zusätzlich [nginx-proxy-manager](https://nginxproxymanager.com/) davor, das
+sich um das TLS-Zertifikat kümmert — kostenlos über Let's Encrypt, inklusive
+automatischer Verlängerung, ganz ohne eigene nginx- oder certbot-Konfiguration:
+
+```bash
+cp .env.example .env   # ausfüllen
+docker compose -f compose.prod.yaml up -d
+```
+
+Danach unter `http://<server>:81` in der NPM-Oberfläche einen Proxy Host
+anlegen (Domain → weiterleiten an `app:8000`) und im SSL-Tab ein
+Let's-Encrypt-Zertifikat anfordern. Genaueres steht im Kopfkommentar von
+`compose.prod.yaml`. Voraussetzung: Die Domain zeigt per DNS bereits auf den
+Server, sonst schlägt die Let's-Encrypt-Validierung fehl. Port 81 nach der
+Einrichtung per Firewall auf die eigene IP einschränken.
 
 ---
 
@@ -130,7 +209,9 @@ und den gespeicherten Lernstand.
 
 ```
 content/     Fachinhalte als YAML — die eigentliche Substanz des Projekts
+content/quellen/  Rohtext der Unterrichtsmitschriften (Markdown)
 web/         Statisches Frontend, keine Abhängigkeiten außer Google Fonts
+web/quellen/ Aus content/quellen/ erzeugte Lesefassung, nicht im Repo
 docs/        Entwurfsentscheidungen und Prompt-Vorlagen
 lernhilfe.py Audio-Rendering, content.js-Erzeugung, Entwicklungsserver
 db.py        Benutzer, Sitzungen und Lernfortschritt (SQLite)
@@ -148,9 +229,29 @@ Fragenteil zu genau der Passage zurückspringen, die eine Lücke erklärt.
 
 | AFB | Art | Bewertung |
 |-----|-----|-----------|
-| I | Fakten, Begriffe, Daten | Karteikarten, binär |
-| II | Zusammenhänge erklären | Aspekte mit Gewichten |
+| I | Fakten, Begriffe, Daten | Multiple-Choice oder Karteikarten |
+| II | Zusammenhänge erklären | Aspekte mit Gewichten, oder Zuordnung |
 | III | Urteilen, Stellung nehmen | Argumentationsstruktur, **kein** vorgegebenes Ergebnis |
+
+Freitext (`free_text_tasks`) geht über `/api/evaluate` ans Sprachmodell.
+Multiple-Choice (`multiple_choice_tasks`) und Zuordnung (`matching_tasks`)
+prüft der Server deterministisch über `/api/quiz/check` - kein
+Sprachmodell nötig, kostet nichts und antwortet sofort. Karteikarten
+(`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen ebenfalls in
+den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
+
+Bei Multiple-Choice und Zuordnung gilt dasselbe Prinzip wie beim Freitext:
+Die Lösung steht nicht in `content.js`. Bei der Zuordnung bekommen linke
+und rechte Spalte absichtlich unabhängig verteilte Kennungen (siehe
+`_matching_layout` in `lernhilfe.py`) - sonst ließe sich die richtige
+Zuordnung allein aus den IDs ablesen.
+
+**Quellen.** Zu manchen Lektionen gehört eine echte Unterrichtsmitschrift
+(`content/quellen/`). `python lernhilfe.py web` rendert sie zu statischem
+HTML unter `web/quellen/`; ein Link "📄 ... ansehen" führt direkt aus der
+Lektion dorthin. Die Hörtexte sind trotzdem keine Kopie der Mitschrift,
+sondern eigens für die Sprachausgabe geschriebene Lerntexte auf ihrer
+Grundlage.
 
 **Längsschnitte** laufen quer zu den Kapiteln. Der Bayern-Längsschnitt
 (`kapitel-03`) dupliziert nichts, sondern verweist über `references` auf
@@ -193,13 +294,21 @@ und teilweise `onend` auslöst.
 
 | Kapitel | Karten | Aufgaben | Lektionen | Abschnitte |
 |---------|-------:|---------:|----------:|-----------:|
-| 1 Französische Revolution | 11 | 6 | 4 | 20 |
-| 2 Restauration und Revolution | 11 | 6 | 3 | 15 |
+| 0 Die Aufklärung | 0 | 12 | 3 | 12 |
+| 1 Französische Revolution | 11 | 13 | 5 | 25 |
+| 2 Restauration und Revolution | 11 | 15 | 4 | 20 |
 | 3 Längsschnitt Bayern | 5 | 3 | 2 | 10 |
-| 4 Industrialisierung | 11 | 6 | 3 | 14 |
-| 5 Kaiserreich | 12 | 6 | 3 | 14 |
-| 6 Imperialismus und Weltkrieg | 13 | 6 | 4 | 19 |
-| **Summe** | **63** | **33** | **19** | **92** |
+| 4 Industrialisierung | 11 | 10 | 3 | 15 |
+| 5 Kaiserreich | 12 | 13 | 4 | 18 |
+| 6 Imperialismus und Weltkrieg | 13 | 11 | 4 | 20 |
+| **Summe** | **63** | **77** | **25** | **120** |
+
+Kapitel 0 ist das erste Kapitel, das aus einer echten Unterrichtsmitschrift
+entstanden ist (`content/quellen/aufklaerung/`), nicht nur aus dem
+Schulbuch. Die Mitschrift deckt inhaltlich auch die Kapitel 1, 2, 4, 5 und
+6 ab; ihre Inhalte und die Liste bekannter Übertragungsfehler sind
+inzwischen vollständig eingearbeitet - als zusätzliche Lektionsabschnitte,
+neue Aufgaben und verlinkte Quellenseiten (`web/quellen/`).
 
 Der Stoff ist damit inhaltlich vollständig. Die Schreibregeln für weitere
 Lektionen stehen als Kommentarblock oben in `wissenskapitel-01.yaml`.
@@ -228,5 +337,8 @@ demotiviert aufhört.
 - Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
   Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
   den Prüfungstermin, wo sie wertlos sind.
-- Karteikarten, Sortier- und Zuordnungsaufgaben liegen in den YAML-Dateien,
-  werden im Frontend aber noch nicht ausgespielt.
+- Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen
+  in den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
+  Zuordnung (`matching_tasks`) und Multiple-Choice sind es inzwischen.
+- Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) fließen
+  deshalb auch nicht in `counts.maxPoints` und die Note ein.

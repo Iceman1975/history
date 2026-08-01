@@ -67,6 +67,18 @@ textarea.rec{border-color:var(--ox)}
         text-align:center;padding:3px 0;height:fit-content}
 .beleg{margin:8px 0 0;padding-left:11px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
 .note{padding:12px 15px;font-size:13.5px;line-height:1.6;margin-top:14px}
+.mcopt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;
+       border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:14.5px}
+.mcopt.on{border-color:var(--blue);background:var(--blue-bg)}
+.mcopt.right{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.mcopt.wrong{border-color:var(--ox);background:var(--ox-bg);color:var(--ox)}
+.mcopt[disabled]{cursor:default}
+.matchrow{display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:8px 10px;
+          border-left:3px solid transparent}
+.matchrow.right{border-left-color:var(--green);background:var(--green-bg)}
+.matchrow.wrong{border-left-color:var(--ox);background:var(--ox-bg)}
+.matchrow select{flex:1;padding:8px;border:1px solid var(--rule);background:var(--card);
+                 color:var(--ink);font-family:inherit;font-size:14px}
 @media (max-width:520px){
   .status{flex-basis:62px}
   main{padding:24px 16px 70px}
@@ -116,7 +128,7 @@ const Progress = {
   // tasks/lessons/review kommen vom Server (siehe loadProgress). Die
   // localStorage-Werte dienen nur als Anzeige, solange der erste
   // /api/progress-Aufruf noch nicht zurück ist oder offline fehlschlägt.
-  tasks: Store.get("tasks", {}),      // taskId -> {best, attempts, last}
+  tasks: Store.get("tasks", {}),      // taskId -> {best, bestPoints, maxPoints, attempts, last}
   lessons: Store.get("lessons", {}),  // lessonId -> {heard, at}
   review: Store.get("review", {}),    // fehlkonzeptId -> {id, text, correction, at}
   history: [],                        // letzte Versuche, neueste zuerst
@@ -168,24 +180,24 @@ async function loadProgress() {
 
 const DEMO = {
   chapters: [
-    { id: "kap-01", order: 1, title: "Die Französische Revolution und Europa",
+    { id: "kap-01", code: "01", order: 1, title: "Die Französische Revolution und Europa",
       topics: ["Krise des Ancien Régime", "Generalstände bis Bastille", "Schreckensherrschaft und Napoleon", "Neuordnung Europas"],
-      counts: { cards: 11, tasks: 6, lessons: 1 }, lessons: ["l-01-02"] },
-    { id: "kap-02", order: 2, title: "Restauration und Revolution",
+      counts: { cards: 11, tasks: 6, lessons: 1, maxPoints: 0 }, lessons: ["l-01-02"], sources: [] },
+    { id: "kap-02", code: "02", order: 2, title: "Restauration und Revolution",
       topics: ["Wiener Kongress", "Vormärz und Protest", "Revolution 1848/49"],
-      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-03", order: 3, title: "Längsschnitt Bayern", longitudinal: true,
+      counts: { cards: 11, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-03", code: "03", order: 3, title: "Längsschnitt Bayern", longitudinal: true,
       topics: ["Staatsgebiet und Reformen", "Kulturelle Identität"],
-      counts: { cards: 5, tasks: 3, lessons: 0 }, lessons: [] },
-    { id: "kap-04", order: 4, title: "Industrialisierung und Soziale Frage",
+      counts: { cards: 5, tasks: 3, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-04", code: "04", order: 4, title: "Industrialisierung und Soziale Frage",
       topics: ["England als Vorreiter", "Wandel der Arbeitswelt", "Die Soziale Frage"],
-      counts: { cards: 11, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-05", order: 5, title: "Das Deutsche Kaiserreich",
+      counts: { cards: 11, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-05", code: "05", order: 5, title: "Das Deutsche Kaiserreich",
       topics: ["Reichsgründung 1871", "Politik und Militarismus", "Alltag und Minderheiten"],
-      counts: { cards: 12, tasks: 6, lessons: 0 }, lessons: [] },
-    { id: "kap-06", order: 6, title: "Imperialismus und Erster Weltkrieg",
+      counts: { cards: 12, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
+    { id: "kap-06", code: "06", order: 6, title: "Imperialismus und Erster Weltkrieg",
       topics: ["Aufteilung der Welt", "Weltmachtstreben", "Julikrise 1914", "Der Krieg"],
-      counts: { cards: 13, tasks: 6, lessons: 0 }, lessons: [] },
+      counts: { cards: 13, tasks: 6, lessons: 0, maxPoints: 0 }, lessons: [], sources: [] },
   ],
   lessons: {
     "l-01-02": {
@@ -208,11 +220,53 @@ const DEMO = {
     "f-01-002": { id: "f-01-002", afb: "II", mode: "aspektbasiert", minAspects: 3,
       question: "Erkläre, warum die Einberufung der Generalstände 1789 in einen offenen Konflikt mündete." },
   },
+  mc: {}, matching: {},
 };
 
 const DATA = window.LERNSTOFF || DEMO;
 const el = document.getElementById("app");
-let view = "index", lessonId = null, taskId = null;
+let view = "index", lessonId = null;
+let quizItems = [], quizIndex = 0, quizSummary = [];
+
+function quizItemsFor(les) {
+  return (les.tasks || []).map(id => {
+    if (DATA.tasks[id]) return { id, kind: "freitext" };
+    if (DATA.mc[id]) return { id, kind: "mc" };
+    if (DATA.matching[id]) return { id, kind: "matching" };
+    return null;
+  }).filter(Boolean);
+}
+function currentQuizItem() { return quizItems[quizIndex] || null; }
+function hasNextQuizItem() { return quizIndex < quizItems.length - 1; }
+function goToQuizIndex(i) {
+  stopMicCapture();
+  quizIndex = i;
+  quizState = freshFreitextState();
+  mcState = freshMcState();
+  matchState = freshMatchState();
+  render();
+}
+
+// Sowohl SpeechRecognition als auch ein offener MediaRecorder-Mikrofonstream
+// müssen beim Verlassen der Frage beendet werden - sonst bleibt auf dem
+// Handy die Aufnahmeanzeige aktiv, obwohl niemand mehr zuhört.
+function stopMicCapture() {
+  if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    recorderAborted = true;
+    try { mediaRecorder.stop(); } catch (e) {}
+  }
+  mediaRecorder = null;
+}
+
+// Ergebnis je Aufgabe für das Fazit am Ende der Lektion. Ein erneuter
+// Versuch derselben Aufgabe (nur beim Freitext möglich) ersetzt den alten
+// Eintrag, statt ihn zu verdoppeln.
+function recordQuizResult(id, kind, quote) {
+  const i = quizSummary.findIndex(r => r.id === id);
+  const entry = { id, kind, quote };
+  if (i === -1) quizSummary.push(entry); else quizSummary[i] = entry;
+}
 
 /* --------------------------------------------------------------------------- */
 
@@ -345,11 +399,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 function go(v, id) {
   Narrator.stop();
+  stopMicCapture();
   view = v;
   if (v === "lesson" || v === "quiz") {
-    if (id) lessonId = id;
+    if (id && id !== lessonId) {
+      lessonId = id;
+      quizItems = quizItemsFor(DATA.lessons[lessonId]);
+      quizIndex = 0;
+      quizSummary = [];
+      quizState = freshFreitextState();
+      mcState = freshMcState();
+      matchState = freshMatchState();
+    }
     const les = DATA.lessons[lessonId];
-    taskId = (les.tasks || []).find(t => DATA.tasks[t]) || null;
     if (v === "lesson") Narrator.init(les.segments);
   }
   window.scrollTo(0, 0);
@@ -358,9 +420,34 @@ function go(v, id) {
 
 function chapterProgress(ch) {
   const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
-  const tasksDone = Object.keys(Progress.tasks).filter(t => t.startsWith("f-" + ch.id.slice(-2))).length;
+  const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === ch.code).length;
   const total = (ch.counts.lessons || 0) + (ch.counts.tasks || 0);
   return total ? (done + tasksDone) / total : 0;
+}
+
+// Punktestand eines Kapitels: Summe der besten Ergebnisse je Aufgabe
+// gegen die im Kapitel insgesamt erreichbare Punktzahl (counts.maxPoints,
+// von lernhilfe.py aus Aspektgewichten bzw. Aufgabenzahl berechnet).
+function chapterPoints(ch) {
+  let earned = 0, attempted = false;
+  for (const [tid, p] of Object.entries(Progress.tasks)) {
+    if (tid.split("-")[1] !== ch.code) continue;
+    earned += p.bestPoints || 0;
+    attempted = true;
+  }
+  const max = ch.counts.maxPoints || 0;
+  return { earned, max, quote: max ? earned / max : 0, attempted };
+}
+
+// Notenschlüssel, wie er für Proben in der Sekundarstufe üblich ist.
+// Nur eine Orientierungshilfe, keine tatsächliche Schulnote.
+function gradeFor(quote) {
+  if (quote >= 0.92) return 1;
+  if (quote >= 0.81) return 2;
+  if (quote >= 0.67) return 3;
+  if (quote >= 0.50) return 4;
+  if (quote >= 0.30) return 5;
+  return 6;
 }
 
 /* --------------------------------- Anmeldung -------------------------------- */
@@ -450,6 +537,8 @@ function renderIndex() {
     </div>
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
+      const pts = chapterPoints(ch);
+      const grade = pts.attempted ? gradeFor(pts.quote) : null;
       const has = (ch.lessons || []).filter(l => DATA.lessons[l]);
       return `
       <div class="chapter ${ch.longitudinal ? "longi" : ""}">
@@ -458,6 +547,8 @@ function renderIndex() {
           <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
             <h2 style="font-size:19px">${esc(ch.title)}</h2>
             ${ch.longitudinal ? `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Längsschnitt</span>` : ""}
+            ${grade ? `<span class="mono" style="font-size:12px;color:${grade <= 2 ? "var(--green)" : grade <= 4 ? "var(--ochre)" : "var(--ox)"}">
+                Note ${grade} · ${Math.round(pts.earned * 10) / 10}/${pts.max} Punkte</span>` : ""}
           </div>
           <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${
             (ch.topics && ch.topics.length) ? ch.topics.map(esc).join(" · ") : esc(ch.note || "")
@@ -473,6 +564,10 @@ function renderIndex() {
                  </button>`).join("")
               : `<span class="tag" style="background:var(--ochre-bg);color:var(--ochre)">Wissenstext fehlt noch</span>`}
           </div>
+          ${(ch.sources || []).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+            ${ch.sources.map(s => `<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"
+                style="text-decoration:none">📄 ${esc(s.label)}</a>`).join("")}
+          </div>` : ""}
         </div>
       </div>`;
     }).join("")}
@@ -507,6 +602,12 @@ function renderDashboard() {
   const reviewCards = Object.values(Progress.review);
   const history = (Progress.history || []).slice(0, 12);
 
+  const chapterScores = DATA.chapters.map(ch => ({ ch, pts: chapterPoints(ch) }));
+  const totalEarned = chapterScores.reduce((s, c) => s + c.pts.earned, 0);
+  const totalMax = chapterScores.reduce((s, c) => s + c.pts.max, 0);
+  const anyAttempt = chapterScores.some(c => c.pts.attempted);
+  const overallQuote = totalMax ? totalEarned / totalMax : 0;
+
   el.innerHTML = `
   <section class="rise">
     <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
@@ -516,19 +617,30 @@ function renderDashboard() {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:32px">
       ${statTile("Wissenstexte gehört", `${heardCount} / ${totalLessons}`)}
       ${statTile("Aufgaben bearbeitet", `${attempted} / ${totalTasks}`)}
-      ${statTile("Ø Trefferquote", attempted ? `${Math.round(avgQuote * 100)} %` : "—")}
+      ${statTile("Punkte gesamt", `${Math.round(totalEarned * 10) / 10} / ${totalMax}`)}
+      ${statTile("Note gesamt", anyAttempt ? `${gradeFor(overallQuote)}` : "—")}
       ${statTile("Wiederholungskarten offen", `${reviewCards.length}`)}
     </div>
 
     <h2 style="font-size:17px;margin-bottom:12px">Fortschritt je Kapitel</h2>
-    ${DATA.chapters.map(ch => {
+    ${chapterScores.map(({ ch, pts }) => {
       const p = chapterProgress(ch);
+      const grade = pts.attempted ? gradeFor(pts.quote) : null;
       return `<div style="padding:10px 0;border-bottom:1px solid var(--rule)">
         <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px">
           <span>${esc(ch.title)}</span>
           <span class="mono" style="color:var(--ink-soft);flex:0 0 auto">${Math.round(p * 100)} %</span>
         </div>
         <div class="bar" style="max-width:none"><i style="width:${Math.round(p * 100)}%"></i></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12.5px;color:var(--ink-soft)">
+          <span class="mono">${Math.round(pts.earned * 10) / 10} / ${pts.max} Punkte</span>
+          ${grade ? `<span class="mono" style="color:${grade <= 2 ? "var(--green)" : grade <= 4 ? "var(--ochre)" : "var(--ox)"}">Note ${grade}</span>`
+                  : `<span>noch keine Aufgabe bearbeitet</span>`}
+        </div>
+        ${(ch.sources || []).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+          ${ch.sources.map(s => `<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"
+              style="text-decoration:none">📄 ${esc(s.label)}</a>`).join("")}
+        </div>` : ""}
       </div>`;
     }).join("")}
 
@@ -566,6 +678,9 @@ function shell(inner) {
   <header style="border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:18px">
     <div class="eyebrow">${esc(ch ? ch.title : les.chapter || "")}</div>
     <h1 style="font-size:27px;margin-top:8px;line-height:1.15">${esc(les.title)}</h1>
+    ${les.source ? `<a href="${esc(les.source.href)}" target="_blank" rel="noopener"
+        style="display:inline-block;margin-top:10px;font-size:12.5px;color:var(--ink-soft);text-decoration:underline">
+        📄 ${esc(les.source.label)} ansehen</a>` : ""}
   </header>
   <div style="display:flex;border:1px solid var(--rule);margin-bottom:26px">
     <button id="tab-lesson" style="flex:1;padding:9px 0;font-size:13px;border-right:1px solid var(--rule);
@@ -573,7 +688,7 @@ function shell(inner) {
       color:${view === "lesson" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "lesson" ? 600 : 400}">1 · Wissensteil</button>
     <button id="tab-quiz" style="flex:1;padding:9px 0;font-size:13px;
       background:${view === "quiz" ? "var(--blue-bg)" : "transparent"};
-      color:${view === "quiz" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "quiz" ? 600 : 400}">2 · Fragenteil</button>
+      color:${view === "quiz" ? "var(--blue)" : "var(--ink-soft)"};font-weight:${view === "quiz" ? 600 : 400}">2 · Fragenteil${quizItems.length ? ` (${quizItems.length})` : ""}</button>
   </div>${inner}`;
 }
 
@@ -644,54 +759,88 @@ function paintPlayer() {
 
 /* ------------------------------- Fragenteil -------------------------------- */
 
-let quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false };
+function freshFreitextState() {
+  return { answer: "", fromSpeech: false, busy: false, result: null, error: "",
+           recording: false, transcribing: false };
+}
+function freshMcState() { return { selected: null, busy: false, result: null, error: "" }; }
+function freshMatchState() { return { answer: {}, busy: false, result: null, error: "" }; }
+
+let quizState = freshFreitextState();
+let mcState = freshMcState();
+let matchState = freshMatchState();
 let recognition = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let recorderAborted = false;
+
+// window.SpeechRecognition (Chrome, Edge, Android-Browser) diktiert live und
+// kostenlos im Browser. Safari/iOS implementiert dieses Web-API bis heute
+// nicht - dort bleibt nur: Audio aufnehmen (MediaRecorder, seit iOS 14.3
+// unterstützt) und zur Texterkennung an den Server schicken.
+function speechInputSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition
+    || (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder));
+}
+
+function nextQuestionHtml() {
+  return hasNextQuizItem()
+    ? `<button class="primary" id="next-question" style="margin-top:20px">Weiter zur nächsten Frage →</button>`
+    : `<button class="primary" id="next-question" style="margin-top:20px">Zusammenfassung ansehen →</button>`;
+}
 
 function renderQuiz() {
-  const task = DATA.tasks[taskId];
-  if (!task) {
+  const item = currentQuizItem();
+  if (!item) {
     el.innerHTML = shell(`<p style="color:var(--ink-soft)">Zu diesem Wissensteil ist noch keine Aufgabe hinterlegt.</p>`);
     return wireShell();
   }
-  const srOK = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const p = Progress.tasks[taskId];
+  const label = quizItems.length > 1
+    ? `<div class="eyebrow" style="margin-bottom:16px">Frage ${quizIndex + 1} von ${quizItems.length}</div>` : "";
+  const body = item.kind === "freitext" ? renderFreitext(item.id)
+             : item.kind === "mc" ? renderMc(item.id)
+             : renderMatching(item.id);
 
-  el.innerHTML = shell(`
-    <section class="rise">
-      <div class="panel" style="margin-bottom:22px">
-        <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
-          ${p ? ` · bisher bestes Ergebnis ${Math.round(p.best * 100)} %` : ""}</div>
-        <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
-        ${task.mode === "argumentativ" ? `<p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
-          Beide Positionen sind vertretbar. Bewertet werden Argumente und Begründung, nicht dein Ergebnis.</p>` : ""}
-      </div>
-      <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px">
-        Deine Antwort${quizState.fromSpeech ? " · aus Spracherkennung, vor dem Prüfen korrigierbar" : ""}
-      </label>
-      <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
-        placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
-        <button class="primary" id="check" ${quizState.busy ? "disabled" : ""}>
-          ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
-        ${srOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
-            style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}">
-            ${quizState.recording ? "● Aufnahme stoppen" : "Sprechen"}</button>`
-          : `<span style="font-size:12px;color:var(--gray)">Spracheingabe nur in Chrome oder Edge</span>`}
-      </div>
-      ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
-      <div id="result">${quizState.result ? resultHtml(quizState.result) : ""}</div>
-    </section>`);
-
-  const ta = el.querySelector("#answer");
-  ta.oninput = e => { quizState.answer = e.target.value; };
-  el.querySelector("#check").onclick = check;
-  const mic = el.querySelector("#mic");
-  if (mic) mic.onclick = toggleMic;
-  wireResult();
+  el.innerHTML = shell(`<section class="rise">${label}${body}</section>`);
+  wireCurrentQuiz(item);
   wireShell();
 }
 
-function resultHtml(r) {
+/* -- Freitext (LLM-Bewertung) ------------------------------------------- */
+
+function renderFreitext(taskId) {
+  const task = DATA.tasks[taskId];
+  const micOK = speechInputSupported();
+  const p = Progress.tasks[taskId];
+  const micLabel = quizState.recording ? "● Aufnahme stoppen"
+    : quizState.transcribing ? "Wird erkannt …" : "Sprechen";
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Aufgabe ${esc(task.id)} · AFB ${esc(task.afb)}
+        ${p ? ` · bisher bestes Ergebnis ${Math.round(p.best * 100)} %` : ""}</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
+      ${task.mode === "argumentativ" ? `<p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
+        Beide Positionen sind vertretbar. Bewertet werden Argumente und Begründung, nicht dein Ergebnis.</p>` : ""}
+    </div>
+    <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px">
+      Deine Antwort${quizState.fromSpeech ? " · aus Spracherkennung, vor dem Prüfen korrigierbar" : ""}
+    </label>
+    <textarea id="answer" rows="8" class="${quizState.recording ? "rec" : ""}"
+      placeholder="Schreib in ganzen Sätzen – oder nimm das Mikrofon.">${esc(quizState.answer)}</textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
+      <button class="primary" id="check" ${quizState.busy || quizState.transcribing ? "disabled" : ""}>
+        ${quizState.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>
+      ${micOK ? `<button class="ghost ${quizState.recording ? "pulsing" : ""}" id="mic"
+          style="${quizState.recording ? "color:var(--ox);border-color:var(--ox)" : ""}"
+          ${quizState.transcribing ? "disabled" : ""}>${micLabel}</button>`
+        : `<span style="font-size:12px;color:var(--gray)">Spracheingabe wird von diesem Browser nicht unterstützt</span>`}
+    </div>
+    ${quizState.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(quizState.error)}</p>` : ""}
+    <div id="result">${quizState.result ? resultHtml(quizState.result, taskId) : ""}</div>
+    ${quizState.result ? nextQuestionHtml() : ""}`;
+}
+
+function resultHtml(r, taskId) {
   const S = { erfuellt: ["erfüllt", "var(--green)", "var(--green-bg)"],
               teilweise: ["teilweise", "var(--ochre)", "var(--ochre-bg)"],
               fehlt: ["fehlt", "var(--gray)", "var(--gray-bg)"] };
@@ -749,24 +898,23 @@ function wireResult() {
   });
 }
 
-async function check() {
+async function check(taskId) {
   if (quizState.answer.trim().length < 10) {
     quizState.error = "Schreib oder sprich zuerst eine Antwort.";
     return renderQuiz();
   }
-  if (recognition) recognition.stop();
+  stopMicCapture();
   Narrator.stop();
   quizState.busy = true; quizState.error = ""; quizState.result = null;
   renderQuiz();
   try {
-    const res = await fetch("/api/evaluate", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+    const r = await api("/api/evaluate", {
+      method: "POST",
       body: JSON.stringify({ taskId, answer: quizState.answer, fromSpeech: quizState.fromSpeech }),
     });
-    if (!res.ok) throw new Error("Der Server konnte die Antwort nicht bewerten.");
-    const r = await res.json();
     if (r.error) throw new Error(r.error);
     quizState.result = r;
+    recordQuizResult(taskId, "freitext", r.quote);
     // Der Server hat den Versuch bereits gespeichert (siehe /api/evaluate) -
     // hier nur den lokalen Stand nachziehen, damit Kapitelbalken und
     // Dashboard sofort stimmen.
@@ -779,8 +927,17 @@ async function check() {
 }
 
 function toggleMic() {
-  if (quizState.recording) { recognition && recognition.stop(); return; }
+  if (quizState.recording) {
+    if (recognition) recognition.stop();
+    if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) return startNativeRecognition(SR);
+  if (navigator.mediaDevices && window.MediaRecorder) return startRecordedUpload();
+}
+
+function startNativeRecognition(SR) {
   const r = new SR();
   r.lang = "de-DE"; r.continuous = true; r.interimResults = false;
   r.onresult = e => {
@@ -800,11 +957,247 @@ function toggleMic() {
   renderQuiz();
 }
 
+// Fallback für Browser ohne window.SpeechRecognition - vor allem Safari/iOS.
+// Nimmt Audio über MediaRecorder auf und schickt sie zur Texterkennung an
+// /api/speech-to-text (siehe lernhilfe.py, nutzt ElevenLabs Scribe).
+async function startRecordedUpload() {
+  quizState.error = "";
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    quizState.error = "Mikrofonzugriff wurde nicht erlaubt.";
+    return renderQuiz();
+  }
+  const mimeType = ["audio/mp4", "audio/webm", "audio/ogg"]
+    .find(t => window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  recordedChunks = [];
+  try {
+    mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+  } catch (e) {
+    stream.getTracks().forEach(t => t.stop());
+    quizState.error = "Aufnahme wird von diesem Browser nicht unterstützt.";
+    return renderQuiz();
+  }
+  mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = e => {
+    // e.target statt der äußeren Variable "mediaRecorder" verwenden: die
+    // kann zu diesem Zeitpunkt schon null sein, wenn stopMicCapture() beim
+    // Verlassen der Frage dazwischenfunkt (siehe dort).
+    stream.getTracks().forEach(t => t.stop());
+    quizState.recording = false;
+    if (recorderAborted) { recorderAborted = false; return; }
+    uploadRecording(new Blob(recordedChunks, { type: e.target.mimeType || mimeType || "audio/webm" }));
+  };
+  mediaRecorder.start();
+  quizState.recording = true;
+  renderQuiz();
+}
+
+async function uploadRecording(blob) {
+  if (!blob.size) {
+    quizState.error = "Keine Aufnahme erkannt. Bitte noch einmal versuchen.";
+    return renderQuiz();
+  }
+  quizState.transcribing = true;
+  renderQuiz();
+  try {
+    const res = await fetch("/api/speech-to-text", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": blob.type || "application/octet-stream" },
+      body: blob,
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* leerer Body */ }
+    if (!res.ok) throw new Error((data && data.error) || `Serverfehler (${res.status})`);
+    const text = ((data && data.text) || "").trim();
+    if (!text) {
+      quizState.error = "Es wurde kein Text erkannt. Bitte noch einmal versuchen.";
+    } else {
+      quizState.answer = (quizState.answer ? quizState.answer.trim() + " " : "") + text;
+      quizState.fromSpeech = true;
+      const ta = document.getElementById("answer");
+      if (ta) ta.value = quizState.answer;
+    }
+  } catch (e) {
+    quizState.error = e.message;
+  }
+  quizState.transcribing = false;
+  renderQuiz();
+}
+
+/* -- Multiple-Choice (Server prüft, kein LLM nötig) ---------------------- */
+
+function renderMc(taskId) {
+  const task = DATA.mc[taskId];
+  const s = mcState;
+  const answered = !!s.result;
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Frage ${esc(task.id)} · AFB ${esc(task.afb)} · Multiple-Choice</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.question)}</p>
+    </div>
+    <div>
+      ${task.options.map((opt, i) => {
+        let cls = "mcopt";
+        if (answered && i === s.result.correctIndex) cls += " right";
+        else if (answered && i === s.selected) cls += " wrong";
+        else if (!answered && s.selected === i) cls += " on";
+        return `<button class="${cls}" data-opt="${i}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+      }).join("")}
+    </div>
+    ${!answered ? `<button class="primary" id="check-mc" style="margin-top:6px" ${s.selected === null || s.busy ? "disabled" : ""}>
+      ${s.busy ? "Wird geprüft …" : "Antwort prüfen"}</button>` : ""}
+    ${s.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(s.error)}</p>` : ""}
+    ${answered ? `<div class="rise" style="margin-top:16px">
+      <p style="margin:0;font-size:14.5px;font-weight:500;color:${s.result.correct ? "var(--green)" : "var(--ox)"}">
+        ${s.result.correct ? "Richtig." : "Leider falsch."}</p>
+      ${s.result.explanation ? `<p style="margin:8px 0 0;font-size:14px;color:var(--ink-soft)">${esc(s.result.explanation)}</p>` : ""}
+    </div>` : ""}
+    ${answered ? nextQuestionHtml() : ""}`;
+}
+
+async function checkMc(taskId) {
+  mcState.busy = true; mcState.error = "";
+  renderQuiz();
+  try {
+    const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: mcState.selected }) });
+    mcState.result = r;
+    recordQuizResult(taskId, "mc", r.correct ? 1 : 0);
+    await loadProgress().catch(() => {});
+  } catch (e) {
+    mcState.error = e.message;
+  }
+  mcState.busy = false;
+  renderQuiz();
+}
+
+/* -- Zuordnung (Server prüft, kein LLM nötig) ----------------------------- */
+
+function renderMatching(taskId) {
+  const task = DATA.matching[taskId];
+  const s = matchState;
+  const answered = !!s.result;
+  const allAnswered = task.left.every(l => s.answer[l.id]);
+  return `
+    <div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:10px">Zuordnung ${esc(task.id)} · AFB ${esc(task.afb)}</div>
+      <p style="font-family:var(--serif);font-size:20px;margin:0">${esc(task.prompt)}</p>
+    </div>
+    ${task.left.map(l => {
+      const chosen = s.answer[l.id] || "";
+      const right = answered && s.result.results[l.id] !== undefined
+        ? (s.result.results[l.id] ? "right" : "wrong") : "";
+      return `<div class="matchrow ${right}">
+        <div style="flex:1;font-size:14.5px">${esc(l.text)}</div>
+        <select data-left="${l.id}" ${answered ? "disabled" : ""}>
+          <option value="">– wählen –</option>
+          ${task.right.map(r => `<option value="${r.id}" ${chosen === r.id ? "selected" : ""}>${esc(r.text)}</option>`).join("")}
+        </select>
+      </div>`;
+    }).join("")}
+    ${!answered ? `<button class="primary" id="check-match" style="margin-top:6px" ${!allAnswered || s.busy ? "disabled" : ""}>
+      ${s.busy ? "Wird geprüft …" : "Zuordnung prüfen"}</button>` : ""}
+    ${s.error ? `<p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(s.error)}</p>` : ""}
+    ${answered ? `<p style="margin-top:16px;font-size:14.5px">${s.result.correctCount} von ${s.result.total} richtig zugeordnet.</p>` : ""}
+    ${answered ? nextQuestionHtml() : ""}`;
+}
+
+async function checkMatching(taskId) {
+  matchState.busy = true; matchState.error = "";
+  renderQuiz();
+  try {
+    const r = await api("/api/quiz/check", { method: "POST", body: JSON.stringify({ taskId, answer: matchState.answer }) });
+    matchState.result = r;
+    recordQuizResult(taskId, "matching", r.total ? r.correctCount / r.total : 0);
+    await loadProgress().catch(() => {});
+  } catch (e) {
+    matchState.error = e.message;
+  }
+  matchState.busy = false;
+  renderQuiz();
+}
+
+/* -- gemeinsame Verdrahtung ------------------------------------------------ */
+
+function wireCurrentQuiz(item) {
+  if (item.kind === "freitext") {
+    const ta = el.querySelector("#answer");
+    if (ta) ta.oninput = e => { quizState.answer = e.target.value; };
+    const chk = el.querySelector("#check");
+    if (chk) chk.onclick = () => check(item.id);
+    const mic = el.querySelector("#mic");
+    if (mic) mic.onclick = toggleMic;
+    wireResult();
+  } else if (item.kind === "mc") {
+    el.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+      mcState.selected = +b.dataset.opt;
+      renderQuiz();
+    });
+    const chk = el.querySelector("#check-mc");
+    if (chk) chk.onclick = () => checkMc(item.id);
+  } else if (item.kind === "matching") {
+    el.querySelectorAll("[data-left]").forEach(sel => sel.onchange = e => {
+      if (e.target.value) matchState.answer[e.target.dataset.left] = e.target.value;
+      else delete matchState.answer[e.target.dataset.left];
+      renderQuiz();
+    });
+    const chk = el.querySelector("#check-match");
+    if (chk) chk.onclick = () => checkMatching(item.id);
+  }
+  const next = el.querySelector("#next-question");
+  if (next) next.onclick = () => hasNextQuizItem() ? goToQuizIndex(quizIndex + 1) : go("summary");
+}
+
+/* ---------------------------------- Fazit ----------------------------------- */
+
+function quizResultLabel(kind) {
+  return kind === "freitext" ? "Freitext" : kind === "mc" ? "Multiple-Choice" : "Zuordnung";
+}
+
+function renderSummary() {
+  const les = DATA.lessons[lessonId];
+  const items = quizSummary;
+  const avg = items.length ? items.reduce((s, i) => s + i.quote, 0) / items.length : 0;
+  const verdict = !items.length
+    ? "Keine Aufgabe wurde geprüft."
+    : avg >= 0.8 ? "Stark - diese Lektion sitzt."
+    : avg >= 0.5 ? "Teilweise sicher. Schau dir die Lücken unten noch einmal an."
+    : "Diese Lektion solltest du dir noch einmal anhören, bevor du weitermachst.";
+
+  el.innerHTML = `
+  <section class="rise">
+    <div class="eyebrow">${esc(les.title)}</div>
+    <h1 style="font-size:28px;margin:8px 0 22px">Fazit dieser Übung</h1>
+    <div class="panel" style="margin-bottom:24px">
+      <div class="eyebrow" style="margin-bottom:8px">Gesamtergebnis</div>
+      <p style="font-family:var(--serif);font-size:26px;margin:0">${Math.round(avg * 100)} %</p>
+      <p style="margin:10px 0 0;font-size:14.5px;color:var(--ink-soft)">${esc(verdict)}</p>
+    </div>
+    ${items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px;
+        padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px">
+      <span>${quizResultLabel(it.kind)} · <span class="mono">${esc(it.id)}</span></span>
+      <span class="mono" style="flex:0 0 auto">${Math.round(it.quote * 100)} %</span>
+    </div>`).join("")}
+    <button class="primary" id="toIndex" style="margin-top:28px;padding:12px 24px">← Zurück zur Übersicht</button>
+  </section>`;
+
+  el.querySelector("#toIndex").onclick = () => {
+    lessonId = null; quizItems = []; quizIndex = 0; quizSummary = [];
+    go("index");
+  };
+}
+
 /* --------------------------------------------------------------------------- */
 
 function wireShell() {
   const b = el.querySelector("#back");
-  if (b) b.onclick = () => { quizState = { answer: "", fromSpeech: false, busy: false, result: null, error: "", recording: false }; go("index"); };
+  if (b) b.onclick = () => {
+    quizState = freshFreitextState(); mcState = freshMcState(); matchState = freshMatchState();
+    lessonId = null; quizItems = []; quizIndex = 0; quizSummary = [];
+    go("index");
+  };
   const tl = el.querySelector("#tab-lesson"), tq = el.querySelector("#tab-quiz");
   if (tl) tl.onclick = () => go("lesson");
   if (tq) tq.onclick = () => go("quiz");
@@ -816,6 +1209,7 @@ function render() {
   else if (view === "lesson") renderLesson();
   else if (view === "quiz") renderQuiz();
   else if (view === "dashboard") renderDashboard();
+  else if (view === "summary") renderSummary();
 }
 
 async function boot() {
