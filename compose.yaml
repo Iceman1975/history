@@ -6,6 +6,12 @@ services:
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY fehlt}
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-6}
+      # Für die Sprachausgabe optional, für die Spracherkennung auf
+      # Safari/iOS (siehe README) nötig - ohne Schlüssel läuft der Server
+      # trotzdem, meldet der Spracherkennungs-Endpunkt aber sauber ab.
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      ELEVENLABS_MODEL: ${ELEVENLABS_MODEL:-eleven_multilingual_v2}
     volumes:
       # Vorgerenderte MP3s vom Host einhängen, statt sie ins Image zu backen.
       - ./web/audio:/app/web/audio:ro

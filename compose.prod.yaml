@@ -1,0 +1,75 @@
+# ============================================================================
+# lernhilfe-geschichte — Produktionsstack: nginx-proxy-manager (SSL) + App.
+#
+#   1. cp .env.example .env   und Werte eintragen
+#   2. docker compose -f compose.prod.yaml up -d
+#   3. NPM-Oberfläche unter http://<server>:81 öffnen (Erstanmeldung:
+#      admin@example.com / changeme — sofort ändern) und einen Proxy Host
+#      anlegen:
+#        Domain:      lernen.example.com   ->   weiterleiten an  app : 8000
+#        SSL-Tab:     Let's-Encrypt-Zertifikat anfordern (Force SSL + HTTP/2)
+#   4. Domain muss vorher per DNS (A/AAAA-Eintrag) auf diesen Server zeigen,
+#      sonst schlägt die Let's-Encrypt-Validierung fehl.
+#
+# Anders als compose.yaml (lokale Entwicklung, baut das Image selbst) zieht
+# dieser Stack das fertige Image, das .github/workflows/docker-image.yml bei
+# jedem Push auf main nach GHCR veröffentlicht. Ist das Paket privat, vorher
+# auf dem Server einmalig `docker login ghcr.io` ausführen.
+# ============================================================================
+
+services:
+
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: lernhilfe-npm
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"        # NPM-Oberfläche - nach der Einrichtung per Firewall einschränken
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  app:
+    image: ghcr.io/iceman1975/history:latest
+    container_name: lernhilfe-app
+    # Nur für die allererste Einrichtung des Proxy Hosts freigeben
+    # (damit NPM "app:8000" schon antworten sieht), danach auskommentieren.
+    # ports:
+    #   - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY fehlt}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-6}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      ELEVENLABS_MODEL: ${ELEVENLABS_MODEL:-eleven_multilingual_v2}
+    volumes:
+      # Benutzer- und Fortschrittsdatenbank (SQLite) als benanntes Volume -
+      # auf einem Produktionsserver liegt kein Projekt-Checkout vor, aus dem
+      # sich wie in compose.yaml ein ./data-Pfad anbieten würde. Audio und
+      # Quellenseiten müssen hier NICHT eingehängt werden: Sie stecken schon
+      # im Image (siehe Dockerfile).
+      - lernhilfe-data:/app/data
+    networks:
+      - app-network
+    healthcheck:
+      # Kein curl/wget im schlanken Python-Image - Python selbst reicht.
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  lernhilfe-data:
+  npm-data:
+  npm-letsencrypt:
+
+networks:
+  app-network:
+    driver: bridge

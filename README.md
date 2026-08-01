@@ -180,6 +180,29 @@ Das Paket ist standardmäßig privat, solange das Repository es ist. Es unter
 GitHub → Packages → history → Package settings sichtbar/öffentlich zu
 machen, ist ein bewusster, separater Schritt.
 
+### Produktivbetrieb mit eigener Domain und TLS-Zertifikat
+
+`compose.yaml` ist für die lokale Entwicklung gedacht: Es baut das Image
+selbst und liefert nur über `http://localhost:8000`, ohne Zertifikat.
+
+Für einen Server mit eigener Domain liegt `compose.prod.yaml` bei. Es zieht
+das von der CI veröffentlichte Image (statt selbst zu bauen) und stellt
+zusätzlich [nginx-proxy-manager](https://nginxproxymanager.com/) davor, das
+sich um das TLS-Zertifikat kümmert — kostenlos über Let's Encrypt, inklusive
+automatischer Verlängerung, ganz ohne eigene nginx- oder certbot-Konfiguration:
+
+```bash
+cp .env.example .env   # ausfüllen
+docker compose -f compose.prod.yaml up -d
+```
+
+Danach unter `http://<server>:81` in der NPM-Oberfläche einen Proxy Host
+anlegen (Domain → weiterleiten an `app:8000`) und im SSL-Tab ein
+Let's-Encrypt-Zertifikat anfordern. Genaueres steht im Kopfkommentar von
+`compose.prod.yaml`. Voraussetzung: Die Domain zeigt per DNS bereits auf den
+Server, sonst schlägt die Let's-Encrypt-Validierung fehl. Port 81 nach der
+Einrichtung per Firewall auf die eigene IP einschränken.
+
 ---
 
 ## Aufbau
