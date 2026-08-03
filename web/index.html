@@ -38,7 +38,7 @@ button:focus-visible,textarea:focus{outline:2px solid var(--blue);outline-offset
 @media (prefers-reduced-motion:reduce){.rise,.pulsing{animation:none}}
 
 /* Übersicht */
-.chapter{padding:18px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px}
+.chapter{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px}
 .chapter:hover{background:var(--card)}
 .chapter-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:flex;
               align-items:center;justify-content:center;font-size:26px;line-height:1}
@@ -807,11 +807,11 @@ function renderPlanCard() {
     : daysLeft === 1 ? "Morgen ist die Nachprüfung!"
     : daysLeft === 0 ? "Heute ist die Nachprüfung - viel Erfolg!"
     : "";
-  return `<div class="panel" style="border-left-color:var(--blue)">
-    <div class="eyebrow" style="margin-bottom:6px">🗓️ Wo du im Zeitplan stehst</div>
-    <p style="font-family:var(--serif);font-size:16.5px;margin:0 0 8px">${esc(currentLabel)}</p>
-    ${countdown ? `<p style="margin:0 0 12px;font-size:13px;color:var(--ink-soft)">${esc(countdown)}</p>` : ""}
-    <button class="ghost" id="toPlanCard" style="font-size:13px">Zum Lernplan →</button>
+  return `<div class="panel" style="padding:13px 16px;border-left-color:var(--blue)">
+    <div class="eyebrow" style="margin-bottom:4px">🗓️ Zeitplan</div>
+    <p style="font-family:var(--serif);font-size:14.5px;margin:0 0 3px">${esc(currentLabel)}</p>
+    ${countdown ? `<p style="margin:0 0 8px;font-size:12px;color:var(--ink-soft)">${esc(countdown)}</p>` : ""}
+    <button class="ghost" id="toPlanCard" style="font-size:12.5px;padding:5px 11px">Zum Lernplan →</button>
   </div>`;
 }
 
@@ -822,26 +822,26 @@ function renderProgressCard() {
   const anyAttempt = chapterScores.some(c => c.attempted);
   const totalLessons = Object.keys(DATA.lessons).length;
   const heardCount = Object.values(Progress.lessons).filter(l => l.heard).length;
-  return `<div class="panel" style="border-left-color:var(--green)">
-    <div class="eyebrow" style="margin-bottom:6px">📈 Dein Lernfortschritt</div>
-    <div style="display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 14px">
-      <div><div style="font-family:var(--serif);font-size:22px">${heardCount}/${totalLessons}</div>
-        <div style="font-size:11px;color:var(--ink-soft)">Wissenstexte</div></div>
-      <div><div style="font-family:var(--serif);font-size:22px">${Math.round(totalEarned * 10) / 10}/${totalMax}</div>
-        <div style="font-size:11px;color:var(--ink-soft)">Punkte</div></div>
-      <div><div style="font-family:var(--serif);font-size:22px">${anyAttempt ? gradeFor(totalMax ? totalEarned / totalMax : 0) : "—"}</div>
-        <div style="font-size:11px;color:var(--ink-soft)">Note gesamt</div></div>
+  return `<div class="panel" style="padding:13px 16px;border-left-color:var(--green)">
+    <div class="eyebrow" style="margin-bottom:4px">📈 Lernfortschritt</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin:7px 0 9px">
+      <div><div style="font-family:var(--serif);font-size:19px">${heardCount}/${totalLessons}</div>
+        <div style="font-size:10.5px;color:var(--ink-soft)">Wissenstexte</div></div>
+      <div><div style="font-family:var(--serif);font-size:19px">${Math.round(totalEarned * 10) / 10}/${totalMax}</div>
+        <div style="font-size:10.5px;color:var(--ink-soft)">Punkte</div></div>
+      <div><div style="font-family:var(--serif);font-size:19px">${anyAttempt ? gradeFor(totalMax ? totalEarned / totalMax : 0) : "—"}</div>
+        <div style="font-size:10.5px;color:var(--ink-soft)">Note gesamt</div></div>
     </div>
-    <button class="ghost" id="toDashboardCard" style="font-size:13px">Zum Lernstand →</button>
+    <button class="ghost" id="toDashboardCard" style="font-size:12.5px;padding:5px 11px">Zum Lernstand →</button>
   </div>`;
 }
 
 function renderDailyCard() {
   const id = dailyTaskId();
   if (!id) {
-    return `<div class="panel" style="margin-bottom:22px">
-      <div class="eyebrow" style="margin-bottom:6px">📅 Frage des Tages</div>
-      <p style="margin:0;font-size:13.5px;color:var(--ink-soft)">
+    return `<div class="panel" style="padding:13px 16px">
+      <div class="eyebrow" style="margin-bottom:4px">📅 Frage des Tages</div>
+      <p style="margin:0;font-size:12.5px;color:var(--ink-soft)">
         Hör zuerst einen Wissenstext - danach gibt es hier jeden Tag eine neue Verständnisfrage dazu.</p>
     </div>`;
   }
@@ -851,13 +851,13 @@ function renderDailyCard() {
   // Mitternacht kann die "heute erledigt"-Markierung deshalb einen Tag
   // daneben liegen. Für ein Einmal-am-Tag-Feature eine hinnehmbare Unschärfe.
   const doneToday = !!(p && p.last && p.last.slice(0, 10) === todayKey());
-  return `<div class="panel" style="margin-bottom:22px;border-left:3px solid var(--blue)">
-    <div class="eyebrow" style="margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+  return `<div class="panel" style="padding:13px 16px;border-left-color:var(--blue)">
+    <div class="eyebrow" style="margin-bottom:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
       <span>📅 Frage des Tages</span>
-      ${doneToday ? `<span class="mono" style="color:var(--green)">heute schon beantwortet · ${Math.round(p.best * 100)} %</span>` : ""}
+      ${doneToday ? `<span class="mono" style="color:var(--green)">✓ ${Math.round(p.best * 100)} %</span>` : ""}
     </div>
-    <p style="font-family:var(--serif);font-size:17px;margin:0 0 12px">${esc(task.question)}</p>
-    <button class="primary" id="dailyGo" style="padding:9px 18px;font-size:13.5px">
+    <p style="font-family:var(--serif);font-size:14.5px;margin:0 0 9px;line-height:1.4">${esc(task.question)}</p>
+    <button class="primary" id="dailyGo" style="padding:6px 13px;font-size:12.5px">
       ${doneToday ? "Nochmal ansehen →" : "Jetzt beantworten →"}</button>
   </div>`;
 }
@@ -912,9 +912,9 @@ function renderFactCard() {
   const fact = factOfTheDay();
   const style = chapterStyle(fact.chapter);
   const chapter = DATA.chapters.find(c => c.id === fact.chapter);
-  return `<div class="panel" style="margin-bottom:22px;border-left-color:${style.fg}">
-    <div class="eyebrow" style="margin-bottom:6px">🧠 Wusstest du schon?</div>
-    <p style="font-family:var(--serif);font-size:16.5px;margin:0 0 10px">${esc(fact.text)}</p>
+  return `<div class="panel" style="padding:13px 16px;border-left-color:${style.fg}">
+    <div class="eyebrow" style="margin-bottom:4px">🧠 Wusstest du schon?</div>
+    <p style="font-family:var(--serif);font-size:14.5px;margin:0 0 8px;line-height:1.4">${esc(fact.text)}</p>
     <span class="tag" style="background:${style.bg};color:${style.fg}">
       ${style.icon} ${esc(chapter ? chapter.title : "")}</span>
   </div>`;
@@ -924,24 +924,23 @@ function renderIndex() {
   const reviewCount = Object.keys(Progress.review).length;
   el.innerHTML = `
   <section class="rise">
-    <div style="display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-bottom:16px">
-      <button class="link" id="toDashboard">Lernstand</button>
-      <button class="link" id="toPlan">Lernplan</button>
-      ${meIsAdmin ? `<button class="link" id="toAdmin">Admin</button>` : ""}
-      <button class="link" id="logout">Abmelden</button>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <h1 style="font-size:22px;line-height:1.2">Hallo, ${esc(currentUser || "")}! 👋</h1>
+      <div style="display:flex;gap:14px;align-items:center">
+        <button class="link" id="toDashboard">Lernstand</button>
+        <button class="link" id="toPlan">Lernplan</button>
+        ${meIsAdmin ? `<button class="link" id="toAdmin">Admin</button>` : ""}
+        <button class="link" id="logout">Abmelden</button>
+      </div>
     </div>
-    <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:20px">
-      <div class="eyebrow">Geschichte · 8. Klasse · Gymnasium Bayern</div>
-      <h1 style="font-size:32px;margin:8px 0 6px;line-height:1.1">Hallo, ${esc(currentUser || "")}! 👋</h1>
-      <p style="margin:0;font-size:14.5px;color:var(--ink-soft)">Hier ist dein Überblick.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;
+        margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--rule)">
       ${renderPlanCard()}
       ${renderProgressCard()}
+      ${renderDailyCard()}
+      ${renderFactCard()}
     </div>
-    ${renderDailyCard()}
-    ${renderFactCard()}
-    <h2 style="font-size:17px;margin:28px 0 6px">📚 Wo willst du weitermachen?</h2>
+    <h2 style="font-size:17px;margin:0 0 8px">📚 Wo willst du weitermachen?</h2>
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
       const pts = chapterPoints(ch);
