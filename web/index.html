@@ -148,6 +148,7 @@ const Progress = {
    Zwischenspeicher für die Anzeige.
 --------------------------------------------------------------------------- */
 let currentUser = null;
+let meIsAdmin = false;
 
 async function api(path, opts) {
   const res = await fetch(path, {
@@ -418,6 +419,60 @@ function go(v, id) {
   render();
 }
 
+/* ------------------------------ Frage des Tages ----------------------------- */
+// Verständnisfragen zu bereits gehörten Wissenstexten, wieder über die KI
+// bewertet (also nur Freitext, mode aspektbasiert oder argumentativ - keine
+// Multiple-Choice/Zuordnung, das sind reine Wissensfragen). Läuft komplett
+// über den bestehenden Quiz-/Bewertungsweg (goDaily setzt quizItems mit
+// genau einer Aufgabe, renderQuiz/check() erledigen den Rest unverändert).
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function hashString(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+
+function unlockedDailyTasks() {
+  const ids = new Set();
+  Object.values(DATA.lessons).forEach(l => {
+    if (Progress.lessons[l.id] && Progress.lessons[l.id].heard) {
+      (l.tasks || []).forEach(t => { if (DATA.tasks[t]) ids.add(t); });
+    }
+  });
+  return [...ids].sort();  // stabile Reihenfolge - sonst verschiebt sich die Auswahl je nach Ladereihenfolge
+}
+
+// Seed aus Nutzername + Datum: an einem Tag für dieselbe Person stabil,
+// zwischen Personen und Tagen unterschiedlich.
+function dailyTaskId() {
+  const pool = unlockedDailyTasks();
+  if (!pool.length) return null;
+  const idx = hashString(`${currentUser}|${todayKey()}`) % pool.length;
+  return pool[idx];
+}
+
+function goDaily() {
+  const id = dailyTaskId();
+  if (!id) return;
+  const owner = Object.values(DATA.lessons).find(l => (l.tasks || []).includes(id));
+  Narrator.stop(); stopMicCapture();
+  lessonId = owner ? owner.id : null;
+  quizItems = [{ id, kind: "freitext" }];
+  quizIndex = 0;
+  quizSummary = [];
+  quizState = freshFreitextState();
+  mcState = freshMcState();
+  matchState = freshMatchState();
+  view = "quiz";
+  window.scrollTo(0, 0);
+  render();
+}
+
 function chapterProgress(ch) {
   const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
   const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === ch.code).length;
@@ -489,6 +544,7 @@ function renderAuth() {
         method: "POST", body: JSON.stringify({ username, password }),
       });
       currentUser = r.username;
+      meIsAdmin = !!r.isAdmin;
       await loadProgress().catch(() => {});
       authState = { mode: "login", error: "", busy: false };
       go("index");
@@ -511,6 +567,7 @@ function renderAuth() {
 async function logout() {
   await api("/api/logout", { method: "POST" }).catch(() => {});
   currentUser = null;
+  meIsAdmin = false;
   Progress.tasks = {}; Progress.lessons = {}; Progress.review = {}; Progress.history = [];
   authState = { mode: "login", error: "", busy: false };
   view = "auth";
@@ -519,6 +576,32 @@ async function logout() {
 
 /* ------------------------------- Übersicht -------------------------------- */
 
+function renderDailyCard() {
+  const id = dailyTaskId();
+  if (!id) {
+    return `<div class="panel" style="margin-bottom:22px">
+      <div class="eyebrow" style="margin-bottom:6px">📅 Frage des Tages</div>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-soft)">
+        Hör zuerst einen Wissenstext - danach gibt es hier jeden Tag eine neue Verständnisfrage dazu.</p>
+    </div>`;
+  }
+  const task = DATA.tasks[id];
+  const p = Progress.tasks[id];
+  // p.last kommt vom Server in UTC, todayKey() ist lokale Zeit - nahe
+  // Mitternacht kann die "heute erledigt"-Markierung deshalb einen Tag
+  // daneben liegen. Für ein Einmal-am-Tag-Feature eine hinnehmbare Unschärfe.
+  const doneToday = !!(p && p.last && p.last.slice(0, 10) === todayKey());
+  return `<div class="panel" style="margin-bottom:22px;border-left:3px solid var(--blue)">
+    <div class="eyebrow" style="margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>📅 Frage des Tages</span>
+      ${doneToday ? `<span class="mono" style="color:var(--green)">heute schon beantwortet · ${Math.round(p.best * 100)} %</span>` : ""}
+    </div>
+    <p style="font-family:var(--serif);font-size:17px;margin:0 0 12px">${esc(task.question)}</p>
+    <button class="primary" id="dailyGo" style="padding:9px 18px;font-size:13.5px">
+      ${doneToday ? "Nochmal ansehen →" : "Jetzt beantworten →"}</button>
+  </div>`;
+}
+
 function renderIndex() {
   const reviewCount = Object.keys(Progress.review).length;
   el.innerHTML = `
@@ -526,6 +609,7 @@ function renderIndex() {
     <div style="display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-bottom:16px">
       <span style="font-size:13px;color:var(--ink-soft)">${esc(currentUser || "")}</span>
       <button class="link" id="toDashboard">Lernstand</button>
+      ${meIsAdmin ? `<button class="link" id="toAdmin">Admin</button>` : ""}
       <button class="link" id="logout">Abmelden</button>
     </div>
     <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:6px">
@@ -535,6 +619,7 @@ function renderIndex() {
         Jedes Kapitel beginnt mit einem Wissensteil zum Anhören und endet mit Fragen.
       </p>
     </div>
+    ${renderDailyCard()}
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
       const pts = chapterPoints(ch);
@@ -579,6 +664,10 @@ function renderIndex() {
   el.querySelectorAll("[data-lesson]").forEach(b =>
     b.onclick = () => go("lesson", b.dataset.lesson));
   el.querySelector("#toDashboard").onclick = () => go("dashboard");
+  const dailyGo = el.querySelector("#dailyGo");
+  if (dailyGo) dailyGo.onclick = goDaily;
+  const toAdmin = el.querySelector("#toAdmin");
+  if (toAdmin) toAdmin.onclick = goAdmin;
   el.querySelector("#logout").onclick = logout;
 }
 
@@ -666,6 +755,210 @@ function renderDashboard() {
   </section>`;
 
   el.querySelector("#back").onclick = () => go("index");
+}
+
+/* ---------------------------------- Admin ----------------------------------- */
+// Nur erreichbar, wenn /api/me isAdmin meldet (siehe meIsAdmin) - die
+// eigentliche Zugriffsprüfung sitzt im Server, nicht hier. Diese Ansicht
+// zeigt bewusst mehr als die eigene: Antworttext, gewählte Option,
+// Zuordnungsergebnis - der Sinn ist ja gerade, Fehler nachvollziehen zu
+// können, nicht nur eine Prozentzahl zu sehen.
+
+let adminOverview = null;
+let adminStudentDetail = null;
+
+async function goAdmin() {
+  Narrator.stop(); stopMicCapture();
+  view = "admin";
+  adminOverview = null;
+  window.scrollTo(0, 0);
+  render();
+  try { adminOverview = await api("/api/admin/overview"); }
+  catch (e) { adminOverview = { error: e.message }; }
+  render();
+}
+
+async function goAdminStudent(id) {
+  view = "adminStudent";
+  adminStudentDetail = null;
+  window.scrollTo(0, 0);
+  render();
+  try { adminStudentDetail = await api(`/api/admin/user?id=${id}`); }
+  catch (e) { adminStudentDetail = { error: e.message }; }
+  render();
+}
+
+function renderAdminOverview() {
+  if (!adminOverview) {
+    el.innerHTML = `<section class="rise"><p style="color:var(--ink-soft)">Lädt …</p></section>`;
+    return;
+  }
+  if (adminOverview.error) {
+    el.innerHTML = `<section class="rise">
+      <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
+      <p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(adminOverview.error)}</p>
+    </section>`;
+    el.querySelector("#back").onclick = () => go("index");
+    return;
+  }
+  const users = adminOverview.users || [];
+  el.innerHTML = `
+  <section class="rise">
+    <button class="link" id="back" style="margin-bottom:18px">← Übersicht</button>
+    <div class="eyebrow">Admin</div>
+    <h1 style="font-size:28px;margin:8px 0 22px">Lernstand aller Nutzer</h1>
+    ${!users.length ? `<p style="color:var(--ink-soft);font-size:14px">Noch keine Konten außer diesem.</p>` : `
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--rule);color:var(--ink-soft)">
+        <th style="padding:8px 10px 8px 0">Nutzer</th>
+        <th style="padding:8px 10px">Wissenstexte</th>
+        <th style="padding:8px 10px">Aufgaben</th>
+        <th style="padding:8px 10px">Ø Quote</th>
+        <th style="padding:8px 10px">Note</th>
+        <th style="padding:8px 10px">Wdh.-Karten</th>
+        <th style="padding:8px 10px">Letzte Aktivität</th>
+      </tr></thead>
+      <tbody>
+        ${users.map(u => `<tr class="admin-row" data-id="${u.id}" style="cursor:pointer;border-bottom:1px solid var(--rule)">
+          <td style="padding:9px 10px 9px 0;font-weight:500">${esc(u.username)}</td>
+          <td style="padding:9px 10px">${u.lessonsHeard}</td>
+          <td style="padding:9px 10px">${u.tasksAttempted}</td>
+          <td style="padding:9px 10px" class="mono">${u.avgQuote === null ? "—" : Math.round(u.avgQuote * 100) + " %"}</td>
+          <td style="padding:9px 10px" class="mono">${u.avgQuote === null ? "—" : gradeFor(u.avgQuote)}</td>
+          <td style="padding:9px 10px">${u.openReviewCards}</td>
+          <td style="padding:9px 10px;color:var(--ink-soft)">${u.lastActivity
+            ? esc(new Date(u.lastActivity).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))
+            : "—"}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+    </div>`}
+  </section>`;
+  el.querySelector("#back").onclick = () => go("index");
+  el.querySelectorAll(".admin-row").forEach(tr => tr.onclick = () => goAdminStudent(+tr.dataset.id));
+}
+
+function adminTaskKind(taskId) {
+  const p = taskId.split("-")[0];
+  return p === "f" ? "freitext" : p === "q" ? "mc" : p === "m" ? "matching" : "andere";
+}
+
+function adminHistoryItemHtml(h) {
+  const when = esc(new Date(h.at).toLocaleString("de-DE",
+    { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
+  const pct = Math.round(h.quote * 100);
+  const pctColor = h.quote >= 0.8 ? "var(--green)" : h.quote >= 0.5 ? "var(--ochre)" : "var(--ox)";
+  const kind = adminTaskKind(h.taskId);
+
+  if (kind === "mc" && DATA.mc[h.taskId]) {
+    const task = DATA.mc[h.taskId];
+    const sel = h.detail ? h.detail.selected : null;
+    const correctIdx = h.detail ? h.detail.correctIndex : null;
+    return `<div class="panel" style="margin-bottom:14px">
+      <div class="eyebrow" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span>Multiple-Choice · ${esc(h.taskId)} · ${when}</span>
+        <span class="mono" style="color:${pctColor}">${pct} %</span>
+      </div>
+      <p style="font-family:var(--serif);font-size:16px;margin:8px 0 10px">${esc(task.question)}</p>
+      ${task.options.map((opt, i) => {
+        let style = "";
+        if (i === correctIdx) style = "color:var(--green);font-weight:600";
+        else if (i === sel) style = "color:var(--ox);text-decoration:line-through";
+        return `<div style="font-size:13.5px;padding:2px 0;${style}">
+          ${i === correctIdx ? "✓" : i === sel ? "✗" : "·"} ${esc(opt)}</div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  if (kind === "matching" && DATA.matching[h.taskId]) {
+    const task = DATA.matching[h.taskId];
+    const results = (h.detail && h.detail.results) || {};
+    const answer = (h.detail && h.detail.answer) || {};
+    const rightById = Object.fromEntries(task.right.map(r => [r.id, r.text]));
+    return `<div class="panel" style="margin-bottom:14px">
+      <div class="eyebrow" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span>Zuordnung · ${esc(h.taskId)} · ${when}</span>
+        <span class="mono" style="color:${pctColor}">${pct} %</span>
+      </div>
+      <p style="font-family:var(--serif);font-size:16px;margin:8px 0 10px">${esc(task.prompt)}</p>
+      ${task.left.map(l => {
+        const chosenId = answer[l.id];
+        const ok = results[l.id];
+        return `<div style="font-size:13.5px;padding:3px 0;color:${ok ? "var(--ink)" : "var(--ox)"}">
+          ${ok ? "✓" : "✗"} ${esc(l.text)} → ${chosenId ? esc(rightById[chosenId] || "?") : "(keine Antwort)"}
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  // Freitext (auch der Fallback, falls die Aufgabe inzwischen aus dem Content entfernt wurde)
+  const task = DATA.tasks[h.taskId];
+  const rows = (h.detail && h.detail.rows) || [];
+  const answer = (h.detail && h.detail.answer) || "";
+  const fehlkonzepte = (h.detail && h.detail.fehlkonzepte) || [];
+  const S = { erfuellt: ["erfüllt", "var(--green)"], teilweise: ["teilweise", "var(--ochre)"], fehlt: ["fehlt", "var(--gray)"] };
+  return `<div class="panel" style="margin-bottom:14px">
+    <div class="eyebrow" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+      <span>Freitext · ${esc(h.taskId)} · ${when}</span>
+      <span class="mono" style="color:${pctColor}">${pct} % (${h.points}/${h.maxPoints})</span>
+    </div>
+    <p style="font-family:var(--serif);font-size:16px;margin:8px 0 10px">${task ? esc(task.question) : "(Aufgabe nicht mehr im Content)"}</p>
+    ${answer ? `<p class="beleg" style="border-left:2px solid var(--rule)">„${esc(answer)}“</p>` : ""}
+    ${rows.map(r => {
+      const [label, color] = S[r.status] || S.fehlt;
+      return `<div style="font-size:13px;padding:3px 0">
+        <span class="mono" style="color:${color}">${label}</span> ${esc(r.text)}
+        ${r.beleg ? `<span style="color:var(--ink-soft)"> — „${esc(r.beleg)}“</span>` : ""}
+      </div>`;
+    }).join("")}
+    ${fehlkonzepte.map(fk => `
+      <div style="background:var(--ox-bg);border-left:3px solid var(--ox);padding:10px 12px;margin-top:8px">
+        <p style="margin:0;font-size:13px;font-weight:500">${esc(fk.text)}</p>
+        <p style="margin:4px 0 0;font-size:12.5px;color:var(--ink-soft)">${esc(fk.correction)}</p>
+      </div>`).join("")}
+  </div>`;
+}
+
+function renderAdminStudent() {
+  if (!adminStudentDetail) {
+    el.innerHTML = `<section class="rise"><p style="color:var(--ink-soft)">Lädt …</p></section>`;
+    return;
+  }
+  if (adminStudentDetail.error) {
+    el.innerHTML = `<section class="rise">
+      <button class="link" id="back" style="margin-bottom:18px">← Admin</button>
+      <p class="note" style="background:var(--ox-bg);color:var(--ox);border-left:3px solid var(--ox)">${esc(adminStudentDetail.error)}</p>
+    </section>`;
+    el.querySelector("#back").onclick = goAdmin;
+    return;
+  }
+  const d = adminStudentDetail;
+  el.innerHTML = `
+  <section class="rise">
+    <button class="link" id="back" style="margin-bottom:18px">← Admin</button>
+    <div class="eyebrow">Admin · ${esc(d.username)}</div>
+    <h1 style="font-size:28px;margin:8px 0 22px">Lernstand von ${esc(d.username)}</h1>
+
+    <h2 style="font-size:16px;margin-bottom:10px">Gehörte Wissenstexte (${d.lessons.length})</h2>
+    ${d.lessons.length ? d.lessons.map(l => `<div style="padding:6px 0;border-bottom:1px solid var(--rule);
+        font-size:13.5px;display:flex;justify-content:space-between;gap:10px">
+      <span>${esc((DATA.lessons[l.lessonId] && DATA.lessons[l.lessonId].title) || l.lessonId)}</span>
+      <span style="color:var(--ink-soft);flex:0 0 auto">${esc(new Date(l.at).toLocaleDateString("de-DE"))}</span>
+    </div>`).join("") : `<p style="color:var(--ink-soft);font-size:13.5px">Noch keinen Wissenstext gehört.</p>`}
+
+    ${d.review.length ? `
+    <h2 style="font-size:16px;margin:28px 0 10px">Offene Wiederholungskarten</h2>
+    ${d.review.map(r => `<div style="background:var(--ox-bg);border-left:3px solid var(--ox);padding:12px 14px;margin-bottom:8px">
+      <p style="margin:0;font-size:13.5px;font-weight:500">${esc(r.text)}</p>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--ink-soft)">${esc(r.correction)}</p>
+    </div>`).join("")}` : ""}
+
+    <h2 style="font-size:16px;margin:28px 0 10px">Verlauf (${d.history.length})</h2>
+    ${d.history.length ? d.history.map(adminHistoryItemHtml).join("")
+      : `<p style="color:var(--ink-soft);font-size:13.5px">Noch keine Aufgabe bearbeitet.</p>`}
+  </section>`;
+  el.querySelector("#back").onclick = goAdmin;
 }
 
 /* ------------------------------- Wissensteil ------------------------------- */
@@ -1210,16 +1503,20 @@ function render() {
   else if (view === "quiz") renderQuiz();
   else if (view === "dashboard") renderDashboard();
   else if (view === "summary") renderSummary();
+  else if (view === "admin") renderAdminOverview();
+  else if (view === "adminStudent") renderAdminStudent();
 }
 
 async function boot() {
   try {
     const me = await api("/api/me");
     currentUser = me.username;
+    meIsAdmin = !!me.isAdmin;
     await loadProgress();
     view = "index";
   } catch (e) {
     currentUser = null;
+    meIsAdmin = false;
     view = "auth";
   }
   render();

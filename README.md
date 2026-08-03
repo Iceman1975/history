@@ -151,6 +151,35 @@ Orientierung, keine echte Schulnote). Punktestand und Note stehen sowohl
 auf der Startseite als auch im Lernstand-Dashboard, jeweils zusammen mit
 den passenden Mitschrift-Seiten des Kapitels.
 
+### Admin-Konto
+
+Ein Konto mit dem Benutzernamen exakt `admin` bekommt einen zusätzlichen
+Knopf **Admin** auf der Startseite. Dahinter liegt eine Übersicht aller
+angelegten Konten (gehörte Wissenstexte, bearbeitete Aufgaben, Ø Quote,
+Note, offene Wiederholungskarten, letzte Aktivität) und, pro Klick auf
+einen Namen, der volle Verlauf: bei Freitextaufgaben der eingereichte
+Antworttext samt Aspekt-für-Aspekt-Bewertung, bei Multiple-Choice die
+gewählte gegen die richtige Option, bei Zuordnung welche Paare falsch
+zugeordnet wurden. Das beantwortet nicht nur "wie gut", sondern "woran
+genau" es noch hakt.
+
+Es gibt bewusst keine eigene Rollenverwaltung — ein einzelner
+Klassen-/Familienserver braucht keine, der Benutzername selbst ist die
+Berechtigung. Die Prüfung sitzt serverseitig (`_require_admin` in
+`lernhilfe.py`), nicht nur im Frontend versteckt.
+
+### Frage des Tages
+
+Auf der Startseite erscheint eine Karte mit einer täglich wechselnden
+Verständnisfrage — ausschließlich aus Freitextaufgaben (AFB II/III, per KI
+bewertet) zu bereits gehörten Wissenstexten, nie aus Multiple-Choice oder
+Zuordnung. Die Auswahl ist deterministisch aus Benutzername und
+Kalendertag abgeleitet: an einem Tag für dieselbe Person stabil, am
+nächsten Tag und für andere Personen unterschiedlich. Ohne mindestens
+einen gehörten Wissenstext bleibt die Karte leer — es gibt ja noch nichts
+zu wiederholen. Die Beantwortung läuft über denselben `/api/evaluate`-Weg
+wie jede andere Freitextaufgabe; es gibt dafür keine separate Logik.
+
 ## Docker
 
 ```bash
