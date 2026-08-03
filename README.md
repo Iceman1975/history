@@ -180,6 +180,27 @@ einen gehörten Wissenstext bleibt die Karte leer — es gibt ja noch nichts
 zu wiederholen. Die Beantwortung läuft über denselben `/api/evaluate`-Weg
 wie jede andere Freitextaufgabe; es gibt dafür keine separate Logik.
 
+### Lernplan
+
+Über den Knopf **Lernplan** auf der Startseite öffnet sich ein fester
+Zeitplan für die Nachprüfung Geschichte, Bayern, 8. Klasse Gymnasium: vom
+3. August bis zum 9. September, Woche für Woche ein bis zwei Kapitel,
+dazwischen zwei Zwischentests (30 Minuten) und am Ende der Übungstest zur
+Nachprüfung selbst (60 Minuten). Der Zeitplan steht als `LERNPLAN`-Konstante
+in `web/index.html` — Daten und Kapitelzuordnung dort anpassen, falls sich
+der tatsächliche Prüfungstermin ändert.
+
+Ein Test zieht per Zufall eine Mischung aus Freitext-, Multiple-Choice- und
+Zuordnungsaufgaben aus den angegebenen Kapiteln (unabhängig davon, ob die
+zugehörigen Wissenstexte schon gehört wurden — ein Übungstest soll ja
+gerade prüfen, was noch fehlt) und läuft mit sichtbarem Countdown. Läuft
+die Zeit ab, endet der Test automatisch und zeigt das Fazit mit dem, was
+bis dahin bearbeitet war. Jede einzelne Antwort läuft über dieselben
+`/api/evaluate`- und `/api/quiz/check`-Endpunkte wie sonst auch und zählt
+genauso zu Punkten, Note und der Admin-Ansicht — nur das grüne Häkchen
+"erledigt" in der Planübersicht selbst ist rein lokal (`localStorage`) und
+nicht Teil des serverseitig gespeicherten Lernstands.
+
 ## Docker
 
 ```bash
@@ -363,9 +384,16 @@ demotiviert aufhört.
   Einsatz im offenen Internet (statt im Heim- oder Klassennetz) fehlt
   außerdem HTTPS — der Entwicklungsserver liefert nur HTTP, das
   Sitzungscookie reist also unverschlüsselt.
-- Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
-  Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
-  den Prüfungstermin, wo sie wertlos sind.
+- Der Lernplan ist ein fest verdrahteter Kalender, kein echter
+  Terminplaner: Verschiebt sich der tatsächliche Prüfungstermin, muss die
+  `LERNPLAN`-Konstante von Hand angepasst werden. Auch kein klassisches
+  Spaced Repetition - die Wiederholungskarten aus Fehlkonzepten laufen
+  unabhängig vom Kalender weiter, statt gezielt vor die Prüfung gelegt zu
+  werden.
+- Der "erledigt"-Haken bei den Lernplan-Tests liegt nur im `localStorage`
+  des Browsers, nicht in der Datenbank - auf einem anderen Gerät oder nach
+  gelöschten Browserdaten fehlt er wieder, obwohl die einzelnen
+  Testantworten selbst serverseitig erhalten bleiben.
 - Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen
   in den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
   Zuordnung (`matching_tasks`) und Multiple-Choice sind es inzwischen.
