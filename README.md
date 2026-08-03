@@ -180,6 +180,16 @@ einen gehörten Wissenstext bleibt die Karte leer — es gibt ja noch nichts
 zu wiederholen. Die Beantwortung läuft über denselben `/api/evaluate`-Weg
 wie jede andere Freitextaufgabe; es gibt dafür keine separate Logik.
 
+### Wusstest du schon?
+
+Direkt darunter zeigt eine zweite Karte einen kurzen, sachlich geprüften
+Fakt - einen je Kapitel-Thema, in `FUN_FACTS` in `web/index.html` hinterlegt
+(aktuell 34 Fakten über alle sieben Kapitel verteilt). Anders als die Frage
+des Tages ist das kein personalisierter Lerninhalt, sondern für alle
+Nutzer am selben Kalendertag derselbe Fakt - die Auswahl wechselt einmal
+täglich der Reihe nach durch die Liste, ohne Wiederholung, bis sie von
+vorn beginnt. Neue Fakten einfach am Ende von `FUN_FACTS` ergänzen.
+
 ### Lernplan
 
 Über den Knopf **Lernplan** auf der Startseite öffnet sich ein fester
@@ -200,6 +210,17 @@ bis dahin bearbeitet war. Jede einzelne Antwort läuft über dieselben
 genauso zu Punkten, Note und der Admin-Ansicht — nur das grüne Häkchen
 "erledigt" in der Planübersicht selbst ist rein lokal (`localStorage`) und
 nicht Teil des serverseitig gespeicherten Lernstands.
+
+### Startseite als Dashboard
+
+Die Startseite begrüßt namentlich und zeigt direkt zwei Karten: wo man
+gerade im Lernplan steht (aktuelle Woche oder anstehender Test, plus
+Countdown bis zur Nachprüfung) und den Lernfortschritt insgesamt (gehörte
+Wissenstexte, Punkte, Gesamtnote) — beide verlinken auf die volle Ansicht.
+Jedes Kapitel hat außerdem ein eigenes farbiges Icon (`CHAPTER_STYLE` in
+`web/index.html`) statt der schlichten Kapitelnummer, zur schnelleren
+Orientierung und damit die Seite für die Zielgruppe (8. Klasse) weniger
+nach Verwaltungssoftware aussieht.
 
 ## Docker
 
