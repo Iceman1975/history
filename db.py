@@ -12,6 +12,7 @@ in nennenswerter Zahl) fällt das nicht ins Gewicht.
 """
 import contextlib
 import hashlib
+import json
 import secrets
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS task_results (
     points REAL NOT NULL,
     max_points REAL NOT NULL,
     quote REAL NOT NULL,
+    detail TEXT,
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_task_results_user ON task_results(user_id, task_id);
@@ -75,6 +77,16 @@ class DB:
         self.path = str(path)
         with self._connect() as conn:
             conn.executescript(SCHEMA)
+            self._migrate(conn)
+
+    def _migrate(self, conn):
+        """Spalten nachrüsten, die neuer sind als eine schon bestehende
+        Datenbankdatei. "CREATE TABLE IF NOT EXISTS" allein hilft hier nicht -
+        es tut nichts, wenn die Tabelle längst existiert, auch wenn ihr eine
+        Spalte aus einer neueren SCHEMA-Version fehlt."""
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(task_results)")}
+        if "detail" not in cols:
+            conn.execute("ALTER TABLE task_results ADD COLUMN detail TEXT")
 
     @contextlib.contextmanager
     def _connect(self):
@@ -149,12 +161,18 @@ class DB:
 
     # --- Fortschritt --------------------------------------------------------
 
-    def record_task_result(self, user_id, task_id, points, max_points, quote):
+    def record_task_result(self, user_id, task_id, points, max_points, quote, detail=None):
+        # "detail" haelt fest, WAS genau falsch war (Freitext-Antworttext samt
+        # Aspekt-Status, gewaehlte MC-Option, Zuordnungsergebnis) - fuer die
+        # eigene Anzeige reicht die Quote, fuer die Admin-Ansicht (welchen
+        # Fehler hat wer gemacht) nicht.
         with self._connect() as conn:
             conn.execute(
-                "INSERT INTO task_results (user_id, task_id, points, max_points, quote, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (user_id, task_id, points, max_points, quote, now_iso()),
+                "INSERT INTO task_results (user_id, task_id, points, max_points, quote, detail, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (user_id, task_id, points, max_points, quote,
+                 json.dumps(detail, ensure_ascii=False) if detail is not None else None,
+                 now_iso()),
             )
 
     def add_review_cards(self, user_id, cards):
@@ -221,3 +239,75 @@ class DB:
                 )
             ]
         return {"tasks": tasks, "lessons": lessons, "review": review, "history": history}
+
+    # --- Admin ----------------------------------------------------------
+    # Nur für den Account mit Benutzername "admin" gedacht - die Zugriffs-
+    # prüfung dafür sitzt im Server (lernhilfe.py), nicht hier. Diese Klasse
+    # liefert nur Daten, ohne selbst über Berechtigungen zu entscheiden.
+
+    def list_users_overview(self):
+        with self._connect() as conn:
+            users = conn.execute(
+                "SELECT id, username, created_at FROM users ORDER BY username"
+            ).fetchall()
+            out = []
+            for u in users:
+                bests = [row["best"] for row in conn.execute(
+                    "SELECT MAX(quote) AS best FROM task_results WHERE user_id = ? "
+                    "GROUP BY task_id", (u["id"],)
+                )]
+                last = conn.execute(
+                    "SELECT MAX(created_at) AS last FROM task_results WHERE user_id = ?",
+                    (u["id"],)
+                ).fetchone()["last"]
+                heard = conn.execute(
+                    "SELECT COUNT(*) AS n FROM lessons_heard WHERE user_id = ?", (u["id"],)
+                ).fetchone()["n"]
+                review = conn.execute(
+                    "SELECT COUNT(*) AS n FROM review_cards WHERE user_id = ?", (u["id"],)
+                ).fetchone()["n"]
+                out.append({
+                    "id": u["id"], "username": u["username"], "createdAt": u["created_at"],
+                    "lessonsHeard": heard,
+                    "tasksAttempted": len(bests),
+                    "avgQuote": (sum(bests) / len(bests)) if bests else None,
+                    "openReviewCards": review,
+                    "lastActivity": last,
+                })
+        return out
+
+    def user_detail(self, user_id):
+        with self._connect() as conn:
+            user = conn.execute(
+                "SELECT id, username, created_at FROM users WHERE id = ?", (user_id,)
+            ).fetchone()
+            if not user:
+                return None
+            history = []
+            for row in conn.execute(
+                "SELECT task_id, points, max_points, quote, detail, created_at "
+                "FROM task_results WHERE user_id = ? ORDER BY created_at DESC", (user_id,)
+            ):
+                history.append({
+                    "taskId": row["task_id"], "points": row["points"],
+                    "maxPoints": row["max_points"], "quote": row["quote"],
+                    "detail": json.loads(row["detail"]) if row["detail"] else None,
+                    "at": row["created_at"],
+                })
+            lessons = [
+                {"lessonId": row["lesson_id"], "at": row["heard_at"]}
+                for row in conn.execute(
+                    "SELECT lesson_id, heard_at FROM lessons_heard WHERE user_id = ? "
+                    "ORDER BY heard_at", (user_id,)
+                )
+            ]
+            review = [
+                {"id": row["misconception_id"], "text": row["text"],
+                 "correction": row["correction"], "at": row["created_at"]}
+                for row in conn.execute(
+                    "SELECT misconception_id, text, correction, created_at FROM review_cards "
+                    "WHERE user_id = ?", (user_id,)
+                )
+            ]
+        return {"id": user["id"], "username": user["username"], "createdAt": user["created_at"],
+                "history": history, "lessons": lessons, "review": review}

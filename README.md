@@ -151,6 +151,56 @@ Orientierung, keine echte Schulnote). Punktestand und Note stehen sowohl
 auf der Startseite als auch im Lernstand-Dashboard, jeweils zusammen mit
 den passenden Mitschrift-Seiten des Kapitels.
 
+### Admin-Konto
+
+Ein Konto mit dem Benutzernamen exakt `admin` bekommt einen zusätzlichen
+Knopf **Admin** auf der Startseite. Dahinter liegt eine Übersicht aller
+angelegten Konten (gehörte Wissenstexte, bearbeitete Aufgaben, Ø Quote,
+Note, offene Wiederholungskarten, letzte Aktivität) und, pro Klick auf
+einen Namen, der volle Verlauf: bei Freitextaufgaben der eingereichte
+Antworttext samt Aspekt-für-Aspekt-Bewertung, bei Multiple-Choice die
+gewählte gegen die richtige Option, bei Zuordnung welche Paare falsch
+zugeordnet wurden. Das beantwortet nicht nur "wie gut", sondern "woran
+genau" es noch hakt.
+
+Es gibt bewusst keine eigene Rollenverwaltung — ein einzelner
+Klassen-/Familienserver braucht keine, der Benutzername selbst ist die
+Berechtigung. Die Prüfung sitzt serverseitig (`_require_admin` in
+`lernhilfe.py`), nicht nur im Frontend versteckt.
+
+### Frage des Tages
+
+Auf der Startseite erscheint eine Karte mit einer täglich wechselnden
+Verständnisfrage — ausschließlich aus Freitextaufgaben (AFB II/III, per KI
+bewertet) zu bereits gehörten Wissenstexten, nie aus Multiple-Choice oder
+Zuordnung. Die Auswahl ist deterministisch aus Benutzername und
+Kalendertag abgeleitet: an einem Tag für dieselbe Person stabil, am
+nächsten Tag und für andere Personen unterschiedlich. Ohne mindestens
+einen gehörten Wissenstext bleibt die Karte leer — es gibt ja noch nichts
+zu wiederholen. Die Beantwortung läuft über denselben `/api/evaluate`-Weg
+wie jede andere Freitextaufgabe; es gibt dafür keine separate Logik.
+
+### Lernplan
+
+Über den Knopf **Lernplan** auf der Startseite öffnet sich ein fester
+Zeitplan für die Nachprüfung Geschichte, Bayern, 8. Klasse Gymnasium: vom
+3. August bis zum 9. September, Woche für Woche ein bis zwei Kapitel,
+dazwischen zwei Zwischentests (30 Minuten) und am Ende der Übungstest zur
+Nachprüfung selbst (60 Minuten). Der Zeitplan steht als `LERNPLAN`-Konstante
+in `web/index.html` — Daten und Kapitelzuordnung dort anpassen, falls sich
+der tatsächliche Prüfungstermin ändert.
+
+Ein Test zieht per Zufall eine Mischung aus Freitext-, Multiple-Choice- und
+Zuordnungsaufgaben aus den angegebenen Kapiteln (unabhängig davon, ob die
+zugehörigen Wissenstexte schon gehört wurden — ein Übungstest soll ja
+gerade prüfen, was noch fehlt) und läuft mit sichtbarem Countdown. Läuft
+die Zeit ab, endet der Test automatisch und zeigt das Fazit mit dem, was
+bis dahin bearbeitet war. Jede einzelne Antwort läuft über dieselben
+`/api/evaluate`- und `/api/quiz/check`-Endpunkte wie sonst auch und zählt
+genauso zu Punkten, Note und der Admin-Ansicht — nur das grüne Häkchen
+"erledigt" in der Planübersicht selbst ist rein lokal (`localStorage`) und
+nicht Teil des serverseitig gespeicherten Lernstands.
+
 ## Docker
 
 ```bash
@@ -334,9 +384,16 @@ demotiviert aufhört.
   Einsatz im offenen Internet (statt im Heim- oder Klassennetz) fehlt
   außerdem HTTPS — der Entwicklungsserver liefert nur HTTP, das
   Sitzungscookie reist also unverschlüsselt.
-- Kein Terminplaner. Für eine Nachprüfung wäre eine deadline-gestauchte
-  Wiederholung sinnvoll: klassisches Spaced Repetition plant Karten hinter
-  den Prüfungstermin, wo sie wertlos sind.
+- Der Lernplan ist ein fest verdrahteter Kalender, kein echter
+  Terminplaner: Verschiebt sich der tatsächliche Prüfungstermin, muss die
+  `LERNPLAN`-Konstante von Hand angepasst werden. Auch kein klassisches
+  Spaced Repetition - die Wiederholungskarten aus Fehlkonzepten laufen
+  unabhängig vom Kalender weiter, statt gezielt vor die Prüfung gelegt zu
+  werden.
+- Der "erledigt"-Haken bei den Lernplan-Tests liegt nur im `localStorage`
+  des Browsers, nicht in der Datenbank - auf einem anderen Gerät oder nach
+  gelöschten Browserdaten fehlt er wieder, obwohl die einzelnen
+  Testantworten selbst serverseitig erhalten bleiben.
 - Karteikarten (`cards`) und Reihenfolge-Aufgaben (`sequence_tasks`) liegen
   in den YAML-Dateien, werden im Frontend aber noch nicht ausgespielt.
   Zuordnung (`matching_tasks`) und Multiple-Choice sind es inzwischen.

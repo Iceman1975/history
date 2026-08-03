@@ -24,6 +24,7 @@ erst mit der Bewertungsantwort zurück.
 
 import argparse, hashlib, html, http.cookies, http.server, json, os, random, re, socketserver, sys, time
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import requests
 import yaml
@@ -882,17 +883,47 @@ def cmd_serve(args):
 
         # -- Routen -------------------------------------------------------
 
+        def _require_admin(self):
+            # Absichtlich keine eigene Rollentabelle: ein einzelner
+            # Klassen-/Familienserver braucht keine Rechteverwaltung, ein
+            # fest vereinbarter Benutzername "admin" reicht.
+            uid = self._current_user()
+            if not uid:
+                self._json(401, {"error": "nicht angemeldet"})
+                return None
+            if store.username_for(uid) != "admin":
+                self._json(403, {"error": "nur für den Account 'admin'"})
+                return None
+            return uid
+
         def do_GET(self):
-            if self.path == "/api/me":
+            path, query = urlsplit(self.path).path, parse_qs(urlsplit(self.path).query)
+            if path == "/api/me":
                 uid = self._current_user()
                 if not uid:
                     return self._json(401, {"error": "nicht angemeldet"})
-                return self._json(200, {"username": store.username_for(uid)})
-            if self.path == "/api/progress":
+                username = store.username_for(uid)
+                return self._json(200, {"username": username, "isAdmin": username == "admin"})
+            if path == "/api/progress":
                 uid = self._current_user()
                 if not uid:
                     return self._json(401, {"error": "nicht angemeldet"})
                 return self._json(200, store.progress_for(uid))
+            if path == "/api/admin/overview":
+                if self._require_admin() is None:
+                    return
+                return self._json(200, {"users": store.list_users_overview()})
+            if path == "/api/admin/user":
+                if self._require_admin() is None:
+                    return
+                try:
+                    uid = int((query.get("id") or [""])[0])
+                except ValueError:
+                    return self._json(400, {"error": "ungültige id"})
+                detail = store.user_detail(uid)
+                if not detail:
+                    return self._json(404, {"error": "Nutzer nicht gefunden"})
+                return self._json(200, detail)
             return super().do_GET()
 
         def do_POST(self):
@@ -927,7 +958,7 @@ def cmd_serve(args):
             except ValueError as e:
                 return self._json(400, {"error": str(e)})
             token = store.create_session(uid)
-            self._json(200, {"username": username}, set_cookie=token)
+            self._json(200, {"username": username, "isAdmin": username == "admin"}, set_cookie=token)
 
         def _login(self):
             body = self._body()
@@ -936,7 +967,8 @@ def cmd_serve(args):
             if not uid:
                 return self._json(400, {"error": "Benutzername oder Passwort falsch."})
             token = store.create_session(uid)
-            self._json(200, {"username": store.username_for(uid)}, set_cookie=token)
+            username = store.username_for(uid)
+            self._json(200, {"username": username, "isAdmin": username == "admin"}, set_cookie=token)
 
         def _logout(self):
             token = self._cookie_token()
@@ -968,7 +1000,8 @@ def cmd_serve(args):
                 chosen = body.get("answer")
                 correct = isinstance(chosen, int) and chosen == q["correct"]
                 quote = 1.0 if correct else 0.0
-                store.record_task_result(uid, qid, quote, 1, quote)
+                store.record_task_result(uid, qid, quote, 1, quote,
+                                          detail={"selected": chosen, "correctIndex": q["correct"]})
                 return self._json(200, {"kind": "mc", "correct": correct,
                                         "correctIndex": q["correct"],
                                         "explanation": q.get("explanation", "")})
@@ -980,7 +1013,9 @@ def cmd_serve(args):
             results = {lid: (answer.get(lid) == rid) for lid, rid in correct_map.items()}
             hits = sum(results.values())
             quote = (hits / n) if n else 0.0
-            store.record_task_result(uid, qid, hits, n, quote)
+            store.record_task_result(uid, qid, hits, n, quote,
+                                      detail={"answer": answer, "results": results,
+                                              "correctMap": correct_map})
             self._json(200, {"kind": "matching", "results": results,
                              "correctCount": hits, "total": n})
 
@@ -988,10 +1023,20 @@ def cmd_serve(args):
             uid = self._current_user()
             if not uid:
                 return self._json(401, {"error": "nicht angemeldet"})
+            # Erst hier prüfen, nicht erst in claude() per need(): need() bricht
+            # per sys.exit() ab. Das beendet zwar nicht den ganzen Prozess (der
+            # Request läuft in einem eigenen Thread), aber der Thread stirbt
+            # ohne jemals zu antworten - der Browser sieht nur einen
+            # hängenden bzw. leeren Request statt einer Fehlermeldung.
+            if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+                return self._json(503, {"error":
+                    "Bewertung ist auf diesem Server nicht eingerichtet (ANTHROPIC_API_KEY fehlt)."})
             body = self._body()
             out = evaluate(tasks, body["taskId"], body["answer"],
                            bool(body.get("fromSpeech")))
-            store.record_task_result(uid, body["taskId"], out["points"], out["max"], out["quote"])
+            store.record_task_result(uid, body["taskId"], out["points"], out["max"], out["quote"],
+                                      detail={"answer": body["answer"], "rows": out["rows"],
+                                              "fehlkonzepte": out.get("fehlkonzepte", [])})
             if out.get("fehlkonzepte"):
                 store.add_review_cards(uid, out["fehlkonzepte"])
             self._json(200, out)
