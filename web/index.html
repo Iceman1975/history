@@ -13,6 +13,8 @@
   --rule:#D9D7CE; --blue:#2D4A7C; --blue-bg:#E3E9F2;
   --green:#3F6B4A; --green-bg:#E4EDE5; --ochre:#A8741F; --ochre-bg:#F4EBD8;
   --gray:#9A988F; --gray-bg:#EDECE6; --ox:#9E3A2C; --ox-bg:#F5E4E0;
+  --rust:#B54B24; --rust-bg:#F7DFCE; --plum:#6B4C8A; --plum-bg:#EAE3F2;
+  --slate:#3D5A6C; --slate-bg:#E2EAEE;
   --serif:"Fraunces",Georgia,serif; --sans:"Archivo",system-ui,sans-serif;
   --mono:"Courier Prime",monospace;
 }
@@ -38,8 +40,8 @@ button:focus-visible,textarea:focus{outline:2px solid var(--blue);outline-offset
 /* Übersicht */
 .chapter{padding:18px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px}
 .chapter:hover{background:var(--card)}
-.chapter .nr{font-family:var(--mono);font-size:26px;color:var(--gray);width:28px;flex:0 0 28px;line-height:1}
-.chapter.longi .nr{color:var(--ochre)}
+.chapter-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:flex;
+              align-items:center;justify-content:center;font-size:26px;line-height:1}
 .tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px}
 .bar{height:3px;background:var(--gray-bg);margin-top:9px;max-width:220px}
 .bar i{display:block;height:100%;background:var(--green)}
@@ -664,6 +666,22 @@ function renderPlan() {
   el.querySelectorAll("[data-start-test]").forEach(b => b.onclick = () => startTest(b.dataset.startTest));
 }
 
+// Ein Icon und eine Farbe je Kapitel - rein zur Orientierung auf der
+// Startseite, ohne inhaltliche Aussage. Fällt ein Kapitel-Icon aus (z. B.
+// künftig neue Kapitel), springt chapterStyle() auf einen neutralen Grauton.
+const CHAPTER_STYLE = {
+  "kap-00": { icon: "💡", fg: "var(--ochre)", bg: "var(--ochre-bg)" },
+  "kap-01": { icon: "🗽", fg: "var(--ox)", bg: "var(--ox-bg)" },
+  "kap-02": { icon: "⚖️", fg: "var(--blue)", bg: "var(--blue-bg)" },
+  "laengsschnitt-bayern": { icon: "🦁", fg: "var(--green)", bg: "var(--green-bg)" },
+  "kap-04": { icon: "🏭", fg: "var(--rust)", bg: "var(--rust-bg)" },
+  "kap-05": { icon: "👑", fg: "var(--plum)", bg: "var(--plum-bg)" },
+  "kap-06": { icon: "🌍", fg: "var(--slate)", bg: "var(--slate-bg)" },
+};
+function chapterStyle(chId) {
+  return CHAPTER_STYLE[chId] || { icon: "📖", fg: "var(--gray)", bg: "var(--gray-bg)" };
+}
+
 function chapterProgress(ch) {
   const done = (ch.lessons || []).filter(l => Progress.lessons[l] && Progress.lessons[l].heard).length;
   const tasksDone = Object.keys(Progress.tasks).filter(t => t.split("-")[1] === ch.code).length;
@@ -767,6 +785,57 @@ async function logout() {
 
 /* ------------------------------- Übersicht -------------------------------- */
 
+function currentPlanEntry(todayStr) {
+  return LERNPLAN.find(e => e.type === "test" ? e.date === todayStr : (e.from <= todayStr && todayStr <= e.to));
+}
+
+function daysUntil(dateStr) {
+  const target = new Date(dateStr + "T00:00:00");
+  const today = new Date(todayKey() + "T00:00:00");
+  return Math.round((target - today) / 86400000);
+}
+
+function renderPlanCard() {
+  const today = todayKey();
+  const finalDate = LERNPLAN[LERNPLAN.length - 1].date;
+  const daysLeft = daysUntil(finalDate);
+  const current = currentPlanEntry(today);
+  const currentLabel = !current ? "Der Lernplan-Zeitraum ist vorbei."
+    : current.type === "test" ? `📝 Heute: ${current.title}`
+    : `📚 Diese Woche: ${current.title}`;
+  const countdown = daysLeft > 1 ? `Noch ${daysLeft} Tage bis zur Nachprüfung.`
+    : daysLeft === 1 ? "Morgen ist die Nachprüfung!"
+    : daysLeft === 0 ? "Heute ist die Nachprüfung - viel Erfolg!"
+    : "";
+  return `<div class="panel" style="border-left-color:var(--blue)">
+    <div class="eyebrow" style="margin-bottom:6px">🗓️ Wo du im Zeitplan stehst</div>
+    <p style="font-family:var(--serif);font-size:16.5px;margin:0 0 8px">${esc(currentLabel)}</p>
+    ${countdown ? `<p style="margin:0 0 12px;font-size:13px;color:var(--ink-soft)">${esc(countdown)}</p>` : ""}
+    <button class="ghost" id="toPlanCard" style="font-size:13px">Zum Lernplan →</button>
+  </div>`;
+}
+
+function renderProgressCard() {
+  const chapterScores = DATA.chapters.map(ch => chapterPoints(ch));
+  const totalEarned = chapterScores.reduce((s, c) => s + c.earned, 0);
+  const totalMax = chapterScores.reduce((s, c) => s + c.max, 0);
+  const anyAttempt = chapterScores.some(c => c.attempted);
+  const totalLessons = Object.keys(DATA.lessons).length;
+  const heardCount = Object.values(Progress.lessons).filter(l => l.heard).length;
+  return `<div class="panel" style="border-left-color:var(--green)">
+    <div class="eyebrow" style="margin-bottom:6px">📈 Dein Lernfortschritt</div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 14px">
+      <div><div style="font-family:var(--serif);font-size:22px">${heardCount}/${totalLessons}</div>
+        <div style="font-size:11px;color:var(--ink-soft)">Wissenstexte</div></div>
+      <div><div style="font-family:var(--serif);font-size:22px">${Math.round(totalEarned * 10) / 10}/${totalMax}</div>
+        <div style="font-size:11px;color:var(--ink-soft)">Punkte</div></div>
+      <div><div style="font-family:var(--serif);font-size:22px">${anyAttempt ? gradeFor(totalMax ? totalEarned / totalMax : 0) : "—"}</div>
+        <div style="font-size:11px;color:var(--ink-soft)">Note gesamt</div></div>
+    </div>
+    <button class="ghost" id="toDashboardCard" style="font-size:13px">Zum Lernstand →</button>
+  </div>`;
+}
+
 function renderDailyCard() {
   const id = dailyTaskId();
   if (!id) {
@@ -798,28 +867,31 @@ function renderIndex() {
   el.innerHTML = `
   <section class="rise">
     <div style="display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-bottom:16px">
-      <span style="font-size:13px;color:var(--ink-soft)">${esc(currentUser || "")}</span>
       <button class="link" id="toDashboard">Lernstand</button>
       <button class="link" id="toPlan">Lernplan</button>
       ${meIsAdmin ? `<button class="link" id="toAdmin">Admin</button>` : ""}
       <button class="link" id="logout">Abmelden</button>
     </div>
-    <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:6px">
+    <div style="border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:20px">
       <div class="eyebrow">Geschichte · 8. Klasse · Gymnasium Bayern</div>
-      <h1 style="font-size:32px;margin:8px 0 6px;line-height:1.1">Wo willst du anfangen?</h1>
-      <p style="margin:0;font-size:14.5px;color:var(--ink-soft)">
-        Jedes Kapitel beginnt mit einem Wissensteil zum Anhören und endet mit Fragen.
-      </p>
+      <h1 style="font-size:32px;margin:8px 0 6px;line-height:1.1">Hallo, ${esc(currentUser || "")}! 👋</h1>
+      <p style="margin:0;font-size:14.5px;color:var(--ink-soft)">Hier ist dein Überblick.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:22px">
+      ${renderPlanCard()}
+      ${renderProgressCard()}
     </div>
     ${renderDailyCard()}
+    <h2 style="font-size:17px;margin:28px 0 6px">📚 Wo willst du weitermachen?</h2>
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
       const pts = chapterPoints(ch);
       const grade = pts.attempted ? gradeFor(pts.quote) : null;
       const has = (ch.lessons || []).filter(l => DATA.lessons[l]);
+      const style = chapterStyle(ch.id);
       return `
       <div class="chapter ${ch.longitudinal ? "longi" : ""}">
-        <div class="nr">${ch.order}</div>
+        <div class="chapter-icon" style="background:${style.bg};color:${style.fg}">${style.icon}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
             <h2 style="font-size:19px">${esc(ch.title)}</h2>
@@ -857,6 +929,8 @@ function renderIndex() {
     b.onclick = () => go("lesson", b.dataset.lesson));
   el.querySelector("#toDashboard").onclick = () => go("dashboard");
   el.querySelector("#toPlan").onclick = () => go("plan");
+  el.querySelector("#toPlanCard").onclick = () => go("plan");
+  el.querySelector("#toDashboardCard").onclick = () => go("dashboard");
   const dailyGo = el.querySelector("#dailyGo");
   if (dailyGo) dailyGo.onclick = goDaily;
   const toAdmin = el.querySelector("#toAdmin");

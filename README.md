@@ -201,6 +201,17 @@ genauso zu Punkten, Note und der Admin-Ansicht — nur das grüne Häkchen
 "erledigt" in der Planübersicht selbst ist rein lokal (`localStorage`) und
 nicht Teil des serverseitig gespeicherten Lernstands.
 
+### Startseite als Dashboard
+
+Die Startseite begrüßt namentlich und zeigt direkt zwei Karten: wo man
+gerade im Lernplan steht (aktuelle Woche oder anstehender Test, plus
+Countdown bis zur Nachprüfung) und den Lernfortschritt insgesamt (gehörte
+Wissenstexte, Punkte, Gesamtnote) — beide verlinken auf die volle Ansicht.
+Jedes Kapitel hat außerdem ein eigenes farbiges Icon (`CHAPTER_STYLE` in
+`web/index.html`) statt der schlichten Kapitelnummer, zur schnelleren
+Orientierung und damit die Seite für die Zielgruppe (8. Klasse) weniger
+nach Verwaltungssoftware aussieht.
+
 ## Docker
 
 ```bash
