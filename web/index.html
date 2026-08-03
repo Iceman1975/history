@@ -862,6 +862,64 @@ function renderDailyCard() {
   </div>`;
 }
 
+// Ein kurzer, sachlich geprüfter Fakt je Kapitel - zusätzlich zu den
+// Lektionen, nicht als Ersatz. Die Auswahl wechselt einmal am Kalendertag,
+// für alle Nutzer gleich (anders als die Frage des Tages ist das kein
+// personalisierter Lerninhalt, sondern ein gemeinsamer "Aufhänger des Tages").
+const FUN_FACTS = [
+  { chapter: "kap-00", text: "Immanuel Kants berühmter Wahlspruch der Aufklärung lautete „Sapere aude“ - „Habe Mut, dich deines eigenen Verstandes zu bedienen.“" },
+  { chapter: "kap-00", text: "In den Kaffeehäusern des 18. Jahrhunderts diskutierten Bürger erstmals öffentlich über Politik - vorher blieb das fast nur dem Hof vorbehalten." },
+  { chapter: "kap-00", text: "Die „Encyclopédie“ von Diderot und d’Alembert wollte das gesamte Wissen der Zeit versammeln - und wurde in Frankreich deshalb zeitweise verboten." },
+  { chapter: "kap-00", text: "Montesquieus Idee der Gewaltenteilung in Legislative, Exekutive und Judikative prägt bis heute die meisten demokratischen Verfassungen der Welt." },
+  { chapter: "kap-00", text: "Voltaire, Montesquieu und Rousseau gelten als die großen Denker der Aufklärung - persönlich kannten sie sich aber nur teilweise." },
+  { chapter: "kap-01", text: "Beim Sturm auf die Bastille am 14. Juli 1789 wurden nur sieben Gefangene befreit - trotzdem ist der Tag bis heute Frankreichs Nationalfeiertag." },
+  { chapter: "kap-01", text: "Die Guillotine sollte nicht grausamer töten, sondern galt 1789 als gerechtere Hinrichtungsmethode, weil sie für alle Stände gleich war." },
+  { chapter: "kap-01", text: "Napoleon war gebürtiger Korse und sprach zeitlebens mit hörbarem italienischem Akzent Französisch." },
+  { chapter: "kap-01", text: "Die Menschenrechtserklärung von 1789 sprach von den Rechten des Menschen und des Bürgers - Frauen waren zunächst ausgeschlossen. Olympe de Gouges schrieb deshalb 1791 eine eigene Erklärung der Rechte der Frau." },
+  { chapter: "kap-01", text: "Napoleons Gesetzbuch, der Code civil von 1804, bildet bis heute in Teilen die Grundlage des französischen Zivilrechts." },
+  { chapter: "kap-02", text: "Beim Wiener Kongress 1814/15 wurde so ausgiebig gefeiert, dass ein Teilnehmer spottete: „Der Kongress tanzt, aber er kommt nicht vorwärts.“" },
+  { chapter: "kap-02", text: "Das Hambacher Fest 1832 gilt als Geburtsstunde von Schwarz-Rot-Gold als Symbol für ein geeintes, freies Deutschland." },
+  { chapter: "kap-02", text: "Die Frankfurter Nationalversammlung von 1848 tagte in der Paulskirche - einer Kirche, weil es noch kein deutsches Parlamentsgebäude gab." },
+  { chapter: "kap-02", text: "1848 gab es fast gleichzeitig Revolutionen in ganz Europa - Zeitgenossen sprachen deshalb vom „Völkerfrühling“." },
+  { chapter: "kap-02", text: "Der Tiroler Andreas Hofer erhob sich 1809 gegen die bayerisch-französische Herrschaft und wurde 1810 auf Napoleons Befehl erschossen." },
+  { chapter: "laengsschnitt-bayern", text: "Bayern wurde erst 1806 zum Königreich - vorher war es „nur“ ein Kurfürstentum." },
+  { chapter: "laengsschnitt-bayern", text: "Durch den Reichsdeputationshauptschluss von 1803 vergrößerte sich das bayerische Staatsgebiet gewaltig, vor allem durch säkularisierte Kirchengebiete." },
+  { chapter: "laengsschnitt-bayern", text: "Minister Montgelas reformierte Bayern so gründlich - einheitliche Verwaltung, Gleichheit vor dem Gesetz -, dass man ihn manchmal „den bayerischen Napoleon der Verwaltung“ nennt." },
+  { chapter: "laengsschnitt-bayern", text: "Das bayerische Rautenmuster in Weiß-Blau gehört zu den ältesten noch verwendeten Flaggenmustern Europas." },
+  { chapter: "kap-04", text: "England war der deutschen Industrialisierung um etwa 50 bis 70 Jahre voraus." },
+  { chapter: "kap-04", text: "Die erste deutsche Eisenbahnstrecke fuhr am 7. Dezember 1835 zwischen Nürnberg und Fürth - mit der Lokomotive „Adler“ über gerade einmal sechs Kilometer." },
+  { chapter: "kap-04", text: "Adam Smiths Idee der „unsichtbaren Hand“ von 1776 gilt bis heute als Grundidee des freien Marktes." },
+  { chapter: "kap-04", text: "Papst Leo XIII. äußerte sich 1891 mit der Enzyklika „Rerum novarum“ erstmals amtlich zur sozialen Frage der Arbeiter." },
+  { chapter: "kap-04", text: "Kinderarbeit in Fabriken war im 19. Jahrhundert weit verbreitet, bevor erste Schutzgesetze sie schrittweise einschränkten." },
+  { chapter: "kap-05", text: "Das Deutsche Kaiserreich wurde nicht in Berlin ausgerufen, sondern 1871 im Spiegelsaal von Versailles - ausgerechnet im besiegten Frankreich." },
+  { chapter: "kap-05", text: "Mit den Sozialversicherungen der 1880er Jahre führte Bismarck eines der weltweit ersten staatlichen Sozialversicherungssysteme ein." },
+  { chapter: "kap-05", text: "Frauen durften im Kaiserreich bis 1908 in den meisten deutschen Staaten nicht einmal politischen Vereinen beitreten." },
+  { chapter: "kap-05", text: "Der Begriff „Antisemitismus“ wurde erst 1879 von Wilhelm Marr geprägt - bewusst, damit er wissenschaftlich klingt." },
+  { chapter: "kap-05", text: "Wilhelm II. wechselte während seiner Regierungszeit mehrfach den Reichskanzler - ganz anders als Bismarck, der zwei Jahrzehnte im Amt blieb." },
+  { chapter: "kap-06", text: "Auf der Berliner Kongokonferenz 1884/85 wurde Afrika unter den europäischen Mächten aufgeteilt, ohne dass ein einziger Afrikaner am Tisch saß." },
+  { chapter: "kap-06", text: "Deutschland erkannte den Völkermord an den Herero und Nama in Namibia erst 2021 offiziell an." },
+  { chapter: "kap-06", text: "Vom Attentat in Sarajevo bis zum europäischen Krieg vergingen 1914 nur fünf Wochen - die Bündnissysteme griffen wie ein Uhrwerk ineinander." },
+  { chapter: "kap-06", text: "Die Zimmermann-Depesche von 1917, ein deutsches Geheimangebot an Mexiko, wurde von den Briten abgefangen und trug zum Kriegseintritt der USA bei." },
+  { chapter: "kap-06", text: "Rund 17 Millionen Menschen starben im Ersten Weltkrieg - und vier große Kaiserreiche gingen daran zugrunde." },
+];
+
+function factOfTheDay() {
+  const dayNum = Math.floor(Date.parse(todayKey()) / 86400000);
+  return FUN_FACTS[((dayNum % FUN_FACTS.length) + FUN_FACTS.length) % FUN_FACTS.length];
+}
+
+function renderFactCard() {
+  const fact = factOfTheDay();
+  const style = chapterStyle(fact.chapter);
+  const chapter = DATA.chapters.find(c => c.id === fact.chapter);
+  return `<div class="panel" style="margin-bottom:22px;border-left-color:${style.fg}">
+    <div class="eyebrow" style="margin-bottom:6px">🧠 Wusstest du schon?</div>
+    <p style="font-family:var(--serif);font-size:16.5px;margin:0 0 10px">${esc(fact.text)}</p>
+    <span class="tag" style="background:${style.bg};color:${style.fg}">
+      ${style.icon} ${esc(chapter ? chapter.title : "")}</span>
+  </div>`;
+}
+
 function renderIndex() {
   const reviewCount = Object.keys(Progress.review).length;
   el.innerHTML = `
@@ -882,6 +940,7 @@ function renderIndex() {
       ${renderProgressCard()}
     </div>
     ${renderDailyCard()}
+    ${renderFactCard()}
     <h2 style="font-size:17px;margin:28px 0 6px">📚 Wo willst du weitermachen?</h2>
     ${DATA.chapters.map(ch => {
       const p = chapterProgress(ch);
